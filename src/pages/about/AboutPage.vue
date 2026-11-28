@@ -257,11 +257,11 @@ const awards = [
           <SiteImage width="1024" height="1536"
             class="absolute inset-0 size-full object-cover"
             :src="aboutCompanyImageUrl"
-            alt="Напитки «МЁДВЕДЬ» в фирменных бокалах"
+            alt="Два стакана со светлым и тёмным напитками на барной стойке, иллюстрация в стиле плаката XIX века"
           />
           <span class="absolute inset-0 bg-linear-to-t from-foreground/75 via-transparent to-transparent" aria-hidden="true" />
           <figcaption class="absolute right-6 bottom-6 left-6 text-label font-extrabold tracking-widest text-surface uppercase sm:right-8 sm:bottom-8 sm:left-8">
-            Петербургский характер
+            Варим с 2006 года
           </figcaption>
         </figure>
 

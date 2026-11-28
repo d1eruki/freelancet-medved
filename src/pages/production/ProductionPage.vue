@@ -11,8 +11,6 @@ import conditioningImageUrl from '../../assets/production/production-conditionin
 import bottlingImageUrl from '../../assets/production/production-bottling.png'
 import ingredientsBackgroundUrl from '../../assets/production/ingredients-background.png'
 import productionHeroBackgroundUrl from '../../assets/heroes/production/background.png'
-import productionHeroMiddleUrl from '../../assets/heroes/production/middle.png'
-import productionHeroMiddle2Url from '../../assets/heroes/production/middle-2.png'
 import productionDividerUrl from '../../assets/heroes/production/divider.png'
 import ActionTile from '../../components/ActionTile.vue'
 import InfoCard from '../../components/InfoCard.vue'
@@ -20,27 +18,15 @@ import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import ProductionProcessStep from './ProductionProcessStep.vue'
 
-const middleTankLayout = {
-  mobile: { enabled: false, constraints: { horizontal: 'center', vertical: 'bottom' }, scale: 1, x: 0, y: 0 },
-  tablet: { enabled: true, constraints: { horizontal: 'center', vertical: 'bottom' }, scale: 1.75, x: -150, y: 0 },
-  desktop: { enabled: true, constraints: { horizontal: 'center', vertical: 'bottom' }, scale: 1.05, x: -300, y: -100 },
-}
-
 const productionHeroLayout = {
   mobile: {
     background: { enabled: true, scale: 1, x: 0, y: 0 },
-    middle: middleTankLayout.mobile,
-    middle2: { ...middleTankLayout.mobile, x: -middleTankLayout.mobile.x },
   },
   tablet: {
     background: { enabled: true, scale: 1, x: 0, y: 0 },
-    middle: middleTankLayout.tablet,
-    middle2: { ...middleTankLayout.tablet, x: -middleTankLayout.tablet.x },
   },
   desktop: {
     background: { enabled: true, scale: 1, x: 0, y: 0 },
-    middle: middleTankLayout.desktop,
-    middle2: { ...middleTankLayout.desktop, x: -middleTankLayout.desktop.x },
   },
 }
 
@@ -49,14 +35,6 @@ const productionHeroLayers = {
     src: productionHeroBackgroundUrl,
     className: 'absolute inset-0 size-full object-cover object-center',
     alt: 'Иллюстрация исторического кирпичного цеха с рядами баков из нержавеющей стали',
-  },
-  middle: {
-    src: productionHeroMiddleUrl,
-    className: 'absolute inset-0 size-full object-cover object-center',
-  },
-  middle2: {
-    src: productionHeroMiddle2Url,
-    className: 'absolute inset-0 size-full object-cover object-center',
   },
 }
 
@@ -113,9 +91,10 @@ const processNavigation = [
 const processScrollSection = ref(null)
 const processStepList = ref(null)
 let touchStart = null
-const desktopProcess = typeof window === 'undefined'
-  ? { matches: false, addEventListener() {}, removeEventListener() {} }
-  : window.matchMedia('(min-width: 54rem)')
+const desktopProcess =
+  typeof window === 'undefined'
+    ? { matches: false, addEventListener() {}, removeEventListener() {} }
+    : window.matchMedia('(min-width: 54rem)')
 
 const props = defineProps({
   lenis: { type: Object, default: null },
@@ -128,7 +107,10 @@ function getProcessStart() {
 
 function getStepDistance() {
   const section = processScrollSection.value
-  return section ? Math.max(0, section.offsetHeight - window.innerHeight) / processSteps.length : 0
+  return section
+    ? Math.max(0, section.offsetHeight - window.innerHeight) /
+        processSteps.length
+    : 0
 }
 
 function getStepPosition(index) {
@@ -160,7 +142,10 @@ function handleProcessTouchEnd(event) {
   const distanceY = touchStart.y - (touch?.clientY ?? touchStart.y)
   touchStart = null
   const distance = desktopProcess.matches ? distanceY : distanceX
-  if (Math.abs(distance) > 40 && (desktopProcess.matches || Math.abs(distanceX) > Math.abs(distanceY))) {
+  if (
+    Math.abs(distance) > 40 &&
+    (desktopProcess.matches || Math.abs(distanceX) > Math.abs(distanceY))
+  ) {
     selectStep(activeStepIndex.value + Math.sign(distance))
   }
 }
@@ -175,53 +160,62 @@ function handleProcessKeydown(event) {
   selectStep(nextIndex)
 }
 
-watch(() => props.lenis, (lenis, _previous, onCleanup) => {
-  if (!lenis) return
+watch(
+  () => props.lenis,
+  (lenis, _previous, onCleanup) => {
+    if (!lenis) return
 
-  const snap = new Snap(lenis, {
-    type: 'proximity',
-    distanceThreshold: '35%',
-    debounce: 180,
-  })
-  let removeSnapPoints = []
+    const snap = new Snap(lenis, {
+      type: 'proximity',
+      distanceThreshold: '35%',
+      debounce: 180,
+    })
+    let removeSnapPoints = []
 
-  function updateActiveStep() {
-    if (!desktopProcess.matches) return
-    const stepDistance = getStepDistance()
-    if (!stepDistance) return
-    const progress = (lenis.scroll - getProcessStart()) / stepDistance
-    activeStepIndex.value = Math.max(0, Math.min(processSteps.length - 1, Math.floor(progress + 0.05)))
-  }
-
-  function refreshSnapPoints() {
-    removeSnapPoints.forEach((remove) => remove())
-    removeSnapPoints = []
-
-    if (desktopProcess.matches && getStepDistance()) {
-      removeSnapPoints = processSteps.map((_step, index) => snap.add(getStepPosition(index)))
-      snap.start()
-      updateActiveStep()
-    } else {
-      snap.stop()
+    function updateActiveStep() {
+      if (!desktopProcess.matches) return
+      const stepDistance = getStepDistance()
+      if (!stepDistance) return
+      const progress = (lenis.scroll - getProcessStart()) / stepDistance
+      activeStepIndex.value = Math.max(
+        0,
+        Math.min(processSteps.length - 1, Math.floor(progress + 0.05)),
+      )
     }
-  }
 
-  const stopListening = lenis.on('scroll', updateActiveStep)
-  const resizeObserver = new ResizeObserver(refreshSnapPoints)
-  resizeObserver.observe(document.body)
-  desktopProcess.addEventListener('change', refreshSnapPoints)
-  window.addEventListener('resize', refreshSnapPoints)
-  refreshSnapPoints()
+    function refreshSnapPoints() {
+      removeSnapPoints.forEach((remove) => remove())
+      removeSnapPoints = []
 
-  onCleanup(() => {
-    stopListening()
-    resizeObserver.disconnect()
-    desktopProcess.removeEventListener('change', refreshSnapPoints)
-    window.removeEventListener('resize', refreshSnapPoints)
-    removeSnapPoints.forEach((remove) => remove())
-    snap.destroy()
-  })
-}, { immediate: true })
+      if (desktopProcess.matches && getStepDistance()) {
+        removeSnapPoints = processSteps.map((_step, index) =>
+          snap.add(getStepPosition(index)),
+        )
+        snap.start()
+        updateActiveStep()
+      } else {
+        snap.stop()
+      }
+    }
+
+    const stopListening = lenis.on('scroll', updateActiveStep)
+    const resizeObserver = new ResizeObserver(refreshSnapPoints)
+    resizeObserver.observe(document.body)
+    desktopProcess.addEventListener('change', refreshSnapPoints)
+    window.addEventListener('resize', refreshSnapPoints)
+    refreshSnapPoints()
+
+    onCleanup(() => {
+      stopListening()
+      resizeObserver.disconnect()
+      desktopProcess.removeEventListener('change', refreshSnapPoints)
+      window.removeEventListener('resize', refreshSnapPoints)
+      removeSnapPoints.forEach((remove) => remove())
+      snap.destroy()
+    })
+  },
+  { immediate: true },
+)
 
 const qualityPoints = [
   'Натуральное сырьё без добавления спирта',
@@ -229,7 +223,6 @@ const qualityPoints = [
   'Проверенные поставщики',
   'Контроль времени и температуры',
 ]
-
 </script>
 
 <template>
@@ -241,64 +234,94 @@ const qualityPoints = [
       :layer-layout="productionHeroLayout"
       layer-entrance="split-slide"
     >
-      <template #title>Варим<br>с душой</template>
-      <span class="wide:block wide:whitespace-nowrap">Воссоздаём рецептуры русских напитков </span>
-      <span class="wide:block wide:whitespace-nowrap">в исторической солодовне, соединяя </span>
-      <span class="wide:block wide:whitespace-nowrap">натуральное сырьё и современное оборудование.</span>
+      <template #title>Варим<br />с душой</template>
+      <span class="wide:block wide:whitespace-nowrap"
+        >Воссоздаём рецептуры русских напитков
+      </span>
+      <span class="wide:block wide:whitespace-nowrap"
+        >в исторической солодовне, соединяя
+      </span>
+      <span class="wide:block wide:whitespace-nowrap"
+        >натуральное сырьё и современное оборудование.</span
+      >
     </PageHero>
 
     <HeroDivider :image-url="productionDividerUrl" />
 
-    <section class="bg-surface pt-20 pb-28 text-foreground sm:pt-24 sm:pb-32 wide:pt-40 wide:pb-40" aria-labelledby="production-history-title">
+    <section
+      class="bg-surface pt-20 pb-28 text-foreground sm:pt-24 sm:pb-32 wide:pt-40 wide:pb-40"
+      aria-labelledby="production-history-title"
+    >
       <div class="site-container grid gap-12 site-grid nav:gap-6">
         <div class="order-2 nav:order-1 nav:col-span-4">
           <p class="font-display text-h1 text-brand">1874</p>
           <p class="mt-3 font-display text-h4 text-brand">1880</p>
-          <p class="mt-4 text-label font-extrabold tracking-widest uppercase">Годы строительства</p>
+          <p class="mt-4 text-label font-extrabold tracking-widest uppercase">
+            Годы строительства
+          </p>
         </div>
 
         <div class="order-1 nav:order-2 nav:col-span-8">
-          <h2 id="production-history-title" class="max-w-5xl font-display text-h2 uppercase">
+          <h2
+            id="production-history-title"
+            class="max-w-5xl font-display text-h2 uppercase"
+          >
             Завод с историей
           </h2>
           <p class="mt-6 max-w-4xl text-body-large font-medium text-subtle">
-            Производство расположено в бывшей солодовне завода Ивана Дурдина. На её восьмигранных трубах из красного кирпича сохранились медные инициалы «И. Д.» и даты строительства.
+            Производство расположено в бывшей солодовне завода Ивана Дурдина. На
+            её восьмигранных трубах из красного кирпича сохранились медные
+            инициалы «И. Д.» и даты строительства.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="relative flex min-h-svh items-center overflow-hidden bg-brand py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="production-ingredients-title">
-      <SiteImage width="1903" height="826"
+    <section
+      class="relative flex min-h-svh items-center overflow-hidden bg-brand py-20 text-surface sm:py-24 wide:py-28"
+      aria-labelledby="production-ingredients-title"
+    >
+      <SiteImage
+        width="1903"
+        height="826"
         :src="ingredientsBackgroundUrl"
         alt=""
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 size-full object-cover object-center"
       />
-      <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent from-15% via-black/60 via-45% to-black/60" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent from-15% via-black/60 via-45% to-black/60"
+        aria-hidden="true"
+      />
 
       <div class="site-container relative z-10 grid site-grid">
         <div class="nav:col-span-8 nav:col-start-5">
-        <div class="grid items-end gap-6 site-grid nav:gap-8">
-          <h2 id="production-ingredients-title" class="font-display text-h2 uppercase nav:col-span-8">
-            Честный состав
-          </h2>
-          <p class="max-w-md text-body-large font-medium text-surface/75 nav:col-span-4">
-            Медовуха и сидр проходят естественное брожение без добавления спирта.
-          </p>
-        </div>
+          <div class="grid items-end gap-6 site-grid nav:gap-8">
+            <h2
+              id="production-ingredients-title"
+              class="font-display text-h2 uppercase nav:col-span-8"
+            >
+              Честный состав
+            </h2>
+            <p
+              class="max-w-md text-body-large font-medium text-surface/75 nav:col-span-4"
+            >
+              Медовуха и сидр проходят естественное брожение без добавления
+              спирта.
+            </p>
+          </div>
 
-        <ul class="mt-12 grid gap-4 sm:mt-16 site-grid">
-          <InfoCard
-            v-for="ingredient in ingredients"
-            :key="ingredient.title"
-            class="nav:col-span-4"
-            :title="ingredient.title"
-            :text="ingredient.text"
-            :icons="ingredient.icons"
-            variant="ingredient"
-          />
-        </ul>
+          <ul class="mt-12 grid gap-4 sm:mt-16 site-grid">
+            <InfoCard
+              v-for="ingredient in ingredients"
+              :key="ingredient.title"
+              class="nav:col-span-4"
+              :title="ingredient.title"
+              :text="ingredient.text"
+              :icons="ingredient.icons"
+              variant="ingredient"
+            />
+          </ul>
         </div>
       </div>
     </section>
@@ -317,11 +340,17 @@ const qualityPoints = [
             @touchcancel.passive="touchStart = null"
           >
             <div class="flex flex-col touch-pan-y nav:justify-center">
-              <h2 id="production-process-title" class="font-display text-h2 uppercase">
+              <h2
+                id="production-process-title"
+                class="font-display text-h2 uppercase"
+              >
                 Четыре этапа
               </h2>
 
-              <ol ref="processStepList" class="mt-12 flex gap-10 py-2 sm:mt-16 nav:mt-8 nav:flex-col nav:gap-8 nav:py-0">
+              <ol
+                ref="processStepList"
+                class="mt-12 flex gap-10 py-2 sm:mt-16 nav:mt-8 nav:flex-col nav:gap-8 nav:py-0"
+              >
                 <ProductionProcessStep
                   v-for="(step, index) in processSteps"
                   :key="step.number"
@@ -338,7 +367,9 @@ const qualityPoints = [
                 class="mt-6 max-w-3xl text-body font-medium text-subtle nav:hidden"
                 aria-live="polite"
                 aria-atomic="true"
-              >{{ processSteps[activeStepIndex].text }}</p>
+              >
+                {{ processSteps[activeStepIndex].text }}
+              </p>
             </div>
 
             <div
@@ -349,29 +380,57 @@ const qualityPoints = [
                 v-for="(step, index) in processSteps"
                 :key="step.number"
                 class="absolute left-0 top-1/2 h-full w-full -translate-y-1/2 translate-x-[calc(var(--step-offset)*110%)] object-contain transition-[translate,opacity] duration-700 ease-in-out motion-reduce:transition-none nav:top-[calc(50%_+_var(--step-offset)*77%)] nav:h-[70%] nav:translate-x-0 nav:object-cover nav:transition-[top,opacity]"
-                :class="Math.abs(index - activeStepIndex) > 1 ? 'opacity-0' : index === activeStepIndex ? 'opacity-100' : 'opacity-35'"
+                :class="
+                  Math.abs(index - activeStepIndex) > 1
+                    ? 'opacity-0'
+                    : index === activeStepIndex
+                      ? 'opacity-100'
+                      : 'opacity-35'
+                "
                 :style="{ '--step-offset': index - activeStepIndex }"
                 :src="step.image"
-                :alt="index === activeStepIndex ? `Иллюстрация этапа «${step.title}»` : ''"
+                :alt="
+                  index === activeStepIndex
+                    ? `Иллюстрация этапа «${step.title}»`
+                    : ''
+                "
               />
             </div>
 
-            <div class="mt-10 grid w-full grid-cols-[3rem_1fr_3rem] items-center gap-4 nav:hidden" role="group" aria-label="Переключение этапов производства">
-              <span class="col-start-2 row-start-1 text-center text-label font-extrabold text-subtle" aria-live="polite" aria-atomic="true">
-                {{ processSteps[activeStepIndex].number }} / {{ processSteps.length.toString().padStart(2, '0') }}
+            <div
+              class="mt-10 grid w-full grid-cols-[3rem_1fr_3rem] items-center gap-4 nav:hidden"
+              role="group"
+              aria-label="Переключение этапов производства"
+            >
+              <span
+                class="col-start-2 row-start-1 text-center text-label font-extrabold text-subtle"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {{ processSteps[activeStepIndex].number }} /
+                {{ processSteps.length.toString().padStart(2, '0') }}
               </span>
               <button
                 v-for="control in processNavigation"
                 :key="control.direction"
                 type="button"
                 class="row-start-1 flex size-12 items-center justify-center rounded-full border border-brand text-brand transition-colors hover:bg-brand hover:text-surface disabled:cursor-default disabled:border-subtle/30 disabled:text-subtle/30 disabled:hover:bg-transparent disabled:hover:text-subtle/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                :class="control.direction === -1 ? 'col-start-1' : 'col-start-3'"
+                :class="
+                  control.direction === -1 ? 'col-start-1' : 'col-start-3'
+                "
                 :aria-label="control.label"
                 aria-controls="production-step-description production-step-images"
-                :disabled="activeStepIndex + control.direction < 0 || activeStepIndex + control.direction >= processSteps.length"
+                :disabled="
+                  activeStepIndex + control.direction < 0 ||
+                  activeStepIndex + control.direction >= processSteps.length
+                "
                 @click="selectStep(activeStepIndex + control.direction)"
               >
-                <component :is="control.icon" class="size-6" aria-hidden="true" />
+                <component
+                  :is="control.icon"
+                  class="size-6"
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </div>
@@ -379,28 +438,54 @@ const qualityPoints = [
       </div>
     </div>
 
-    <section class="bg-foreground py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="production-quality-title">
+    <section
+      class="bg-foreground py-20 text-surface sm:py-24 wide:py-28"
+      aria-labelledby="production-quality-title"
+    >
       <div class="site-container grid gap-12 site-grid nav:gap-6">
         <div class="nav:col-span-7">
-          <h2 id="production-quality-title" class="max-w-4xl font-display text-h2 uppercase">
+          <h2
+            id="production-quality-title"
+            class="max-w-4xl font-display text-h2 uppercase"
+          >
             За вкус отвечаем сами
           </h2>
           <p class="mt-6 max-w-2xl text-body-large font-medium text-surface/65">
-            Не экономим на ингредиентах и соблюдаем технологические режимы. Весь ассортимент производится в соответствии с действующими требованиями ТР ТС.
+            Не экономим на ингредиентах и соблюдаем технологические режимы. Весь
+            ассортимент производится в соответствии с действующими требованиями
+            ТР ТС.
           </p>
         </div>
 
         <ul class="border-t border-surface/30 nav:col-span-5 nav:self-end">
-          <li v-for="point in qualityPoints" :key="point" class="flex items-center gap-4 border-b border-surface/30 py-5 text-body font-bold">
-            <span class="size-2 shrink-0 rounded-full bg-surface" aria-hidden="true" />
+          <li
+            v-for="point in qualityPoints"
+            :key="point"
+            class="flex items-center gap-4 border-b border-surface/30 py-5 text-body font-bold"
+          >
+            <span
+              class="size-2 shrink-0 rounded-full bg-surface"
+              aria-hidden="true"
+            />
             {{ point }}
           </li>
         </ul>
       </div>
 
       <div class="site-container mt-12 grid gap-4 sm:mt-16 site-grid">
-        <ActionTile class="nav:col-span-6" :href="sitePath('/katalog/')" label="Попробовать результат" title="В каталог" />
-        <ActionTile class="nav:col-span-6" :href="sitePath('/kontakty/')" label="Вопросы и сотрудничество" title="Связаться" tone="surface" />
+        <ActionTile
+          class="nav:col-span-6"
+          :href="sitePath('/katalog/')"
+          label="Попробовать результат"
+          title="В каталог"
+        />
+        <ActionTile
+          class="nav:col-span-6"
+          :href="sitePath('/kontakty/')"
+          label="Вопросы и сотрудничество"
+          title="Связаться"
+          tone="surface"
+        />
       </div>
     </section>
   </div>
