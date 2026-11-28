@@ -6,13 +6,34 @@ import HomeProductsSection from './HomeProductsSection.vue'
 import HomeAboutSection from './HomeAboutSection.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import homeDivider from '../../assets/heroes/home/divider.png?responsive'
+import hopPaddleDivider from '../../assets/heroes/home/hop-paddle-divider.png?responsive'
 import restingPaw from '../../assets/heroes/home/resting-paw.png?responsive'
 import { siteVariant } from '../../data/site-variants.js'
 </script>
 
 <template>
   <HomeHeroSection />
-  <div class="pointer-events-none relative z-10 hidden h-0 sm:block" aria-hidden="true">
+  <div
+    v-if="siteVariant.name === 'client'"
+    class="pointer-events-none relative z-10 h-0"
+    aria-hidden="true"
+  >
+    <SiteImage
+      width="2172"
+      height="724"
+      class="home-product-divider absolute top-0 left-0 h-auto w-full max-w-none"
+      :src="hopPaddleDivider.src"
+      :srcset="hopPaddleDivider.srcset"
+      sizes="100vw"
+      alt=""
+      decoding="async"
+    />
+  </div>
+  <div
+    v-else
+    class="pointer-events-none relative z-10 hidden h-0 sm:block"
+    aria-hidden="true"
+  >
     <div class="home-products-awning absolute inset-x-0 -top-px flex">
       <div
         v-for="part in ['left', 'center', 'right']"
@@ -20,7 +41,9 @@ import { siteVariant } from '../../data/site-variants.js'
         class="home-products-awning-part relative overflow-hidden"
         :class="`home-products-awning-${part}`"
       >
-        <SiteImage width="2172" height="724"
+        <SiteImage
+          width="2172"
+          height="724"
           media="(width >= 40rem)"
           class="absolute top-0 h-full max-w-none"
           :src="homeDivider.src"
@@ -33,6 +56,7 @@ import { siteVariant } from '../../data/site-variants.js'
     </div>
   </div>
   <HeroDivider
+    v-if="siteVariant.name !== 'client'"
     class="home-products-divider sm:hidden"
     natural-height
     :image-url="homeDivider.src"
@@ -41,8 +65,14 @@ import { siteVariant } from '../../data/site-variants.js'
     fetchpriority="high"
     media="(width < 40rem)"
   />
-  <div v-if="siteVariant.homeRestingPaw" class="home-resting-paw pointer-events-none relative z-10 h-0" aria-hidden="true">
-    <SiteImage width="2100" height="749"
+  <div
+    v-if="siteVariant.homeRestingPaw"
+    class="home-resting-paw pointer-events-none relative z-10 h-0"
+    aria-hidden="true"
+  >
+    <SiteImage
+      width="2100"
+      height="749"
       class="home-resting-paw-image absolute"
       :src="restingPaw.src"
       :srcset="restingPaw.srcset"
@@ -90,6 +120,11 @@ import { siteVariant } from '../../data/site-variants.js'
   transform: translateY(-11.2%);
 }
 
+.home-product-divider {
+  /* Центр рисунка, с учётом прозрачных полей исходного PNG. */
+  transform: translateY(-51%);
+}
+
 /* Границы центра совпадают со швами нижней полосы на x=465 и x=1712. */
 .home-products-awning-center {
   --awning-source-start: 465;
@@ -127,4 +162,3 @@ import { siteVariant } from '../../data/site-variants.js'
   }
 }
 </style>
-

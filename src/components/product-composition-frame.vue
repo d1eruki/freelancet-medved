@@ -76,6 +76,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
             :style="[layerStyle(layer), layer.poseStyle]"
             :glass="layer.glass"
             :sizes="layerSizes(layer)"
+            :show-logo="false"
           />
           <SiteImage
             v-else
