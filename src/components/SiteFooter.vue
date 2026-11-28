@@ -2,7 +2,7 @@
 <script setup>
 import { contacts } from '../data/contacts.js'
 import { sitePath } from '../utils/site-path'
-import logoUrl from '../assets/branding/brand-logo-wordmark.svg'
+import logoUrl from '../assets/branding/brand-logo.svg'
 import ContactForm from './ContactForm.vue'
 
 const showSocialLinks = false
@@ -34,7 +34,7 @@ const socialLinks = [
         <div class="min-w-0">
           <a class="block w-80 max-w-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-surface" :href="sitePath('/')" aria-label="МЁДВЕДЬ — на главную">
             <span
-              class="block aspect-321/133 w-full bg-surface"
+              class="block aspect-511/133 w-full bg-surface"
               :style="{ mask: `url('${logoUrl}') center / contain no-repeat` }"
               aria-hidden="true"
             />
@@ -85,7 +85,10 @@ const socialLinks = [
       </div>
 
       <div class="mt-12 flex flex-col items-start gap-6 border-t border-surface/30 pt-6 text-label sm:mt-16 wide:flex-row wide:items-center wide:justify-between">
-        <p class="shrink-0 text-surface/75">© 2017 ООО «ФАРТ СПБ».</p>
+        <div class="min-w-0 text-surface/65">
+          <p>© 2017 ООО «ФАРТ СПБ».</p>
+          <p class="mt-3">Шрифт Gabin разработан Э Рен Че в Школе дизайна НИУ ВШЭ.</p>
+        </div>
         <nav aria-label="Юридическая информация">
           <ul class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-8">
             <li><a class="footer-link" :href="sitePath('/disclaimer/')">Ограничение ответственности</a></li>
