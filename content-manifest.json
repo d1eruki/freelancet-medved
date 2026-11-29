@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "fields": [
+    {
+      "key": "ru.contacts.hero.title",
+      "section": "Контакты",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Будем\nзнакомы",
+      "sourceValue": "Будем\nзнакомы"
+    },
+    {
+      "key": "ru.contacts.hero.description",
+      "section": "Контакты",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Товарищество пиво-медоваренного завода\n«МЁДВЕДЬ». Производим и поставляем\nмедовуху, сидр и пуаре из Санкт-Петербурга.",
+      "sourceValue": "Товарищество пиво-медоваренного завода\n«МЁДВЕДЬ». Производим и поставляем\nмедовуху, сидр и пуаре из Санкт-Петербурга."
+    },
+    {
+      "key": "image.contacts.hero.cover",
+      "section": "Контакты",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/contacts/hero.png",
+      "sourceValue": "src/assets/heroes/contacts/hero.png"
+    }
+  ]
+}
