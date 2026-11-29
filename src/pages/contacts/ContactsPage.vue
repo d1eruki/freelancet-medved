@@ -11,10 +11,27 @@ import HeroDivider from '../../components/HeroDivider.vue'
 import ActionTile from '../../components/ActionTile.vue'
 import { contacts } from '../../data/contacts.js'
 import { sitePath } from '../../utils/site-path'
+import contentManifest from '../../../content-manifest.json'
+import contactsHero from '../../content/contacts-hero.json'
+
+const contentValues = new Map(contentManifest.fields.map(({ key, value }) => [key, value]))
+function heroValue(field) {
+  const { key, sourceValue } = contactsHero.fields[field]
+  return contentValues.get(key) ?? sourceValue
+}
+
+const titleLines = heroValue('title').split(/\r?\n/)
+const descriptionLines = heroValue('description').split(/\r?\n/)
+const coverImages = import.meta.glob('/src/assets/admin-content/*.{avif,jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+const coverImage = coverImages[`/${heroValue('cover')}`] ?? contactsHeroImageUrl
 
 const contactsHeroLayers = {
   background: {
-    src: contactsHeroImageUrl,
+    src: coverImage,
     className: 'absolute inset-0 size-full object-cover object-center',
     alt: 'Иллюстрация кирпичного промышленного здания у воды',
   },
@@ -52,10 +69,16 @@ const contactsHeroLayout = {
       layer-entrance="split-slide"
       animate-copy
     >
-      <template #title>Будем<br>знакомы</template>
-      <span class="wide:block wide:whitespace-nowrap">Товарищество пиво-медоваренного завода </span>
-      <span class="wide:block wide:whitespace-nowrap">«МЁДВЕДЬ». Производим и поставляем </span>
-      <span class="wide:block wide:whitespace-nowrap">медовуху, сидр и пуаре из Санкт-Петербурга.</span>
+      <template #title>
+        <template v-for="(line, index) in titleLines" :key="index">
+          <br v-if="index > 0">{{ line }}
+        </template>
+      </template>
+      <span
+        v-for="(line, index) in descriptionLines"
+        :key="index"
+        class="wide:block wide:whitespace-nowrap"
+      >{{ line }}{{ index < descriptionLines.length - 1 ? ' ' : '' }}</span>
     </PageHero>
 
     <HeroDivider :image-url="contactsDividerUrl" />
