@@ -27,6 +27,2850 @@
       "type": "image",
       "value": "src/assets/heroes/contacts/hero.png",
       "sourceValue": "src/assets/heroes/contacts/hero.png"
+    },
+    {
+      "key": "ru.home.hero.title",
+      "section": "Главная",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Лапу приложили\nк напиткам",
+      "sourceValue": "Лапу приложили\nк напиткам"
+    },
+    {
+      "key": "ru.home.hero.catalog-link",
+      "section": "Главная",
+      "group": "Первый экран",
+      "label": "Кнопка каталога",
+      "type": "text",
+      "value": "Смотреть каталог",
+      "sourceValue": "Смотреть каталог"
+    },
+    {
+      "key": "ru.home.hero.description",
+      "section": "Главная",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Пиво-медоваренный завод «Медведь».\nПроизводим медовуху, сидр и пуаре\nв Санкт-Петербурге с 2006 года.",
+      "sourceValue": "Пиво-медоваренный завод «Медведь».\nПроизводим медовуху, сидр и пуаре\nв Санкт-Петербурге с 2006 года."
+    },
+    {
+      "key": "image.home.hero.foreground",
+      "section": "Главная",
+      "group": "Первый экран",
+      "label": "Передний слой",
+      "type": "image",
+      "value": "src/assets/heroes/home/foreground-layer.png",
+      "sourceValue": "src/assets/heroes/home/foreground-layer.png"
+    },
+    {
+      "key": "image.home.hero.blink",
+      "section": "Главная",
+      "group": "Первый экран",
+      "label": "Кадр анимации",
+      "type": "image",
+      "value": "src/assets/heroes/home/middle-blink.png",
+      "sourceValue": "src/assets/heroes/home/middle-blink.png"
+    },
+    {
+      "key": "image.home.hero.middle",
+      "section": "Главная",
+      "group": "Первый экран",
+      "label": "Средний слой",
+      "type": "image",
+      "value": "src/assets/heroes/home/middle-layer.png",
+      "sourceValue": "src/assets/heroes/home/middle-layer.png"
+    },
+    {
+      "key": "image.home.hero.cover",
+      "section": "Главная",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/home/background-layer.png",
+      "sourceValue": "src/assets/heroes/home/background-layer.png"
+    },
+    {
+      "key": "ru.home.products.slider-label",
+      "section": "Главная",
+      "group": "Продукция",
+      "label": "Подпись слайдера",
+      "type": "text",
+      "value": "Выбор напитка",
+      "sourceValue": "Выбор напитка"
+    },
+    {
+      "key": "image.home.products.counter",
+      "section": "Главная",
+      "group": "Продукция",
+      "label": "Текстура стойки",
+      "type": "image",
+      "value": "src/assets/home/bar-counter-texture.png",
+      "sourceValue": "src/assets/home/bar-counter-texture.png"
+    },
+    {
+      "key": "image.home.products.cover",
+      "section": "Главная",
+      "group": "Продукция",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/home/product-slider-background.png",
+      "sourceValue": "src/assets/home/product-slider-background.png"
+    },
+    {
+      "key": "ru.home.about.title",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "О компании",
+      "sourceValue": "О компании"
+    },
+    {
+      "key": "ru.home.about.production-alt",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Описание фото",
+      "type": "text",
+      "value": "Производственный цех с ёмкостями из нержавеющей стали",
+      "sourceValue": "Производственный цех с ёмкостями из нержавеющей стали"
+    },
+    {
+      "key": "ru.home.about.location",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Город",
+      "type": "text",
+      "value": "Санкт-Петербург",
+      "sourceValue": "Санкт-Петербург"
+    },
+    {
+      "key": "ru.home.about.established-prefix",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Строка заголовка",
+      "type": "text",
+      "value": "Работаем",
+      "sourceValue": "Работаем"
+    },
+    {
+      "key": "ru.home.about.established-year",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Год основания",
+      "type": "text",
+      "value": "с 2006",
+      "sourceValue": "с 2006"
+    },
+    {
+      "key": "ru.home.about.history",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "История",
+      "type": "text",
+      "value": "В 2016 году завод отметил первый десятилетний юбилей. Всё это время мы развиваем производство, увеличиваем ассортимент и экспериментируем с новыми вкусами.",
+      "sourceValue": "В 2016 году завод отметил первый десятилетний юбилей. Всё это время мы развиваем производство, увеличиваем ассортимент и экспериментируем с новыми вкусами."
+    },
+    {
+      "key": "ru.home.about.mead-label",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Подпись числа сортов",
+      "type": "text",
+      "value": "сортов медовухи",
+      "sourceValue": "сортов медовухи"
+    },
+    {
+      "key": "ru.home.about.delivery-title",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Заголовок доставки",
+      "type": "text",
+      "value": "СПб → регионы",
+      "sourceValue": "СПб → регионы"
+    },
+    {
+      "key": "ru.home.about.delivery-description",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Описание доставки",
+      "type": "text",
+      "value": "Доставляем оптовые заказы по Санкт-Петербургу и Ленобласти собственным транспортом, работаем с региональными дистрибьюторами.",
+      "sourceValue": "Доставляем оптовые заказы по Санкт-Петербургу и Ленобласти собственным транспортом, работаем с региональными дистрибьюторами."
+    },
+    {
+      "key": "ru.home.marion.logo-alt",
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "label": "Описание логотипа",
+      "type": "text",
+      "value": "MARION",
+      "sourceValue": "MARION"
+    },
+    {
+      "key": "ru.home.marion.title",
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Когда мёда становится мало — мы идём в дикие яблочные сады",
+      "sourceValue": "Когда мёда становится мало — мы идём в дикие яблочные сады"
+    },
+    {
+      "key": "ru.home.marion.description",
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "label": "Описание",
+      "type": "text",
+      "value": "— наш сайд-проект, в котором мы исследуем чистую эстетику натурального сидроделия. 100% натуральные ингредиенты, устойчивая технология, баланс между классическими сидровыми традициями и смелыми крафтовыми релизами: от сухих охмелённых сортов до сочных ягодных профилей.",
+      "sourceValue": "— наш сайд-проект, в котором мы исследуем чистую эстетику натурального сидроделия. 100% натуральные ингредиенты, устойчивая технология, баланс между классическими сидровыми традициями и смелыми крафтовыми релизами: от сухих охмелённых сортов до сочных ягодных профилей."
+    },
+    {
+      "key": "ru.home.marion.photo-alt",
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "label": "Описание фото",
+      "type": "text",
+      "value": "Девушка с бокалом сидра MARION",
+      "sourceValue": "Девушка с бокалом сидра MARION"
+    },
+    {
+      "key": "ru.home.marion.link",
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "label": "Кнопка",
+      "type": "text",
+      "value": "Перейти на сайт",
+      "sourceValue": "Перейти на сайт"
+    },
+    {
+      "key": "image.home.about.production-image",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Фото производства",
+      "type": "image",
+      "value": "src/assets/production/production-tanks.png",
+      "sourceValue": "src/assets/production/production-tanks.png"
+    },
+    {
+      "key": "image.home.marion.logo",
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "label": "Логотип",
+      "type": "image",
+      "value": "src/assets/home/marion-logo.png",
+      "sourceValue": "src/assets/home/marion-logo.png"
+    },
+    {
+      "key": "image.home.marion.photo",
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "label": "Фото",
+      "type": "image",
+      "value": "src/assets/home/marion-woman.png",
+      "sourceValue": "src/assets/home/marion-woman.png"
+    },
+    {
+      "key": "ru.catalog.hero.title",
+      "section": "Каталог",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Наши\nнапитки",
+      "sourceValue": "Наши\nнапитки"
+    },
+    {
+      "key": "ru.catalog.categories.title",
+      "section": "Каталог",
+      "group": "Категории",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Три истории вкуса",
+      "sourceValue": "Три истории вкуса"
+    },
+    {
+      "key": "ru.catalog.categories.description",
+      "section": "Каталог",
+      "group": "Категории",
+      "label": "Описание",
+      "type": "text",
+      "value": "У каждой категории — свой состав, аромат и настроение.",
+      "sourceValue": "У каждой категории — свой состав, аромат и настроение."
+    },
+    {
+      "key": "ru.catalog.hero.description",
+      "section": "Каталог",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Медовуха, сидр и пуаре собственного\nпроизводства. Выберите напиток по настроению —\nот пряных до свежих фруктовых вкусов.",
+      "sourceValue": "Медовуха, сидр и пуаре собственного\nпроизводства. Выберите напиток по настроению —\nот пряных до свежих фруктовых вкусов."
+    },
+    {
+      "key": "image.catalog.hero.foreground",
+      "section": "Каталог",
+      "group": "Первый экран",
+      "label": "Передний слой",
+      "type": "image",
+      "value": "src/assets/heroes/catalog/foreground.png",
+      "sourceValue": "src/assets/heroes/catalog/foreground.png"
+    },
+    {
+      "key": "image.catalog.hero.middle",
+      "section": "Каталог",
+      "group": "Первый экран",
+      "label": "Средний слой",
+      "type": "image",
+      "value": "src/assets/heroes/catalog/middle.png",
+      "sourceValue": "src/assets/heroes/catalog/middle.png"
+    },
+    {
+      "key": "image.catalog.hero.cover",
+      "section": "Каталог",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/catalog/background.png",
+      "sourceValue": "src/assets/heroes/catalog/background.png"
+    },
+    {
+      "key": "image.catalog.hero.divider",
+      "section": "Каталог",
+      "group": "Первый экран",
+      "label": "Разделитель",
+      "type": "image",
+      "value": "src/assets/heroes/catalog/divider.png",
+      "sourceValue": "src/assets/heroes/catalog/divider.png"
+    },
+    {
+      "key": "ru.shared.assortment.title",
+      "section": "Общие",
+      "group": "Ассортимент",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Ассортимент",
+      "sourceValue": "Ассортимент"
+    },
+    {
+      "key": "ru.shared.assortment.description",
+      "section": "Общие",
+      "group": "Ассортимент",
+      "label": "Описание",
+      "type": "text",
+      "value": "От мягких медовых нот до свежих фруктовых и насыщенных ягодных оттенков. Выберите свой вкус и удобный формат упаковки.",
+      "sourceValue": "От мягких медовых нот до свежих фруктовых и насыщенных ягодных оттенков. Выберите свой вкус и удобный формат упаковки."
+    },
+    {
+      "key": "ru.shared.assortment.drink-filter",
+      "section": "Общие",
+      "group": "Ассортимент",
+      "label": "Фильтр напитков",
+      "type": "text",
+      "value": "Вид напитка",
+      "sourceValue": "Вид напитка"
+    },
+    {
+      "key": "ru.shared.assortment.packaging-filter",
+      "section": "Общие",
+      "group": "Ассортимент",
+      "label": "Фильтр упаковки",
+      "type": "text",
+      "value": "Упаковка",
+      "sourceValue": "Упаковка"
+    },
+    {
+      "key": "ru.shared.assortment.result-count",
+      "section": "Общие",
+      "group": "Ассортимент",
+      "label": "Подпись результатов",
+      "type": "text",
+      "value": "Найдено напитков:",
+      "sourceValue": "Найдено напитков:"
+    },
+    {
+      "key": "ru.shared.assortment.empty",
+      "section": "Общие",
+      "group": "Ассортимент",
+      "label": "Сообщение без результатов",
+      "type": "text",
+      "value": "Для этого сочетания нет напитков. Выберите другой вид или упаковку.",
+      "sourceValue": "Для этого сочетания нет напитков. Выберите другой вид или упаковку."
+    },
+    {
+      "key": "ru.production.hero.title",
+      "section": "Производство",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Варим\nс душой",
+      "sourceValue": "Варим\nс душой"
+    },
+    {
+      "key": "ru.production.history.years-label",
+      "section": "Производство",
+      "group": "История",
+      "label": "Подпись годов",
+      "type": "text",
+      "value": "Годы строительства",
+      "sourceValue": "Годы строительства"
+    },
+    {
+      "key": "ru.production.history.title",
+      "section": "Производство",
+      "group": "История",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Завод с историей",
+      "sourceValue": "Завод с историей"
+    },
+    {
+      "key": "ru.production.history.description",
+      "section": "Производство",
+      "group": "История",
+      "label": "Описание",
+      "type": "text",
+      "value": "Производство расположено в бывшей солодовне завода Ивана Дурдина. На её восьмигранных трубах из красного кирпича сохранились медные инициалы «И. Д.» и даты строительства.",
+      "sourceValue": "Производство расположено в бывшей солодовне завода Ивана Дурдина. На её восьмигранных трубах из красного кирпича сохранились медные инициалы «И. Д.» и даты строительства."
+    },
+    {
+      "key": "ru.production.ingredients.title",
+      "section": "Производство",
+      "group": "Состав",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Честный состав",
+      "sourceValue": "Честный состав"
+    },
+    {
+      "key": "ru.production.ingredients.description",
+      "section": "Производство",
+      "group": "Состав",
+      "label": "Описание",
+      "type": "text",
+      "value": "Медовуха и сидр проходят естественное брожение без добавления спирта.",
+      "sourceValue": "Медовуха и сидр проходят естественное брожение без добавления спирта."
+    },
+    {
+      "key": "ru.production.process.title",
+      "section": "Производство",
+      "group": "Этапы производства",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Четыре этапа",
+      "sourceValue": "Четыре этапа"
+    },
+    {
+      "key": "ru.production.process.controls-label",
+      "section": "Производство",
+      "group": "Этапы производства",
+      "label": "Подпись навигации",
+      "type": "text",
+      "value": "Переключение этапов производства",
+      "sourceValue": "Переключение этапов производства"
+    },
+    {
+      "key": "ru.production.quality.title",
+      "section": "Производство",
+      "group": "Качество",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "За вкус отвечаем сами",
+      "sourceValue": "За вкус отвечаем сами"
+    },
+    {
+      "key": "ru.production.quality.description",
+      "section": "Производство",
+      "group": "Качество",
+      "label": "Описание",
+      "type": "text",
+      "value": "Не экономим на ингредиентах и соблюдаем технологические режимы. Весь ассортимент производится в соответствии с действующими требованиями ТР ТС.",
+      "sourceValue": "Не экономим на ингредиентах и соблюдаем технологические режимы. Весь ассортимент производится в соответствии с действующими требованиями ТР ТС."
+    },
+    {
+      "key": "ru.production.links.catalog-label",
+      "section": "Производство",
+      "group": "Ссылки",
+      "label": "Подпись ссылки в каталог",
+      "type": "text",
+      "value": "Попробовать результат",
+      "sourceValue": "Попробовать результат"
+    },
+    {
+      "key": "ru.production.links.catalog-title",
+      "section": "Производство",
+      "group": "Ссылки",
+      "label": "Ссылка в каталог",
+      "type": "text",
+      "value": "В каталог",
+      "sourceValue": "В каталог"
+    },
+    {
+      "key": "ru.production.links.contacts-label",
+      "section": "Производство",
+      "group": "Ссылки",
+      "label": "Подпись ссылки на контакты",
+      "type": "text",
+      "value": "Вопросы и сотрудничество",
+      "sourceValue": "Вопросы и сотрудничество"
+    },
+    {
+      "key": "ru.production.links.contacts-title",
+      "section": "Производство",
+      "group": "Ссылки",
+      "label": "Ссылка на контакты",
+      "type": "text",
+      "value": "Связаться",
+      "sourceValue": "Связаться"
+    },
+    {
+      "key": "ru.production.hero.description",
+      "section": "Производство",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Воссоздаём рецептуры русских напитков\nв исторической солодовне, соединяя\nнатуральное сырьё и современное оборудование.",
+      "sourceValue": "Воссоздаём рецептуры русских напитков\nв исторической солодовне, соединяя\nнатуральное сырьё и современное оборудование."
+    },
+    {
+      "key": "image.production.process.brewing-image",
+      "section": "Производство",
+      "group": "Этапы производства",
+      "label": "Иллюстрация варки",
+      "type": "image",
+      "value": "src/assets/production/production-brewing.png",
+      "sourceValue": "src/assets/production/production-brewing.png"
+    },
+    {
+      "key": "image.production.process.fermentation-image",
+      "section": "Производство",
+      "group": "Этапы производства",
+      "label": "Иллюстрация брожения",
+      "type": "image",
+      "value": "src/assets/production/production-fermentation.png",
+      "sourceValue": "src/assets/production/production-fermentation.png"
+    },
+    {
+      "key": "image.production.process.conditioning-image",
+      "section": "Производство",
+      "group": "Этапы производства",
+      "label": "Иллюстрация дображивания",
+      "type": "image",
+      "value": "src/assets/production/production-conditioning.png",
+      "sourceValue": "src/assets/production/production-conditioning.png"
+    },
+    {
+      "key": "image.production.process.bottling-image",
+      "section": "Производство",
+      "group": "Этапы производства",
+      "label": "Иллюстрация розлива",
+      "type": "image",
+      "value": "src/assets/production/production-bottling.png",
+      "sourceValue": "src/assets/production/production-bottling.png"
+    },
+    {
+      "key": "image.production.ingredients.cover",
+      "section": "Производство",
+      "group": "Состав",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/production/ingredients-background.png",
+      "sourceValue": "src/assets/production/ingredients-background.png"
+    },
+    {
+      "key": "image.production.hero.cover",
+      "section": "Производство",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/production/background.png",
+      "sourceValue": "src/assets/heroes/production/background.png"
+    },
+    {
+      "key": "image.production.hero.divider",
+      "section": "Производство",
+      "group": "Первый экран",
+      "label": "Разделитель",
+      "type": "image",
+      "value": "src/assets/heroes/production/divider.png",
+      "sourceValue": "src/assets/heroes/production/divider.png"
+    },
+    {
+      "key": "ru.about.hero.title",
+      "section": "О компании",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Традиция\nживёт здесь",
+      "sourceValue": "Традиция\nживёт здесь"
+    },
+    {
+      "key": "ru.about.tradition.drink",
+      "section": "О компании",
+      "group": "Традиция",
+      "label": "Название напитка",
+      "type": "text",
+      "value": "Медовуха",
+      "sourceValue": "Медовуха"
+    },
+    {
+      "key": "ru.about.tradition.caption",
+      "section": "О компании",
+      "group": "Традиция",
+      "label": "Подпись",
+      "type": "text",
+      "value": "Напиток с историей",
+      "sourceValue": "Напиток с историей"
+    },
+    {
+      "key": "ru.about.tradition.title",
+      "section": "О компании",
+      "group": "Традиция",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "От княжеских дворов\nдо заводов Питера",
+      "sourceValue": "От княжеских дворов\nдо заводов Питера"
+    },
+    {
+      "key": "ru.about.tradition.origins",
+      "section": "О компании",
+      "group": "Традиция",
+      "label": "Истоки традиции",
+      "type": "text",
+      "value": "На Руси медовые напитки варили и в крестьянских избах, и на княжеских дворах. Ими встречали дружины и отмечали народные праздники.",
+      "sourceValue": "На Руси медовые напитки варили и в крестьянских избах, и на княжеских дворах. Ими встречали дружины и отмечали народные праздники."
+    },
+    {
+      "key": "ru.about.tradition.industrial-history",
+      "section": "О компании",
+      "group": "Традиция",
+      "label": "История производства",
+      "type": "text",
+      "value": "Традиция пережила распространение государственных кабаков, а с началом индустриальной эпохи медовые напитки снова стали заметной частью городской культуры.",
+      "sourceValue": "Традиция пережила распространение государственных кабаков, а с началом индустриальной эпохи медовые напитки снова стали заметной частью городской культуры."
+    },
+    {
+      "key": "ru.about.durdin.caption-title",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Заголовок подписи",
+      "type": "text",
+      "value": "Дурдин",
+      "sourceValue": "Дурдин"
+    },
+    {
+      "key": "ru.about.durdin.caption",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Подпись",
+      "type": "text",
+      "value": "Солодовня на Обводном канале",
+      "sourceValue": "Солодовня на Обводном канале"
+    },
+    {
+      "key": "ru.about.durdin.portrait-alt",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Описание портрета",
+      "type": "text",
+      "value": "Стилизованный портрет Ивана Алексеевича Дурдина с подмигиванием",
+      "sourceValue": "Стилизованный портрет Ивана Алексеевича Дурдина с подмигиванием"
+    },
+    {
+      "key": "ru.about.durdin.title",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Наследие Ивана Дурдина",
+      "sourceValue": "Наследие Ивана Дурдина"
+    },
+    {
+      "key": "ru.about.durdin.description",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Описание",
+      "type": "text",
+      "value": "Товарищество пиво-медоваренного завода Ивана Дурдина входило в число лидеров дореволюционной индустрии Петербурга. Предприятие выпускало сортовое пиво и несколько видов мёда, разливало их в фирменные бутылки и развозило собственными подводами.",
+      "sourceValue": "Товарищество пиво-медоваренного завода Ивана Дурдина входило в число лидеров дореволюционной индустрии Петербурга. Предприятие выпускало сортовое пиво и несколько видов мёда, разливало их в фирменные бутылки и развозило собственными подводами."
+    },
+    {
+      "key": "ru.about.durdin.crest-title",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Заголовок про герб",
+      "type": "text",
+      "value": "Имперский герб",
+      "sourceValue": "Имперский герб"
+    },
+    {
+      "key": "ru.about.durdin.crest-description",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "История герба",
+      "type": "text",
+      "value": "Завод получил право изображать герб Российской империи на этикетках.",
+      "sourceValue": "Завод получил право изображать герб Российской империи на этикетках."
+    },
+    {
+      "key": "ru.about.durdin.delivery-title",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Заголовок доставки",
+      "type": "text",
+      "value": "100 лошадей",
+      "sourceValue": "100 лошадей"
+    },
+    {
+      "key": "ru.about.durdin.delivery-description",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Описание доставки",
+      "type": "text",
+      "value": "Собственная служба доставки развозила продукцию по городу на грузовых подводах.",
+      "sourceValue": "Собственная служба доставки развозила продукцию по городу на грузовых подводах."
+    },
+    {
+      "key": "ru.about.today.photo-alt",
+      "section": "О компании",
+      "group": "Сегодня",
+      "label": "Описание фото",
+      "type": "text",
+      "value": "Два стакана со светлым и тёмным напитками на барной стойке, иллюстрация в стиле плаката XIX века",
+      "sourceValue": "Два стакана со светлым и тёмным напитками на барной стойке, иллюстрация в стиле плаката XIX века"
+    },
+    {
+      "key": "ru.about.today.established",
+      "section": "О компании",
+      "group": "Сегодня",
+      "label": "Год основания",
+      "type": "text",
+      "value": "Варим с 2006 года",
+      "sourceValue": "Варим с 2006 года"
+    },
+    {
+      "key": "ru.about.today.title",
+      "section": "О компании",
+      "group": "Сегодня",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Сегодня здесь варит «МЁДВЕДЬ»",
+      "sourceValue": "Сегодня здесь варит «МЁДВЕДЬ»"
+    },
+    {
+      "key": "ru.about.today.history",
+      "section": "О компании",
+      "group": "Сегодня",
+      "label": "История",
+      "type": "text",
+      "value": "Товарищество пиво-медоваренного завода «МЁДВЕДЬ» начало работу в 2006 году и продолжило петербургскую традицию медоварения под собственной маркой.",
+      "sourceValue": "Товарищество пиво-медоваренного завода «МЁДВЕДЬ» начало работу в 2006 году и продолжило петербургскую традицию медоварения под собственной маркой."
+    },
+    {
+      "key": "ru.about.today.description",
+      "section": "О компании",
+      "group": "Сегодня",
+      "label": "Описание",
+      "type": "text",
+      "value": "Сегодня развиваем ассортимент и экспериментируем со вкусами, соединяя историческую основу с предпочтениями современных покупателей.",
+      "sourceValue": "Сегодня развиваем ассортимент и экспериментируем со вкусами, соединяя историческую основу с предпочтениями современных покупателей."
+    },
+    {
+      "key": "ru.about.categories.title",
+      "section": "О компании",
+      "group": "Категории",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Три категории",
+      "sourceValue": "Три категории"
+    },
+    {
+      "key": "ru.about.categories.description",
+      "section": "О компании",
+      "group": "Категории",
+      "label": "Описание",
+      "type": "text",
+      "value": "Медовуха, сидр и пуаре — три характера напитков «МЁДВЕДЬ».",
+      "sourceValue": "Медовуха, сидр и пуаре — три характера напитков «МЁДВЕДЬ»."
+    },
+    {
+      "key": "ru.about.awards.title",
+      "section": "О компании",
+      "group": "Награды",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Дело говорит\nза себя",
+      "sourceValue": "Дело говорит\nза себя"
+    },
+    {
+      "key": "ru.about.awards.description",
+      "section": "О компании",
+      "group": "Награды",
+      "label": "Описание",
+      "type": "text",
+      "value": "Качество продукции отмечено дипломами выставок и фестивалей напитков.",
+      "sourceValue": "Качество продукции отмечено дипломами выставок и фестивалей напитков."
+    },
+    {
+      "key": "ru.about.partners.title",
+      "section": "О компании",
+      "group": "Партнёрам",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Работаем с теми, кто знает толк",
+      "sourceValue": "Работаем с теми, кто знает толк"
+    },
+    {
+      "key": "ru.about.partners.action",
+      "section": "О компании",
+      "group": "Партнёрам",
+      "label": "Кнопка",
+      "type": "text",
+      "value": "Связаться",
+      "sourceValue": "Связаться"
+    },
+    {
+      "key": "ru.about.hero.description",
+      "section": "О компании",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Петербургский производитель медовухи,\nсидра и пуаре с собственной историей,\nхарактером и узнаваемыми рецептами.",
+      "sourceValue": "Петербургский производитель медовухи,\nсидра и пуаре с собственной историей,\nхарактером и узнаваемыми рецептами."
+    },
+    {
+      "key": "image.about.hero.foreground",
+      "section": "О компании",
+      "group": "Первый экран",
+      "label": "Передний слой",
+      "type": "image",
+      "value": "src/assets/heroes/about/foreground.png",
+      "sourceValue": "src/assets/heroes/about/foreground.png"
+    },
+    {
+      "key": "image.about.hero.middle",
+      "section": "О компании",
+      "group": "Первый экран",
+      "label": "Средний слой",
+      "type": "image",
+      "value": "src/assets/heroes/about/middle.png",
+      "sourceValue": "src/assets/heroes/about/middle.png"
+    },
+    {
+      "key": "image.about.hero.cover",
+      "section": "О компании",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/about/background.png",
+      "sourceValue": "src/assets/heroes/about/background.png"
+    },
+    {
+      "key": "image.about.today.photo",
+      "section": "О компании",
+      "group": "Сегодня",
+      "label": "Фото",
+      "type": "image",
+      "value": "src/assets/about/about-company-enhanced.png",
+      "sourceValue": "src/assets/about/about-company-enhanced.png"
+    },
+    {
+      "key": "image.about.categories.image",
+      "section": "О компании",
+      "group": "Категории",
+      "label": "Иллюстрация",
+      "type": "image",
+      "value": "src/assets/about/three-category-glasses.png",
+      "sourceValue": "src/assets/about/three-category-glasses.png"
+    },
+    {
+      "key": "image.about.hero.divider",
+      "section": "О компании",
+      "group": "Первый экран",
+      "label": "Разделитель",
+      "type": "image",
+      "value": "src/assets/heroes/about/divider.png",
+      "sourceValue": "src/assets/heroes/about/divider.png"
+    },
+    {
+      "key": "image.about.durdin.portrait",
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "label": "Портрет",
+      "type": "image",
+      "value": "src/assets/about/durdin-portrait.png",
+      "sourceValue": "src/assets/about/durdin-portrait.png"
+    },
+    {
+      "key": "image.about.awards.interfood-image",
+      "section": "О компании",
+      "group": "Награды",
+      "label": "Диплом interfood",
+      "type": "image",
+      "value": "src/assets/awards/award-interfood-2007.jpg",
+      "sourceValue": "src/assets/awards/award-interfood-2007.jpg"
+    },
+    {
+      "key": "image.about.awards.medovukha-fest-2016-image",
+      "section": "О компании",
+      "group": "Награды",
+      "label": "Диплом medovukha fest 2016",
+      "type": "image",
+      "value": "src/assets/awards/award-medovukha-fest-2016.jpg",
+      "sourceValue": "src/assets/awards/award-medovukha-fest-2016.jpg"
+    },
+    {
+      "key": "image.about.awards.new-product-image",
+      "section": "О компании",
+      "group": "Награды",
+      "label": "Диплом new product",
+      "type": "image",
+      "value": "src/assets/awards/award-new-product-2007.jpg",
+      "sourceValue": "src/assets/awards/award-new-product-2007.jpg"
+    },
+    {
+      "key": "image.about.awards.medovukha-fest-2017-participant-image",
+      "section": "О компании",
+      "group": "Награды",
+      "label": "Диплом medovukha fest 2017 participant",
+      "type": "image",
+      "value": "src/assets/awards/award-medovukha-fest-2017-participant.jpg",
+      "sourceValue": "src/assets/awards/award-medovukha-fest-2017-participant.jpg"
+    },
+    {
+      "key": "image.about.awards.medovukha-fest-2017-tasting-image",
+      "section": "О компании",
+      "group": "Награды",
+      "label": "Диплом medovukha fest 2017 tasting",
+      "type": "image",
+      "value": "src/assets/awards/award-medovukha-fest-2017-tasting.jpg",
+      "sourceValue": "src/assets/awards/award-medovukha-fest-2017-tasting.jpg"
+    },
+    {
+      "key": "ru.horeca.hero.title",
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Для ваших\nгостей",
+      "sourceValue": "Для ваших\nгостей"
+    },
+    {
+      "key": "ru.horeca.hero.tasting-link",
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "label": "Кнопка дегустации",
+      "type": "text",
+      "value": "Заказать дегустационный сет",
+      "sourceValue": "Заказать дегустационный сет"
+    },
+    {
+      "key": "ru.horeca.assortment.title",
+      "section": "HoReCa",
+      "group": "Ассортимент",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Три характера\nдля вашей карты",
+      "sourceValue": "Три характера\nдля вашей карты"
+    },
+    {
+      "key": "ru.horeca.assortment.description",
+      "section": "HoReCa",
+      "group": "Ассортимент",
+      "label": "Описание",
+      "type": "text",
+      "value": "Пряные, яблочные и грушевые вкусы. Выберите сорта для своего бара или ресторана — от сухих до сладких.",
+      "sourceValue": "Пряные, яблочные и грушевые вкусы. Выберите сорта для своего бара или ресторана — от сухих до сладких."
+    },
+    {
+      "key": "ru.horeca.formats.title",
+      "section": "HoReCa",
+      "group": "Форматы поставки",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Напитки\nв нужном\nформате",
+      "sourceValue": "Напитки\nв нужном\nформате"
+    },
+    {
+      "key": "ru.horeca.formats.description",
+      "section": "HoReCa",
+      "group": "Форматы поставки",
+      "label": "Описание",
+      "type": "text",
+      "value": "Поставляем оптом. Формат тары и ассортимент согласуем при обсуждении заказа.",
+      "sourceValue": "Поставляем оптом. Формат тары и ассортимент согласуем при обсуждении заказа."
+    },
+    {
+      "key": "ru.horeca.formats.kegs-title",
+      "section": "HoReCa",
+      "group": "Форматы поставки",
+      "label": "Название для кег",
+      "type": "text",
+      "value": "Многооборотные кеги",
+      "sourceValue": "Многооборотные кеги"
+    },
+    {
+      "key": "ru.horeca.formats.kegs-description",
+      "section": "HoReCa",
+      "group": "Форматы поставки",
+      "label": "Описание кег",
+      "type": "text",
+      "value": "Медовуха, сидр и пуаре для подачи в розлив. Доступные сорта и условия работы с многооборотной тарой уточните в отделе продаж.",
+      "sourceValue": "Медовуха, сидр и пуаре для подачи в розлив. Доступные сорта и условия работы с многооборотной тарой уточните в отделе продаж."
+    },
+    {
+      "key": "ru.horeca.formats.pet-title",
+      "section": "HoReCa",
+      "group": "Форматы поставки",
+      "label": "ПЭТ-тара",
+      "type": "text",
+      "value": "Одноразовая ПЭТ-тара",
+      "sourceValue": "Одноразовая ПЭТ-тара"
+    },
+    {
+      "key": "ru.horeca.formats.pet-description",
+      "section": "HoReCa",
+      "group": "Форматы поставки",
+      "label": "Описание ПЭТ-тары",
+      "type": "text",
+      "value": "Другой формат оптовой поставки — по согласованию с покупателем. Для знакомства с напитками подготовим выбранные сорта в ПЭТ-бутылках для дегустации.",
+      "sourceValue": "Другой формат оптовой поставки — по согласованию с покупателем. Для знакомства с напитками подготовим выбранные сорта в ПЭТ-бутылках для дегустации."
+    },
+    {
+      "key": "ru.horeca.delivery.title",
+      "section": "HoReCa",
+      "group": "Доставка",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Из Петербурга\nк вашим гостям",
+      "sourceValue": "Из Петербурга\nк вашим гостям"
+    },
+    {
+      "key": "ru.horeca.delivery.description",
+      "section": "HoReCa",
+      "group": "Доставка",
+      "label": "Описание",
+      "type": "text",
+      "value": "В Петербурге и области доставляем сами, в других регионах работаем с дистрибьюторами.",
+      "sourceValue": "В Петербурге и области доставляем сами, в других регионах работаем с дистрибьюторами."
+    },
+    {
+      "key": "ru.horeca.delivery.local-title",
+      "section": "HoReCa",
+      "group": "Доставка",
+      "label": "Заголовок местной доставки",
+      "type": "text",
+      "value": "Санкт-Петербург и область",
+      "sourceValue": "Санкт-Петербург и область"
+    },
+    {
+      "key": "ru.horeca.delivery.local-description",
+      "section": "HoReCa",
+      "group": "Доставка",
+      "label": "Описание местной доставки",
+      "type": "text",
+      "value": "Доставляем напитки собственным транспортом. Адрес заведения и детали поставки обсудите с отделом продаж.",
+      "sourceValue": "Доставляем напитки собственным транспортом. Адрес заведения и детали поставки обсудите с отделом продаж."
+    },
+    {
+      "key": "ru.horeca.delivery.regions-title",
+      "section": "HoReCa",
+      "group": "Доставка",
+      "label": "Заголовок доставки по регионам",
+      "type": "text",
+      "value": "Другие регионы",
+      "sourceValue": "Другие регионы"
+    },
+    {
+      "key": "ru.horeca.delivery.regions-description",
+      "section": "HoReCa",
+      "group": "Доставка",
+      "label": "Описание доставки по регионам",
+      "type": "text",
+      "value": "Работаем через региональных дистрибьюторов. Свяжитесь с нами, чтобы уточнить возможность поставки в ваш город.",
+      "sourceValue": "Работаем через региональных дистрибьюторов. Свяжитесь с нами, чтобы уточнить возможность поставки в ваш город."
+    },
+    {
+      "key": "ru.horeca.contact.title",
+      "section": "HoReCa",
+      "group": "Связаться",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Начнём со знакомства",
+      "sourceValue": "Начнём со знакомства"
+    },
+    {
+      "key": "ru.horeca.contact.action-label",
+      "section": "HoReCa",
+      "group": "Связаться",
+      "label": "Подпись кнопки",
+      "type": "text",
+      "value": "Обсудить поставку и дегустацию",
+      "sourceValue": "Обсудить поставку и дегустацию"
+    },
+    {
+      "key": "ru.horeca.contact.action-title",
+      "section": "HoReCa",
+      "group": "Связаться",
+      "label": "Кнопка",
+      "type": "text",
+      "value": "Связаться с отделом продаж",
+      "sourceValue": "Связаться с отделом продаж"
+    },
+    {
+      "key": "ru.horeca.contact.inquiry",
+      "section": "HoReCa",
+      "group": "Связаться",
+      "label": "Как оставить заявку",
+      "type": "text",
+      "value": "Расскажите о своём заведении: в каком городе работаете, какие напитки ищете и какой формат поставки вам нужен.",
+      "sourceValue": "Расскажите о своём заведении: в каком городе работаете, какие напитки ищете и какой формат поставки вам нужен."
+    },
+    {
+      "key": "ru.horeca.contact.tasting",
+      "section": "HoReCa",
+      "group": "Связаться",
+      "label": "Как организована дегустация",
+      "type": "text",
+      "value": "Обсудим ассортимент и оптовые цены. Перед поставкой подготовим выбранные напитки для дегустации в ПЭТ-бутылках.",
+      "sourceValue": "Обсудим ассортимент и оптовые цены. Перед поставкой подготовим выбранные напитки для дегустации в ПЭТ-бутылках."
+    },
+    {
+      "key": "ru.horeca.hero.description",
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Медовуха, сидр и пуаре «МЁДВЕДЬ»\nдля баров и ресторанов. Поставляем напитки оптом\nв многооборотных кегах и одноразовой ПЭТ-таре.",
+      "sourceValue": "Медовуха, сидр и пуаре «МЁДВЕДЬ»\nдля баров и ресторанов. Поставляем напитки оптом\nв многооборотных кегах и одноразовой ПЭТ-таре."
+    },
+    {
+      "key": "image.horeca.hero.foreground",
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "label": "Передний слой",
+      "type": "image",
+      "value": "src/assets/heroes/horeca/foreground.png",
+      "sourceValue": "src/assets/heroes/horeca/foreground.png"
+    },
+    {
+      "key": "image.horeca.hero.middle",
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "label": "Средний слой",
+      "type": "image",
+      "value": "src/assets/heroes/horeca/middle.png",
+      "sourceValue": "src/assets/heroes/horeca/middle.png"
+    },
+    {
+      "key": "image.horeca.hero.cover",
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/horeca/background.png",
+      "sourceValue": "src/assets/heroes/horeca/background.png"
+    },
+    {
+      "key": "image.horeca.hero.divider",
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "label": "Разделитель",
+      "type": "image",
+      "value": "src/assets/heroes/horeca/divider.png",
+      "sourceValue": "src/assets/heroes/horeca/divider.png"
+    },
+    {
+      "key": "image.horeca.delivery.image",
+      "section": "HoReCa",
+      "group": "Доставка",
+      "label": "Иллюстрация",
+      "type": "image",
+      "value": "src/assets/horeca/delivery-horse-cart.png",
+      "sourceValue": "src/assets/horeca/delivery-horse-cart.png"
+    },
+    {
+      "key": "ru.horeca.cocktails.title",
+      "section": "HoReCa",
+      "group": "Коктейли",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Наш вкус —\nваш коктейль",
+      "sourceValue": "Наш вкус —\nваш коктейль"
+    },
+    {
+      "key": "ru.horeca.cocktails.slider-label",
+      "section": "HoReCa",
+      "group": "Коктейли",
+      "label": "Подпись слайдера",
+      "type": "text",
+      "value": "Рецепты коктейлей. Листайте стрелками или свайпом",
+      "sourceValue": "Рецепты коктейлей. Листайте стрелками или свайпом"
+    },
+    {
+      "key": "ru.horeca.cocktails.previous-label",
+      "section": "HoReCa",
+      "group": "Коктейли",
+      "label": "Предыдущий рецепт",
+      "type": "text",
+      "value": "Предыдущий рецепт",
+      "sourceValue": "Предыдущий рецепт"
+    },
+    {
+      "key": "ru.horeca.cocktails.next-label",
+      "section": "HoReCa",
+      "group": "Коктейли",
+      "label": "Следующий рецепт",
+      "type": "text",
+      "value": "Следующий рецепт",
+      "sourceValue": "Следующий рецепт"
+    },
+    {
+      "key": "image.horeca.cocktails.book-cover",
+      "section": "HoReCa",
+      "group": "Коктейли",
+      "label": "Обложка книги",
+      "type": "image",
+      "value": "src/assets/horeca/cocktails/cocktails-book-cover.png",
+      "sourceValue": "src/assets/horeca/cocktails/cocktails-book-cover.png"
+    },
+    {
+      "key": "image.horeca.cocktails.illustrated-pages",
+      "section": "HoReCa",
+      "group": "Коктейли",
+      "label": "Разворот с иллюстрацией",
+      "type": "image",
+      "value": "src/assets/horeca/cocktails/cocktails-book-pages-ink.png",
+      "sourceValue": "src/assets/horeca/cocktails/cocktails-book-pages-ink.png"
+    },
+    {
+      "key": "image.horeca.cocktails.plain-pages",
+      "section": "HoReCa",
+      "group": "Коктейли",
+      "label": "Чистый разворот",
+      "type": "image",
+      "value": "src/assets/horeca/cocktails/cocktails-book-pages.png",
+      "sourceValue": "src/assets/horeca/cocktails/cocktails-book-pages.png"
+    },
+    {
+      "key": "ru.contacts.departments.title",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Связаться",
+      "sourceValue": "Связаться"
+    },
+    {
+      "key": "ru.contacts.departments.description",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Описание",
+      "type": "text",
+      "value": "Выберите контакт в зависимости от вашего вопроса.",
+      "sourceValue": "Выберите контакт в зависимости от вашего вопроса."
+    },
+    {
+      "key": "ru.contacts.address.title",
+      "section": "Контакты",
+      "group": "Адрес",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Наш адрес",
+      "sourceValue": "Наш адрес"
+    },
+    {
+      "key": "ru.contacts.address.directions",
+      "section": "Контакты",
+      "group": "Адрес",
+      "label": "Описание проезда",
+      "type": "text",
+      "value": "Въезд со стороны набережной Обводного канала, между домами 205А и 207Б.",
+      "sourceValue": "Въезд со стороны набережной Обводного канала, между домами 205А и 207Б."
+    },
+    {
+      "key": "ru.contacts.address.route-link",
+      "section": "Контакты",
+      "group": "Адрес",
+      "label": "Кнопка маршрута",
+      "type": "text",
+      "value": "Построить маршрут",
+      "sourceValue": "Построить маршрут"
+    },
+    {
+      "key": "ru.contacts.catalog.title",
+      "section": "Контакты",
+      "group": "Наши напитки",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Наши напитки",
+      "sourceValue": "Наши напитки"
+    },
+    {
+      "key": "ru.contacts.catalog.description",
+      "section": "Контакты",
+      "group": "Наши напитки",
+      "label": "Описание",
+      "type": "text",
+      "value": "Выберите формат поставки — покажем подходящий ассортимент.",
+      "sourceValue": "Выберите формат поставки — покажем подходящий ассортимент."
+    },
+    {
+      "key": "ru.contacts.catalog.kegs-label",
+      "section": "Контакты",
+      "group": "Наши напитки",
+      "label": "Подпись ссылки на кеги",
+      "type": "text",
+      "value": "Оптовые поставки",
+      "sourceValue": "Оптовые поставки"
+    },
+    {
+      "key": "ru.contacts.catalog.kegs-title",
+      "section": "Контакты",
+      "group": "Наши напитки",
+      "label": "Название для кег",
+      "type": "text",
+      "value": "Кеги 30 л",
+      "sourceValue": "Кеги 30 л"
+    },
+    {
+      "key": "ru.contacts.catalog.packaged-label",
+      "section": "Контакты",
+      "group": "Наши напитки",
+      "label": "Подпись ссылки на фасовку",
+      "type": "text",
+      "value": "Бутылки и банки",
+      "sourceValue": "Бутылки и банки"
+    },
+    {
+      "key": "ru.contacts.catalog.packaged-title",
+      "section": "Контакты",
+      "group": "Наши напитки",
+      "label": "Ссылка на фасовку",
+      "type": "text",
+      "value": "Фасовка",
+      "sourceValue": "Фасовка"
+    },
+    {
+      "key": "image.contacts.hero.middle",
+      "section": "Контакты",
+      "group": "Первый экран",
+      "label": "Средний слой",
+      "type": "image",
+      "value": "src/assets/heroes/contacts/middle.png",
+      "sourceValue": "src/assets/heroes/contacts/middle.png"
+    },
+    {
+      "key": "image.contacts.hero.divider",
+      "section": "Контакты",
+      "group": "Первый экран",
+      "label": "Разделитель",
+      "type": "image",
+      "value": "src/assets/heroes/contacts/divider.png",
+      "sourceValue": "src/assets/heroes/contacts/divider.png"
+    },
+    {
+      "key": "ru.not-found.message.description",
+      "section": "Страница 404",
+      "group": "Сообщение",
+      "label": "Описание",
+      "type": "text",
+      "value": "Страница не найдена.",
+      "sourceValue": "Страница не найдена."
+    },
+    {
+      "key": "ru.not-found.message.home-link",
+      "section": "Страница 404",
+      "group": "Сообщение",
+      "label": "Кнопка на главную",
+      "type": "text",
+      "value": "На главную",
+      "sourceValue": "На главную"
+    },
+    {
+      "key": "ru.home.products.title",
+      "section": "Главная",
+      "group": "Продукция",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Продукция",
+      "sourceValue": "Продукция"
+    },
+    {
+      "key": "ru.home.products.selection-label",
+      "section": "Главная",
+      "group": "Продукция",
+      "label": "Подпись выбранного напитка",
+      "type": "text",
+      "value": "Выбран напиток:",
+      "sourceValue": "Выбран напиток:"
+    },
+    {
+      "key": "ru.about.categories.link",
+      "section": "О компании",
+      "group": "Категории",
+      "label": "Кнопка каталога",
+      "type": "text",
+      "value": "Перейти в каталог",
+      "sourceValue": "Перейти в каталог"
+    },
+    {
+      "key": "ru.about.awards.interfood.year",
+      "section": "О компании",
+      "group": "Интерфуд 2007",
+      "label": "Год",
+      "type": "text",
+      "value": "2007",
+      "sourceValue": "2007"
+    },
+    {
+      "key": "ru.about.awards.interfood.title",
+      "section": "О компании",
+      "group": "Интерфуд 2007",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Золотая медаль «Интерфуд»",
+      "sourceValue": "Золотая медаль «Интерфуд»"
+    },
+    {
+      "key": "ru.about.awards.interfood.text",
+      "section": "О компании",
+      "group": "Интерфуд 2007",
+      "label": "Описание",
+      "type": "text",
+      "value": "Лучшая продовольственная продукция.",
+      "sourceValue": "Лучшая продовольственная продукция."
+    },
+    {
+      "key": "ru.about.awards.new-product.year",
+      "section": "О компании",
+      "group": "Новая продукция 2007",
+      "label": "Год",
+      "type": "text",
+      "value": "2007",
+      "sourceValue": "2007"
+    },
+    {
+      "key": "ru.about.awards.new-product.title",
+      "section": "О компании",
+      "group": "Новая продукция 2007",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Новая продукция Петербурга",
+      "sourceValue": "Новая продукция Петербурга"
+    },
+    {
+      "key": "ru.about.awards.new-product.text",
+      "section": "О компании",
+      "group": "Новая продукция 2007",
+      "label": "Описание",
+      "type": "text",
+      "value": "Смотр-конкурс «Лучшая продовольственная продукция».",
+      "sourceValue": "Смотр-конкурс «Лучшая продовольственная продукция»."
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2016.year",
+      "section": "О компании",
+      "group": "Медовуха Fest 2016",
+      "label": "Год",
+      "type": "text",
+      "value": "2016",
+      "sourceValue": "2016"
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2016.title",
+      "section": "О компании",
+      "group": "Медовуха Fest 2016",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Народная дегустация",
+      "sourceValue": "Народная дегустация"
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2016.text",
+      "section": "О компании",
+      "group": "Медовуха Fest 2016",
+      "label": "Описание",
+      "type": "text",
+      "value": "Потребительский конкурс «Медовуха Fest».",
+      "sourceValue": "Потребительский конкурс «Медовуха Fest»."
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2017-participant.year",
+      "section": "О компании",
+      "group": "Медовуха Fest 2017, участие",
+      "label": "Год",
+      "type": "text",
+      "value": "2017",
+      "sourceValue": "2017"
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2017-participant.title",
+      "section": "О компании",
+      "group": "Медовуха Fest 2017, участие",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Участник «Медовуха Fest»",
+      "sourceValue": "Участник «Медовуха Fest»"
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2017-participant.text",
+      "section": "О компании",
+      "group": "Медовуха Fest 2017, участие",
+      "label": "Описание",
+      "type": "text",
+      "value": "За активное участие в гастрономическом фестивале.",
+      "sourceValue": "За активное участие в гастрономическом фестивале."
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2017-tasting.year",
+      "section": "О компании",
+      "group": "Медовуха Fest 2017, дегустация",
+      "label": "Год",
+      "type": "text",
+      "value": "2017",
+      "sourceValue": "2017"
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2017-tasting.title",
+      "section": "О компании",
+      "group": "Медовуха Fest 2017, дегустация",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Народная дегустация",
+      "sourceValue": "Народная дегустация"
+    },
+    {
+      "key": "ru.about.awards.medovukha-fest-2017-tasting.text",
+      "section": "О компании",
+      "group": "Медовуха Fest 2017, дегустация",
+      "label": "Описание",
+      "type": "text",
+      "value": "Потребительский конкурс «Медовуха Fest».",
+      "sourceValue": "Потребительский конкурс «Медовуха Fest»."
+    },
+    {
+      "key": "ru.production.ingredients.honey.title",
+      "section": "Производство",
+      "group": "Состав: мёд",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Основа медовухи",
+      "sourceValue": "Основа медовухи"
+    },
+    {
+      "key": "ru.production.ingredients.honey.description",
+      "section": "Производство",
+      "group": "Состав: мёд",
+      "label": "Описание",
+      "type": "text",
+      "value": "Цветочный и гречишный мёд формируют основу напитка, а патока дополняет рецептуру.",
+      "sourceValue": "Цветочный и гречишный мёд формируют основу напитка, а патока дополняет рецептуру."
+    },
+    {
+      "key": "ru.production.ingredients.fruit-malt.title",
+      "section": "Производство",
+      "group": "Состав: фрукты и солод",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Фрукты и солод",
+      "sourceValue": "Фрукты и солод"
+    },
+    {
+      "key": "ru.production.ingredients.fruit-malt.description",
+      "section": "Производство",
+      "group": "Состав: фрукты и солод",
+      "label": "Описание",
+      "type": "text",
+      "value": "Используем соки из ягод и фруктов, квасное сусло и солод.",
+      "sourceValue": "Используем соки из ягод и фруктов, квасное сусло и солод."
+    },
+    {
+      "key": "ru.production.ingredients.herbs-spices.title",
+      "section": "Производство",
+      "group": "Состав: травы и пряности",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Травы и пряности",
+      "sourceValue": "Травы и пряности"
+    },
+    {
+      "key": "ru.production.ingredients.herbs-spices.description",
+      "section": "Производство",
+      "group": "Состав: травы и пряности",
+      "label": "Описание",
+      "type": "text",
+      "value": "Подбираем сочетания для каждого сорта и добавляем их на этапе дображивания.",
+      "sourceValue": "Подбираем сочетания для каждого сорта и добавляем их на этапе дображивания."
+    },
+    {
+      "key": "ru.production.process.brewing.title",
+      "section": "Производство",
+      "group": "Этап: варка",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Варка",
+      "sourceValue": "Варка"
+    },
+    {
+      "key": "ru.production.process.brewing.description",
+      "section": "Производство",
+      "group": "Этап: варка",
+      "label": "Описание",
+      "type": "text",
+      "value": "Натуральные ингредиенты варятся в котле по рецептуре будущего напитка.",
+      "sourceValue": "Натуральные ингредиенты варятся в котле по рецептуре будущего напитка."
+    },
+    {
+      "key": "ru.production.process.fermentation.title",
+      "section": "Производство",
+      "group": "Этап: брожение",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Брожение",
+      "sourceValue": "Брожение"
+    },
+    {
+      "key": "ru.production.process.fermentation.description",
+      "section": "Производство",
+      "group": "Этап: брожение",
+      "label": "Описание",
+      "type": "text",
+      "value": "Полученное сусло охлаждается, поступает в отдельную ёмкость, после чего в него добавляются дрожжи.",
+      "sourceValue": "Полученное сусло охлаждается, поступает в отдельную ёмкость, после чего в него добавляются дрожжи."
+    },
+    {
+      "key": "ru.production.process.conditioning.title",
+      "section": "Производство",
+      "group": "Этап: дображивание",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Дображивание",
+      "sourceValue": "Дображивание"
+    },
+    {
+      "key": "ru.production.process.conditioning.description",
+      "section": "Производство",
+      "group": "Этап: дображивание",
+      "label": "Описание",
+      "type": "text",
+      "value": "Сусло снимается с дрожжей и выдерживается в танке с травами и пряностями, которые формируют вкус сорта.",
+      "sourceValue": "Сусло снимается с дрожжей и выдерживается в танке с травами и пряностями, которые формируют вкус сорта."
+    },
+    {
+      "key": "ru.production.process.bottling.title",
+      "section": "Производство",
+      "group": "Этап: розлив",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Розлив",
+      "sourceValue": "Розлив"
+    },
+    {
+      "key": "ru.production.process.bottling.description",
+      "section": "Производство",
+      "group": "Этап: розлив",
+      "label": "Описание",
+      "type": "text",
+      "value": "Через несколько недель готовый напиток отправляется на розлив и дальнейшую транспортировку.",
+      "sourceValue": "Через несколько недель готовый напиток отправляется на розлив и дальнейшую транспортировку."
+    },
+    {
+      "key": "ru.production.quality.ingredients",
+      "section": "Производство",
+      "group": "Качество",
+      "label": "Сырьё",
+      "type": "text",
+      "value": "Натуральное сырьё без добавления спирта",
+      "sourceValue": "Натуральное сырьё без добавления спирта"
+    },
+    {
+      "key": "ru.production.quality.water",
+      "section": "Производство",
+      "group": "Качество",
+      "label": "Вода",
+      "type": "text",
+      "value": "Подготовленная вода",
+      "sourceValue": "Подготовленная вода"
+    },
+    {
+      "key": "ru.production.quality.suppliers",
+      "section": "Производство",
+      "group": "Качество",
+      "label": "Поставщики",
+      "type": "text",
+      "value": "Проверенные поставщики",
+      "sourceValue": "Проверенные поставщики"
+    },
+    {
+      "key": "ru.production.quality.control",
+      "section": "Производство",
+      "group": "Качество",
+      "label": "Контроль",
+      "type": "text",
+      "value": "Контроль времени и температуры",
+      "sourceValue": "Контроль времени и температуры"
+    },
+    {
+      "key": "ru.contacts.address.street",
+      "section": "Контакты",
+      "group": "Адрес",
+      "label": "Адрес завода",
+      "type": "text",
+      "value": "190020, Санкт-Петербург, Курляндская ул., д. 28, литер Г, помещение 75",
+      "sourceValue": "190020, Санкт-Петербург, Курляндская ул., д. 28, литер Г, помещение 75"
+    },
+    {
+      "key": "ru.contacts.address.map-title",
+      "section": "Контакты",
+      "group": "Адрес",
+      "label": "Подпись карты",
+      "type": "text",
+      "value": "Яндекс Карта: Курляндская улица, 28Г, Санкт-Петербург",
+      "sourceValue": "Яндекс Карта: Курляндская улица, 28Г, Санкт-Петербург"
+    },
+    {
+      "key": "ru.contacts.departments.general.label",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Общие вопросы",
+      "type": "text",
+      "value": "Общие вопросы",
+      "sourceValue": "Общие вопросы"
+    },
+    {
+      "key": "ru.contacts.departments.general.title",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Название завода",
+      "type": "text",
+      "value": "Завод «МЁДВЕДЬ»",
+      "sourceValue": "Завод «МЁДВЕДЬ»"
+    },
+    {
+      "key": "ru.contacts.departments.general.hours",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Часы работы завода",
+      "type": "text",
+      "value": "Пн–пт, 9:30–18:00",
+      "sourceValue": "Пн–пт, 9:30–18:00"
+    },
+    {
+      "key": "ru.contacts.departments.sales.label",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Сотрудничество и поставки",
+      "type": "text",
+      "value": "Сотрудничество и поставки",
+      "sourceValue": "Сотрудничество и поставки"
+    },
+    {
+      "key": "ru.contacts.departments.sales.title",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Название отдела продаж",
+      "type": "text",
+      "value": "Оптовые продажи",
+      "sourceValue": "Оптовые продажи"
+    },
+    {
+      "key": "ru.contacts.departments.sales.hours",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Часы работы отдела продаж",
+      "type": "text",
+      "value": "Пн–пт, 9:30–20:00",
+      "sourceValue": "Пн–пт, 9:30–20:00"
+    },
+    {
+      "key": "ru.contacts.departments.sales.manager",
+      "section": "Контакты",
+      "group": "Отделы",
+      "label": "Имя менеджера",
+      "type": "text",
+      "value": "Дмитрий",
+      "sourceValue": "Дмитрий"
+    },
+    {
+      "key": "ru.medovuha.hero.title",
+      "section": "Медовуха",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Медовуха",
+      "sourceValue": "Медовуха"
+    },
+    {
+      "key": "ru.medovuha.hero.image-alt",
+      "section": "Медовуха",
+      "group": "Первый экран",
+      "label": "Описание изображения",
+      "type": "text",
+      "value": "Бокал медовухи",
+      "sourceValue": "Бокал медовухи"
+    },
+    {
+      "key": "ru.medovuha.hero.description",
+      "section": "Медовуха",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Мягкий вкус,\nсочные фруктовые ноты\nи яркий аромат пряностей.",
+      "sourceValue": "Мягкий вкус,\nсочные фруктовые ноты\nи яркий аромат пряностей."
+    },
+    {
+      "key": "image.medovuha.hero.glass",
+      "section": "Медовуха",
+      "group": "Первый экран",
+      "label": "Бокал",
+      "type": "image",
+      "value": "src/assets/products/category-glasses/mead-glass.png",
+      "sourceValue": "src/assets/products/category-glasses/mead-glass.png"
+    },
+    {
+      "key": "image.medovuha.hero.cover",
+      "section": "Медовуха",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/drink-category/background.png",
+      "sourceValue": "src/assets/heroes/drink-category/background.png"
+    },
+    {
+      "key": "image.medovuha.hero.decoration",
+      "section": "Медовуха",
+      "group": "Первый экран",
+      "label": "Иллюстрация",
+      "type": "image",
+      "value": "src/assets/heroes/drink-category/side-ingredients.png",
+      "sourceValue": "src/assets/heroes/drink-category/side-ingredients.png"
+    },
+    {
+      "key": "ru.sidr.hero.title",
+      "section": "Сидр",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Сидр",
+      "sourceValue": "Сидр"
+    },
+    {
+      "key": "ru.sidr.hero.image-alt",
+      "section": "Сидр",
+      "group": "Первый экран",
+      "label": "Описание изображения",
+      "type": "text",
+      "value": "Бокал яблочного сидра",
+      "sourceValue": "Бокал яблочного сидра"
+    },
+    {
+      "key": "ru.sidr.hero.description",
+      "section": "Сидр",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Яблочная свежесть,\nприятная кислинка\nи выразительный фруктовый вкус.",
+      "sourceValue": "Яблочная свежесть,\nприятная кислинка\nи выразительный фруктовый вкус."
+    },
+    {
+      "key": "image.sidr.hero.glass",
+      "section": "Сидр",
+      "group": "Первый экран",
+      "label": "Бокал",
+      "type": "image",
+      "value": "src/assets/products/category-glasses/cider-glass.png",
+      "sourceValue": "src/assets/products/category-glasses/cider-glass.png"
+    },
+    {
+      "key": "image.sidr.hero.cover",
+      "section": "Сидр",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/drink-category/background.png",
+      "sourceValue": "src/assets/heroes/drink-category/background.png"
+    },
+    {
+      "key": "image.sidr.hero.decoration",
+      "section": "Сидр",
+      "group": "Первый экран",
+      "label": "Иллюстрация",
+      "type": "image",
+      "value": "src/assets/heroes/drink-category/side-ingredients.png",
+      "sourceValue": "src/assets/heroes/drink-category/side-ingredients.png"
+    },
+    {
+      "key": "ru.puare.hero.title",
+      "section": "Пуаре",
+      "group": "Первый экран",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Пуаре",
+      "sourceValue": "Пуаре"
+    },
+    {
+      "key": "ru.puare.hero.image-alt",
+      "section": "Пуаре",
+      "group": "Первый экран",
+      "label": "Описание изображения",
+      "type": "text",
+      "value": "Бокал грушевого пуаре",
+      "sourceValue": "Бокал грушевого пуаре"
+    },
+    {
+      "key": "ru.puare.hero.description",
+      "section": "Пуаре",
+      "group": "Первый экран",
+      "label": "Описание",
+      "type": "text",
+      "value": "Мягкий вкус спелой груши\nдополняют лёгкая свежесть\nи деликатная терпкость.",
+      "sourceValue": "Мягкий вкус спелой груши\nдополняют лёгкая свежесть\nи деликатная терпкость."
+    },
+    {
+      "key": "image.puare.hero.glass",
+      "section": "Пуаре",
+      "group": "Первый экран",
+      "label": "Бокал",
+      "type": "image",
+      "value": "src/assets/products/category-glasses/perry-glass.png",
+      "sourceValue": "src/assets/products/category-glasses/perry-glass.png"
+    },
+    {
+      "key": "image.puare.hero.cover",
+      "section": "Пуаре",
+      "group": "Первый экран",
+      "label": "Фоновая картинка",
+      "type": "image",
+      "value": "src/assets/heroes/drink-category/background.png",
+      "sourceValue": "src/assets/heroes/drink-category/background.png"
+    },
+    {
+      "key": "image.puare.hero.decoration",
+      "section": "Пуаре",
+      "group": "Первый экран",
+      "label": "Иллюстрация",
+      "type": "image",
+      "value": "src/assets/heroes/drink-category/side-ingredients.png",
+      "sourceValue": "src/assets/heroes/drink-category/side-ingredients.png"
+    },
+    {
+      "key": "ru.shared.supply.title",
+      "section": "Общие",
+      "group": "Оптовые поставки",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Нужна\nпоставка?",
+      "sourceValue": "Нужна\nпоставка?"
+    },
+    {
+      "key": "ru.shared.supply.description",
+      "section": "Общие",
+      "group": "Оптовые поставки",
+      "label": "Описание",
+      "type": "text",
+      "value": "Свяжитесь с отделом оптовых продаж, чтобы\nобсудить ассортимент и условия сотрудничества.",
+      "sourceValue": "Свяжитесь с отделом оптовых продаж, чтобы\nобсудить ассортимент и условия сотрудничества."
+    },
+    {
+      "key": "ru.shared.supply.label",
+      "section": "Общие",
+      "group": "Оптовые поставки",
+      "label": "Кнопка",
+      "type": "text",
+      "value": "Контакты",
+      "sourceValue": "Контакты"
+    },
+    {
+      "key": "image.shared.supply.cover",
+      "section": "Общие",
+      "group": "Оптовые поставки",
+      "label": "Картинка",
+      "type": "image",
+      "value": "src/assets/horeca/delivery-horse-cart-catalog.png",
+      "sourceValue": "src/assets/horeca/delivery-horse-cart-catalog.png"
+    },
+    {
+      "key": "ru.privacy.document.title",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Политика конфиденциальности",
+      "sourceValue": "Политика конфиденциальности"
+    },
+    {
+      "key": "ru.privacy.document.introduction",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Настоящая Политика конфиденциальности персональных данных (далее – Полит",
+      "type": "text",
+      "value": "Настоящая Политика конфиденциальности персональных данных (далее – Политика конфиденциальности) действует в отношении всей информации, которую настоящий сайт, расположенный на доменном имени  www.medved.beer, на котором размещен данный  текст Политики конфиденциальности, может получить о Пользователе, а также любых программ и продуктов, размещенных на нем.",
+      "sourceValue": "Настоящая Политика конфиденциальности персональных данных (далее – Политика конфиденциальности) действует в отношении всей информации, которую настоящий сайт, расположенный на доменном имени  www.medved.beer, на котором размещен данный  текст Политики конфиденциальности, может получить о Пользователе, а также любых программ и продуктов, размещенных на нем."
+    },
+    {
+      "key": "ru.privacy.document.definitions-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1. ОПРЕДЕЛЕНИЕ ТЕРМИНОВ",
+      "sourceValue": "1. ОПРЕДЕЛЕНИЕ ТЕРМИНОВ"
+    },
+    {
+      "key": "ru.privacy.document.definitions-intro",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1.1.  В настоящей Политике конфиденциальности используются следующие термины:",
+      "sourceValue": "1.1.  В настоящей Политике конфиденциальности используются следующие термины:"
+    },
+    {
+      "key": "ru.privacy.document.site-administration",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1.1.1. «Администрация сайта» – сотрудники общества с ограниченной ответственностью «ФАРТ СПБ», юридического лица, созданного по законодательству Российской Федерации и зарегистрированного  по адресу: 190020, г. Санкт-Петербург, ул. Курляндская, д. 28, литер Г, пом. 75 (ООО «ФАРТ СПБ»), уполномоченные на управление сайтом www.medved.beer, действующие от его имени, которые организуют и (или) осуществляют обработку персональных данных Пользователей сайта, а также определяют цели обработки персональных данных, состав персональных данных, подлежащих обработке, действия (операции), совершаемые с персональными данными.",
+      "sourceValue": "1.1.1. «Администрация сайта» – сотрудники общества с ограниченной ответственностью «ФАРТ СПБ», юридического лица, созданного по законодательству Российской Федерации и зарегистрированного  по адресу: 190020, г. Санкт-Петербург, ул. Курляндская, д. 28, литер Г, пом. 75 (ООО «ФАРТ СПБ»), уполномоченные на управление сайтом www.medved.beer, действующие от его имени, которые организуют и (или) осуществляют обработку персональных данных Пользователей сайта, а также определяют цели обработки персональных данных, состав персональных данных, подлежащих обработке, действия (операции), совершаемые с персональными данными."
+    },
+    {
+      "key": "ru.privacy.document.personal-data",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1.1.2. «Персональные данные» - любая информация, относящаяся к прямо или косвенно к определенному или определяемому физическому лицу (субъекту персональных данных) в понимании применимого законодательства.",
+      "sourceValue": "1.1.2. «Персональные данные» - любая информация, относящаяся к прямо или косвенно к определенному или определяемому физическому лицу (субъекту персональных данных) в понимании применимого законодательства."
+    },
+    {
+      "key": "ru.privacy.document.processing",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1.1.3. «Обработка персональных данных» - любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.",
+      "sourceValue": "1.1.3. «Обработка персональных данных» - любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных."
+    },
+    {
+      "key": "ru.privacy.document.confidentiality",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1.1.4. «Конфиденциальность персональных данных» - обязательное для соблюдения Администрацией сайта требование не допускать их умышленного распространения без согласия субъекта персональных данных или наличия иного законного основания.",
+      "sourceValue": "1.1.4. «Конфиденциальность персональных данных» - обязательное для соблюдения Администрацией сайта требование не допускать их умышленного распространения без согласия субъекта персональных данных или наличия иного законного основания."
+    },
+    {
+      "key": "ru.privacy.document.user",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1.1.5. «Пользователь сайта (далее Пользователь)» – лицо, имеющее доступ к сайту www.medved.beer, посредством сети Интернет и использующее данный сайт для своих целей.",
+      "sourceValue": "1.1.5. «Пользователь сайта (далее Пользователь)» – лицо, имеющее доступ к сайту www.medved.beer, посредством сети Интернет и использующее данный сайт для своих целей."
+    },
+    {
+      "key": "ru.privacy.document.cookies",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1.1.6. «Cookies» — небольшой фрагмент данных, отправленный веб-сервером и хранимый на компьютере пользователя, который веб-клиент или веб-браузер каждый раз пересылает веб-серверу в HTTP-запросе при попытке открыть страницу соответствующего сайта.",
+      "sourceValue": "1.1.6. «Cookies» — небольшой фрагмент данных, отправленный веб-сервером и хранимый на компьютере пользователя, который веб-клиент или веб-браузер каждый раз пересылает веб-серверу в HTTP-запросе при попытке открыть страницу соответствующего сайта."
+    },
+    {
+      "key": "ru.privacy.document.ip-address",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1.1.7. «IP-адрес» — уникальный сетевой адрес узла в компьютерной сети, построенной по протоколу IP.",
+      "sourceValue": "1.1.7. «IP-адрес» — уникальный сетевой адрес узла в компьютерной сети, построенной по протоколу IP."
+    },
+    {
+      "key": "ru.privacy.document.article-2-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "2",
+      "type": "text",
+      "value": "2. ОБЩИЕ ПОЛОЖЕНИЯ",
+      "sourceValue": "2. ОБЩИЕ ПОЛОЖЕНИЯ"
+    },
+    {
+      "key": "ru.privacy.document.article-2-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 2.1",
+      "type": "text",
+      "value": "2.1. Использование Пользователем сайта www.medved.beer означает согласие с настоящей Политикой конфиденциальности и условиями обработки персональных данных Пользователя.",
+      "sourceValue": "2.1. Использование Пользователем сайта www.medved.beer означает согласие с настоящей Политикой конфиденциальности и условиями обработки персональных данных Пользователя."
+    },
+    {
+      "key": "ru.privacy.document.article-2-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 2.2",
+      "type": "text",
+      "value": "2.2. В случае несогласия с условиями Политики конфиденциальности Пользователь должен прекратить использование сайта www.medved.beer.",
+      "sourceValue": "2.2. В случае несогласия с условиями Политики конфиденциальности Пользователь должен прекратить использование сайта www.medved.beer."
+    },
+    {
+      "key": "ru.privacy.document.article-2-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 2.3",
+      "type": "text",
+      "value": "2.3.Настоящая Политика конфиденциальности применяется только к сайту www.medved.beer. Администрация сайта не контролирует и не несет ответственность за сайты третьих лиц, на которые Пользователь может перейти по ссылкам, доступным на данном сайте.",
+      "sourceValue": "2.3.Настоящая Политика конфиденциальности применяется только к сайту www.medved.beer. Администрация сайта не контролирует и не несет ответственность за сайты третьих лиц, на которые Пользователь может перейти по ссылкам, доступным на данном сайте."
+    },
+    {
+      "key": "ru.privacy.document.article-2-4",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 2.4",
+      "type": "text",
+      "value": "2.4. Администрация сайта не проверяет предоставленные Пользователем Персональные данные и не может судить о их достоверности, а также о том, обладает ли Пользователь достаточной правоспособностью для предоставления его Персональных данных. Тем не менее, Администрация сайта исходит из того, что Пользователь предоставляет достоверную и достаточную Персональную информацию и своевременно её обновляет.",
+      "sourceValue": "2.4. Администрация сайта не проверяет предоставленные Пользователем Персональные данные и не может судить о их достоверности, а также о том, обладает ли Пользователь достаточной правоспособностью для предоставления его Персональных данных. Тем не менее, Администрация сайта исходит из того, что Пользователь предоставляет достоверную и достаточную Персональную информацию и своевременно её обновляет."
+    },
+    {
+      "key": "ru.privacy.document.article-3-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "3",
+      "type": "text",
+      "value": "3. ПРЕДМЕТ ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ",
+      "sourceValue": "3. ПРЕДМЕТ ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ"
+    },
+    {
+      "key": "ru.privacy.document.article-3-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.1",
+      "type": "text",
+      "value": "3.1. Настоящая Политика конфиденциальности устанавливает обязательства Администрации сайта www.medved.beer по умышленному неразглашению персональных данных, которые Пользователь предоставляет по разнообразным запросам Администрации сайта (например, при использовании формы обратной связи «Отправить запрос о сотрудничестве», при использовании адресов электронной почты, указанных на сайте в качестве контактных, при оформлении подписки на уведомления и т.п.).",
+      "sourceValue": "3.1. Настоящая Политика конфиденциальности устанавливает обязательства Администрации сайта www.medved.beer по умышленному неразглашению персональных данных, которые Пользователь предоставляет по разнообразным запросам Администрации сайта (например, при использовании формы обратной связи «Отправить запрос о сотрудничестве», при использовании адресов электронной почты, указанных на сайте в качестве контактных, при оформлении подписки на уведомления и т.п.)."
+    },
+    {
+      "key": "ru.privacy.document.article-3-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.2",
+      "type": "text",
+      "value": "3.2. Персональные данные, разрешённые к обработке в рамках настоящей Политики конфиденциальности, предоставляются Пользователем путём заполнения специальных форм на сайте www.medved.beer или путём отправки Пользователем электронных писем на адреса электронной почты, указанные на странице Контакты данного сайта, и обычно включают в себя следующую информацию:",
+      "sourceValue": "3.2. Персональные данные, разрешённые к обработке в рамках настоящей Политики конфиденциальности, предоставляются Пользователем путём заполнения специальных форм на сайте www.medved.beer или путём отправки Пользователем электронных писем на адреса электронной почты, указанные на странице Контакты данного сайта, и обычно включают в себя следующую информацию:"
+    },
+    {
+      "key": "ru.privacy.document.article-3-2-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.2.1",
+      "type": "text",
+      "value": "3.2.1. имя, отчество, фамилию Пользователя;",
+      "sourceValue": "3.2.1. имя, отчество, фамилию Пользователя;"
+    },
+    {
+      "key": "ru.privacy.document.article-3-2-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.2.2",
+      "type": "text",
+      "value": "3.2.2. контактный телефон Пользователя;",
+      "sourceValue": "3.2.2. контактный телефон Пользователя;"
+    },
+    {
+      "key": "ru.privacy.document.article-3-2-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.2.3",
+      "type": "text",
+      "value": "3.2.3. адрес электронной почты (e-mail);",
+      "sourceValue": "3.2.3. адрес электронной почты (e-mail);"
+    },
+    {
+      "key": "ru.privacy.document.article-3-2-4",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.2.4",
+      "type": "text",
+      "value": "3.2.4. содержание поля «*Текст сообщения» формы «Отправить запрос о сотрудничестве», а также содержание электронной почты и вложений.",
+      "sourceValue": "3.2.4. содержание поля «*Текст сообщения» формы «Отправить запрос о сотрудничестве», а также содержание электронной почты и вложений."
+    },
+    {
+      "key": "ru.privacy.document.article-3-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.3",
+      "type": "text",
+      "value": "3.3. Администрация сайта также принимает усилия по защите Персональных данных, которые автоматически передаются в процессе посещения страниц сайта:",
+      "sourceValue": "3.3. Администрация сайта также принимает усилия по защите Персональных данных, которые автоматически передаются в процессе посещения страниц сайта:"
+    },
+    {
+      "key": "ru.privacy.document.visitor-ip",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "IP адрес;",
+      "type": "text",
+      "value": "IP адрес;",
+      "sourceValue": "IP адрес;"
+    },
+    {
+      "key": "ru.privacy.document.visitor-cookies",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "информация из cookies;",
+      "type": "text",
+      "value": "информация из cookies;",
+      "sourceValue": "информация из cookies;"
+    },
+    {
+      "key": "ru.privacy.document.visitor-browser",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "информация о браузере (или иной программе, которая осуществляет доступ к",
+      "type": "text",
+      "value": "информация о браузере (или иной программе, которая осуществляет доступ к сайту);",
+      "sourceValue": "информация о браузере (или иной программе, которая осуществляет доступ к сайту);"
+    },
+    {
+      "key": "ru.privacy.document.visitor-access-time",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "время доступа;",
+      "type": "text",
+      "value": "время доступа;",
+      "sourceValue": "время доступа;"
+    },
+    {
+      "key": "ru.privacy.document.visitor-pages",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "посещенные адреса страниц;",
+      "type": "text",
+      "value": "посещенные адреса страниц;",
+      "sourceValue": "посещенные адреса страниц;"
+    },
+    {
+      "key": "ru.privacy.document.visitor-referrer",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "реферер (адрес предыдущей страницы) и т",
+      "type": "text",
+      "value": "реферер (адрес предыдущей страницы) и т.п.",
+      "sourceValue": "реферер (адрес предыдущей страницы) и т.п."
+    },
+    {
+      "key": "ru.privacy.document.article-3-3-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.3.1",
+      "type": "text",
+      "value": "3.3.1. Отключение cookies может повлечь невозможность доступа к сайту.",
+      "sourceValue": "3.3.1. Отключение cookies может повлечь невозможность доступа к сайту."
+    },
+    {
+      "key": "ru.privacy.document.article-3-3-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.3.2",
+      "type": "text",
+      "value": "3.3.2. Сайт осуществляет сбор статистики об IP-адресах своих посетителей. Данная информация используется с целью выявления и решения технических проблем, для контроля корректности проводимых операций.",
+      "sourceValue": "3.3.2. Сайт осуществляет сбор статистики об IP-адресах своих посетителей. Данная информация используется с целью выявления и решения технических проблем, для контроля корректности проводимых операций."
+    },
+    {
+      "key": "ru.privacy.document.article-3-4",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.4",
+      "type": "text",
+      "value": "3.4. Любая иная персональная информация неоговоренная выше (история покупок, используемые браузеры и операционные системы и т.д.) не подлежит умышленному разглашению, за исключением случаев, предусмотренных в п.п. 5.2. и 5.3. настоящей Политики конфиденциальности.",
+      "sourceValue": "3.4. Любая иная персональная информация неоговоренная выше (история покупок, используемые браузеры и операционные системы и т.д.) не подлежит умышленному разглашению, за исключением случаев, предусмотренных в п.п. 5.2. и 5.3. настоящей Политики конфиденциальности."
+    },
+    {
+      "key": "ru.privacy.document.article-3-5",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 3.5",
+      "type": "text",
+      "value": "3.5. Администрация сайта не собирает целенаправленно чувствительную Персональную информацию (данные о расовом и этническом происхождении, биометрические данные, данные о религиозных верованиях, политических убеждениях, членстве в профессиональных ассоциациях, политических и общественных организациях, состоянии здоровья, особенностях сексуального поведения, криминальном прошлом (данные о вынесенных и исполненных обвинительных судебных приговорах по уголовным делам. В случае, если Пользователь самостоятельно по своей инициативе предоставляет их Администрации сайта, Пользователь должен принимать во внимание, что Администрация сайта не может запросить его согласие обработку таких данных, поскольку не осведомлена заранее о потенциально чувствительном характере Персональной информации, которую Пользователь может предоставить Администрации сайта.",
+      "sourceValue": "3.5. Администрация сайта не собирает целенаправленно чувствительную Персональную информацию (данные о расовом и этническом происхождении, биометрические данные, данные о религиозных верованиях, политических убеждениях, членстве в профессиональных ассоциациях, политических и общественных организациях, состоянии здоровья, особенностях сексуального поведения, криминальном прошлом (данные о вынесенных и исполненных обвинительных судебных приговорах по уголовным делам. В случае, если Пользователь самостоятельно по своей инициативе предоставляет их Администрации сайта, Пользователь должен принимать во внимание, что Администрация сайта не может запросить его согласие обработку таких данных, поскольку не осведомлена заранее о потенциально чувствительном характере Персональной информации, которую Пользователь может предоставить Администрации сайта."
+    },
+    {
+      "key": "ru.privacy.document.profiling",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Администрация сайта не собирает данные с целью составления «портрета» По",
+      "type": "text",
+      "value": "Администрация сайта не собирает данные с целью составления «портрета» Пользователя в той степени, при которой это может существенно повлиять на права и свободы Пользователя.",
+      "sourceValue": "Администрация сайта не собирает данные с целью составления «портрета» Пользователя в той степени, при которой это может существенно повлиять на права и свободы Пользователя."
+    },
+    {
+      "key": "ru.privacy.document.article-4-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "4",
+      "type": "text",
+      "value": "4. ПРАВОВАЯ ОСНОВА И ЦЕЛИ СБОРА ПЕРСОНАЛЬНОЙ ИНФОРМАЦИИ ПОЛЬЗОВАТЕЛЯ",
+      "sourceValue": "4. ПРАВОВАЯ ОСНОВА И ЦЕЛИ СБОРА ПЕРСОНАЛЬНОЙ ИНФОРМАЦИИ ПОЛЬЗОВАТЕЛЯ"
+    },
+    {
+      "key": "ru.privacy.document.article-4-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1",
+      "type": "text",
+      "value": "4.1. Администрация сайта www.medved.beer не вправе обрабатывать Персональную информацию Пользователя Сайта без достаточных на то правовых оснований. Поэтому Администрация сайта обрабатывает Персональную информацию Пользователя только в том случае, если:",
+      "sourceValue": "4.1. Администрация сайта www.medved.beer не вправе обрабатывать Персональную информацию Пользователя Сайта без достаточных на то правовых оснований. Поэтому Администрация сайта обрабатывает Персональную информацию Пользователя только в том случае, если:"
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.1",
+      "type": "text",
+      "value": "4.1.1. обработка необходима для выполнения договорных обязательств ООО «ФАРТ СПБ» перед Пользователем, включая обеспечение работы Сайта (например, предоставление актуальной информации о продукции);",
+      "sourceValue": "4.1.1. обработка необходима для выполнения договорных обязательств ООО «ФАРТ СПБ» перед Пользователем, включая обеспечение работы Сайта (например, предоставление актуальной информации о продукции);"
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.2",
+      "type": "text",
+      "value": "4.1.2. обработка необходима для соблюдения установленных законодательством обязательств;",
+      "sourceValue": "4.1.2. обработка необходима для соблюдения установленных законодательством обязательств;"
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.3",
+      "type": "text",
+      "value": "4.1.3. когда это предусмотрено применимым законодательством, обработка необходима для обеспечения законных интересов ООО «ФАРТ СПБ» в случае, если такая обработка не оказывает существенного влияния интересы Пользователя, его фундаментальные права и свободы. При обработке персональной информации Пользователя на указанном основании Администрация сайта всегда будет стремиться поддерживать баланс между законными интересами ООО «ФАРТ СПБ» и защитой конфиденциальности Пользователя.",
+      "sourceValue": "4.1.3. когда это предусмотрено применимым законодательством, обработка необходима для обеспечения законных интересов ООО «ФАРТ СПБ» в случае, если такая обработка не оказывает существенного влияния интересы Пользователя, его фундаментальные права и свободы. При обработке персональной информации Пользователя на указанном основании Администрация сайта всегда будет стремиться поддерживать баланс между законными интересами ООО «ФАРТ СПБ» и защитой конфиденциальности Пользователя."
+    },
+    {
+      "key": "ru.privacy.document.legitimate-interest-examples",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Администрация сайта обрабатывает Персональную информацию Пользователя дл",
+      "type": "text",
+      "value": "Администрация сайта обрабатывает Персональную информацию Пользователя для обеспечения законных интересов ООО «ФАРТ СПБ», например, в следующих случаях:",
+      "sourceValue": "Администрация сайта обрабатывает Персональную информацию Пользователя для обеспечения законных интересов ООО «ФАРТ СПБ», например, в следующих случаях:"
+    },
+    {
+      "key": "ru.privacy.document.interest-usage",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "чтобы лучше понимать, как Пользователь взаимодействует с Сайтом;",
+      "type": "text",
+      "value": "чтобы лучше понимать, как Пользователь взаимодействует с Сайтом;",
+      "sourceValue": "чтобы лучше понимать, как Пользователь взаимодействует с Сайтом;"
+    },
+    {
+      "key": "ru.privacy.document.interest-improvement",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "чтобы совершенствовать, менять, персонализировать или иным образом улучш",
+      "type": "text",
+      "value": "чтобы совершенствовать, менять, персонализировать или иным образом улучшать Сайт  в интересах всех пользователей;",
+      "sourceValue": "чтобы совершенствовать, менять, персонализировать или иным образом улучшать Сайт  в интересах всех пользователей;"
+    },
+    {
+      "key": "ru.privacy.document.interest-offers",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": " чтобы предлагать Пользователю продукцию ООО «ФАРТ СПБ» или компаний - п",
+      "type": "text",
+      "value": " чтобы предлагать Пользователю продукцию ООО «ФАРТ СПБ» или компаний - партнёров, которые, по мнению ООО «ФАРТ СПБ», могут заинтересовать Пользователя (т. е. учитывают интересы Пользователя);",
+      "sourceValue": " чтобы предлагать Пользователю продукцию ООО «ФАРТ СПБ» или компаний - партнёров, которые, по мнению ООО «ФАРТ СПБ», могут заинтересовать Пользователя (т. е. учитывают интересы Пользователя);"
+    },
+    {
+      "key": "ru.privacy.document.interest-consent",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": " для конкретных целей Администрация сайта может запросить отдельное согл",
+      "type": "text",
+      "value": " для конкретных целей Администрация сайта может запросить отдельное согласие Пользователя на обработку его Персональной информации.",
+      "sourceValue": " для конкретных целей Администрация сайта может запросить отдельное согласие Пользователя на обработку его Персональной информации."
+    },
+    {
+      "key": "ru.privacy.document.article-4-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.3",
+      "type": "text",
+      "value": "4.3. Администрация сайта всегда обрабатывает Персональную информацию Пользователя только в определенных целях и только ту Персональную информацию, которая имеет отношение к достижению таких целей, например:",
+      "sourceValue": "4.3. Администрация сайта всегда обрабатывает Персональную информацию Пользователя только в определенных целях и только ту Персональную информацию, которая имеет отношение к достижению таких целей, например:"
+    },
+    {
+      "key": "ru.privacy.document.information-request",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "4",
+      "type": "text",
+      "value": "4.1.1. Предоставления Пользователю запрашиваемой им через Сайт информации;",
+      "sourceValue": "4.1.1. Предоставления Пользователю запрашиваемой им через Сайт информации;"
+    },
+    {
+      "key": "ru.privacy.document.user-identification",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "4",
+      "type": "text",
+      "value": "4.1.2. Установления связи с Пользователем, обработки запросов, заявок и предложений от Пользователя, выполнения соглашений с Пользователем, включая отправку коммерческих предложений, уведомлений,  справочной информации, а так же отправку встречных запросов.",
+      "sourceValue": "4.1.2. Установления связи с Пользователем, обработки запросов, заявок и предложений от Пользователя, выполнения соглашений с Пользователем, включая отправку коммерческих предложений, уведомлений,  справочной информации, а так же отправку встречных запросов."
+    },
+    {
+      "key": "ru.privacy.document.user-feedback",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "4",
+      "type": "text",
+      "value": "4.1.3.  Предоставления Пользователю эффективной клиентской и технической поддержки при возникновении проблем, связанных с использованием Сайта.",
+      "sourceValue": "4.1.3.  Предоставления Пользователю эффективной клиентской и технической поддержки при возникновении проблем, связанных с использованием Сайта."
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-4",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.4",
+      "type": "text",
+      "value": "4.1.4. Предоставления Пользователю с его согласия обновлений продукции, специальных предложений, рекламной информации, информации о ценах, новостной рассылки и иных сведений от имени Сайта.",
+      "sourceValue": "4.1.4. Предоставления Пользователю с его согласия обновлений продукции, специальных предложений, рекламной информации, информации о ценах, новостной рассылки и иных сведений от имени Сайта."
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-5",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.5",
+      "type": "text",
+      "value": "4.1.5. Предоставления Пользователю с его согласия ссылок на сторонние сайты или сервисы партнеров данного Сайта с целью получения их предложений, обновлений или услуг.",
+      "sourceValue": "4.1.5. Предоставления Пользователю с его согласия ссылок на сторонние сайты или сервисы партнеров данного Сайта с целью получения их предложений, обновлений или услуг."
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-6",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.6",
+      "type": "text",
+      "value": "4.1.6. Повышения удобства использования Сайта;",
+      "sourceValue": "4.1.6. Повышения удобства использования Сайта;"
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-7",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.7",
+      "type": "text",
+      "value": "4.1.7. Разработки и создания новых продуктов ООО «ФАРТ СПБ»;",
+      "sourceValue": "4.1.7. Разработки и создания новых продуктов ООО «ФАРТ СПБ»;"
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-8",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.8",
+      "type": "text",
+      "value": "4.1.8. Защита прав Пользователя и прав ООО «ФАРТ СПБ»;",
+      "sourceValue": "4.1.8. Защита прав Пользователя и прав ООО «ФАРТ СПБ»;"
+    },
+    {
+      "key": "ru.privacy.document.article-4-1-9",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 4.1.9",
+      "type": "text",
+      "value": "4.1.9. Сбор, обработка и представление статистических данных и других исследований.",
+      "sourceValue": "4.1.9. Сбор, обработка и представление статистических данных и других исследований."
+    },
+    {
+      "key": "ru.privacy.document.article-5-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "5",
+      "type": "text",
+      "value": "5. СПОСОБЫ И СРОКИ ОБРАБОТКИ ПЕРСОНАЛЬНОЙ ИНФОРМАЦИИ",
+      "sourceValue": "5. СПОСОБЫ И СРОКИ ОБРАБОТКИ ПЕРСОНАЛЬНОЙ ИНФОРМАЦИИ"
+    },
+    {
+      "key": "ru.privacy.document.article-5-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 5.1",
+      "type": "text",
+      "value": "5.1. Обработка персональных данных Пользователя осуществляется без ограничения срока, любым законным способом, в том числе в информационных системах персональных данных с использованием средств автоматизации или без использования таких средств.",
+      "sourceValue": "5.1. Обработка персональных данных Пользователя осуществляется без ограничения срока, любым законным способом, в том числе в информационных системах персональных данных с использованием средств автоматизации или без использования таких средств."
+    },
+    {
+      "key": "ru.privacy.document.article-5-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 5.2",
+      "type": "text",
+      "value": "5.2. Пользователь соглашается с тем, что Администрация сайта вправе передавать персональные данные третьим лицам, в частности, курьерским службам, организациям почтовой связи, операторам электросвязи, исключительно в целях выполнения заявок Пользователя, оформленных на сайте.",
+      "sourceValue": "5.2. Пользователь соглашается с тем, что Администрация сайта вправе передавать персональные данные третьим лицам, в частности, курьерским службам, организациям почтовой связи, операторам электросвязи, исключительно в целях выполнения заявок Пользователя, оформленных на сайте."
+    },
+    {
+      "key": "ru.privacy.document.article-5-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 5.3",
+      "type": "text",
+      "value": "5.3. Персональные данные Пользователя могут быть переданы уполномоченным органам государственной власти только по основаниям и в порядке, установленным действующим законодательством.",
+      "sourceValue": "5.3. Персональные данные Пользователя могут быть переданы уполномоченным органам государственной власти только по основаниям и в порядке, установленным действующим законодательством."
+    },
+    {
+      "key": "ru.privacy.document.article-6-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "6",
+      "type": "text",
+      "value": "6. ОБЯЗАТЕЛЬСТВА СТОРОН",
+      "sourceValue": "6. ОБЯЗАТЕЛЬСТВА СТОРОН"
+    },
+    {
+      "key": "ru.privacy.document.article-6-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 6.1",
+      "type": "text",
+      "value": "6.1. Пользователь обязуется:",
+      "sourceValue": "6.1. Пользователь обязуется:"
+    },
+    {
+      "key": "ru.privacy.document.article-6-1-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 6.1.1",
+      "type": "text",
+      "value": "6.1.1. Предоставить корректную и правдивую информацию о персональных данных, необходимую для пользования сайтом.",
+      "sourceValue": "6.1.1. Предоставить корректную и правдивую информацию о персональных данных, необходимую для пользования сайтом."
+    },
+    {
+      "key": "ru.privacy.document.article-6-1-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 6.1.2",
+      "type": "text",
+      "value": "6.1.2. Обновить или дополнить предоставленную информацию о персональных данных в случае изменения данной информации.",
+      "sourceValue": "6.1.2. Обновить или дополнить предоставленную информацию о персональных данных в случае изменения данной информации."
+    },
+    {
+      "key": "ru.privacy.document.article-6-1-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 6.1.3",
+      "type": "text",
+      "value": "6.1.3. Принимать меры для защиты доступа к своим конфиденциальным данным, хранящимся на сайте.",
+      "sourceValue": "6.1.3. Принимать меры для защиты доступа к своим конфиденциальным данным, хранящимся на сайте."
+    },
+    {
+      "key": "ru.privacy.document.article-6-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 6.2",
+      "type": "text",
+      "value": "6.2. Администрация сайта обязуется:",
+      "sourceValue": "6.2. Администрация сайта обязуется:"
+    },
+    {
+      "key": "ru.privacy.document.article-6-2-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 6.2.1",
+      "type": "text",
+      "value": "6.2.1. Использовать полученную информацию исключительно для целей, указанных в п. 4 настоящей Политики конфиденциальности.",
+      "sourceValue": "6.2.1. Использовать полученную информацию исключительно для целей, указанных в п. 4 настоящей Политики конфиденциальности."
+    },
+    {
+      "key": "ru.privacy.document.article-6-2-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 6.2.2",
+      "type": "text",
+      "value": "6.2.2. Не разглашать персональных данных Пользователя, за исключением п.п. 5.2. и 5.3. настоящей Политики Конфиденциальности.",
+      "sourceValue": "6.2.2. Не разглашать персональных данных Пользователя, за исключением п.п. 5.2. и 5.3. настоящей Политики Конфиденциальности."
+    },
+    {
+      "key": "ru.privacy.document.article-6-2-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 6.2.3",
+      "type": "text",
+      "value": "6.2.3. Осуществить блокирование персональных данных, относящихся к соответствующему Пользователю, с момента обращения или запроса Пользователя или его законного представителя либо уполномоченного органа по защите прав субъектов персональных данных на период проверки, в случае выявления недостоверных персональных данных или неправомерных действий.",
+      "sourceValue": "6.2.3. Осуществить блокирование персональных данных, относящихся к соответствующему Пользователю, с момента обращения или запроса Пользователя или его законного представителя либо уполномоченного органа по защите прав субъектов персональных данных на период проверки, в случае выявления недостоверных персональных данных или неправомерных действий."
+    },
+    {
+      "key": "ru.privacy.document.article-7-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "7",
+      "type": "text",
+      "value": "7. ОТВЕТСТВЕННОСТЬ СТОРОН",
+      "sourceValue": "7. ОТВЕТСТВЕННОСТЬ СТОРОН"
+    },
+    {
+      "key": "ru.privacy.document.article-7-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 7.1",
+      "type": "text",
+      "value": "7.1. Администрация сайта несёт ответственность за умышленное разглашение Персональных данных Пользователя в соответствии с действующим законодательством, за исключением случаев, предусмотренных п.п. 5.2., 5.3. и 7.2. настоящей Политики Конфиденциальности.",
+      "sourceValue": "7.1. Администрация сайта несёт ответственность за умышленное разглашение Персональных данных Пользователя в соответствии с действующим законодательством, за исключением случаев, предусмотренных п.п. 5.2., 5.3. и 7.2. настоящей Политики Конфиденциальности."
+    },
+    {
+      "key": "ru.privacy.document.article-7-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 7.2",
+      "type": "text",
+      "value": "7.2. В случае утраты или разглашения Персональных данных Администрация сайта не несёт ответственность, если данная конфиденциальная информация:",
+      "sourceValue": "7.2. В случае утраты или разглашения Персональных данных Администрация сайта не несёт ответственность, если данная конфиденциальная информация:"
+    },
+    {
+      "key": "ru.privacy.document.article-7-2-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 7.2.1",
+      "type": "text",
+      "value": "7.2.1. Стала публичным достоянием до её утраты или разглашения.",
+      "sourceValue": "7.2.1. Стала публичным достоянием до её утраты или разглашения."
+    },
+    {
+      "key": "ru.privacy.document.article-7-2-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 7.2.2",
+      "type": "text",
+      "value": "7.2.2. Была получена от третьей стороны до момента её получения Администрацией сайта.",
+      "sourceValue": "7.2.2. Была получена от третьей стороны до момента её получения Администрацией сайта."
+    },
+    {
+      "key": "ru.privacy.document.article-7-2-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 7.2.3",
+      "type": "text",
+      "value": "7.2.3. Была получена третьими лицами путем несанкционированного доступа к файлам сайта.",
+      "sourceValue": "7.2.3. Была получена третьими лицами путем несанкционированного доступа к файлам сайта."
+    },
+    {
+      "key": "ru.privacy.document.article-7-2-4",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 7.2.4",
+      "type": "text",
+      "value": "7.2.4. Была разглашена с согласия Пользователя.",
+      "sourceValue": "7.2.4. Была разглашена с согласия Пользователя."
+    },
+    {
+      "key": "ru.privacy.document.article-7-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 7.3",
+      "type": "text",
+      "value": "7.3. Пользователь несет ответственность за правомерность, корректность и правдивость предоставленной Персональных данных в соответствии с действующим законодательством.",
+      "sourceValue": "7.3. Пользователь несет ответственность за правомерность, корректность и правдивость предоставленной Персональных данных в соответствии с действующим законодательством."
+    },
+    {
+      "key": "ru.privacy.document.article-8-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "8",
+      "type": "text",
+      "value": "8. РАЗРЕШЕНИЕ СПОРОВ",
+      "sourceValue": "8. РАЗРЕШЕНИЕ СПОРОВ"
+    },
+    {
+      "key": "ru.privacy.document.article-8-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 8.1",
+      "type": "text",
+      "value": "8.1. До обращения в суд с иском по спорам, возникающим из отношений между Пользователем сайта и Администрацией сайта, обязательным является предъявление претензии (письменного предложения о добровольном урегулировании спора).",
+      "sourceValue": "8.1. До обращения в суд с иском по спорам, возникающим из отношений между Пользователем сайта и Администрацией сайта, обязательным является предъявление претензии (письменного предложения о добровольном урегулировании спора)."
+    },
+    {
+      "key": "ru.privacy.document.article-8",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 8",
+      "type": "text",
+      "value": "8.2 .Получатель претензии в течение 30 календарных дней со дня получения претензии, письменно уведомляет заявителя претензии о результатах рассмотрения претензии.",
+      "sourceValue": "8.2 .Получатель претензии в течение 30 календарных дней со дня получения претензии, письменно уведомляет заявителя претензии о результатах рассмотрения претензии."
+    },
+    {
+      "key": "ru.privacy.document.article-8-3",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 8.3",
+      "type": "text",
+      "value": "8.3. При не достижении соглашения спор будет передан на рассмотрение в судебный орган в соответствии с действующим законодательством.",
+      "sourceValue": "8.3. При не достижении соглашения спор будет передан на рассмотрение в судебный орган в соответствии с действующим законодательством."
+    },
+    {
+      "key": "ru.privacy.document.article-8-4",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 8.4",
+      "type": "text",
+      "value": "8.4. К настоящей Политике конфиденциальности и отношениям между Пользователем и Администрацией сайта применяется действующее законодательство.",
+      "sourceValue": "8.4. К настоящей Политике конфиденциальности и отношениям между Пользователем и Администрацией сайта применяется действующее законодательство."
+    },
+    {
+      "key": "ru.privacy.document.article-9-heading",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "9",
+      "type": "text",
+      "value": "9. ДОПОЛНИТЕЛЬНЫЕ УСЛОВИЯ",
+      "sourceValue": "9. ДОПОЛНИТЕЛЬНЫЕ УСЛОВИЯ"
+    },
+    {
+      "key": "ru.privacy.document.article-9-1",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 9.1",
+      "type": "text",
+      "value": "9.1. Администрация сайта вправе вносить изменения в настоящую Политику конфиденциальности без согласия Пользователя.",
+      "sourceValue": "9.1. Администрация сайта вправе вносить изменения в настоящую Политику конфиденциальности без согласия Пользователя."
+    },
+    {
+      "key": "ru.privacy.document.article-9-2",
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "label": "Пункт 9.2",
+      "type": "text",
+      "value": "9.2. Новая Политика конфиденциальности вступает в силу с момента ее размещения на Сайте, если иное не предусмотрено новой редакцией Политики конфиденциальности.",
+      "sourceValue": "9.2. Новая Политика конфиденциальности вступает в силу с момента ее размещения на Сайте, если иное не предусмотрено новой редакцией Политики конфиденциальности."
+    },
+    {
+      "key": "ru.disclaimer.document.title",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "Заголовок",
+      "type": "text",
+      "value": "Ограничение ответственности",
+      "sourceValue": "Ограничение ответственности"
+    },
+    {
+      "key": "ru.disclaimer.document.rights-heading",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "1",
+      "type": "text",
+      "value": "1. Интеллектуальная собственность",
+      "sourceValue": "1. Интеллектуальная собственность"
+    },
+    {
+      "key": "ru.disclaimer.document.rights",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "Все объекты интеллектуальной собственности (результаты интеллектуальной",
+      "type": "text",
+      "value": "Все объекты интеллектуальной собственности (результаты интеллектуальной деятельности и приравненные к ним средства индивидуализации), представленные на данном сайте, признаются и охраняются в соответствии с действующим законодательством Российской Федерации и международными нормативно-правовыми актами. Все права на материалы сайта принадлежат ООО «ФАРТ СПБ», воспроизведение (целиком или частями) материалов может производиться только по письменному разрешению правообладателя.",
+      "sourceValue": "Все объекты интеллектуальной собственности (результаты интеллектуальной деятельности и приравненные к ним средства индивидуализации), представленные на данном сайте, признаются и охраняются в соответствии с действующим законодательством Российской Федерации и международными нормативно-правовыми актами. Все права на материалы сайта принадлежат ООО «ФАРТ СПБ», воспроизведение (целиком или частями) материалов может производиться только по письменному разрешению правообладателя."
+    },
+    {
+      "key": "ru.disclaimer.document.contents-heading",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "2",
+      "type": "text",
+      "value": "2. Содержание сайта",
+      "sourceValue": "2. Содержание сайта"
+    },
+    {
+      "key": "ru.disclaimer.document.contents",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "Несмотря на то, что ООО «ФАРТ СПБ» прилагает все необходимые усилия, что",
+      "type": "text",
+      "value": "Несмотря на то, что ООО «ФАРТ СПБ» прилагает все необходимые усилия, чтобы обеспечить правильность, полноту и актуальность информации, размещенной на сайте, ООО «ФАРТ СПБ» не несет никакой ответственности за недостоверность, ошибочность или искажение каких-либо данных. Материалы, которые Вы найдете на этом сайте, предоставлены исключительно в общих информационных целях и не могут рассматриваться как оферта или публичная оферта (как это указано в статьях 435 и 437 Гражданского Кодекса Российской Федерации), договор, профессиональные советы или руководство к действию. ООО «ФАРТ СПБ» не принимает на себя ответственность за возможный ущерб, который может явиться результатом использования Вами данных, содержащихся на данном сайте.",
+      "sourceValue": "Несмотря на то, что ООО «ФАРТ СПБ» прилагает все необходимые усилия, чтобы обеспечить правильность, полноту и актуальность информации, размещенной на сайте, ООО «ФАРТ СПБ» не несет никакой ответственности за недостоверность, ошибочность или искажение каких-либо данных. Материалы, которые Вы найдете на этом сайте, предоставлены исключительно в общих информационных целях и не могут рассматриваться как оферта или публичная оферта (как это указано в статьях 435 и 437 Гражданского Кодекса Российской Федерации), договор, профессиональные советы или руководство к действию. ООО «ФАРТ СПБ» не принимает на себя ответственность за возможный ущерб, который может явиться результатом использования Вами данных, содержащихся на данном сайте."
+    },
+    {
+      "key": "ru.disclaimer.document.changes-heading",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "3",
+      "type": "text",
+      "value": "3. Изменение содержания сайта",
+      "sourceValue": "3. Изменение содержания сайта"
+    },
+    {
+      "key": "ru.disclaimer.document.changes",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "ООО «ФАРТ СПБ» сохраняет за собой право по своему усмотрению и без преду",
+      "type": "text",
+      "value": "ООО «ФАРТ СПБ» сохраняет за собой право по своему усмотрению и без предупреждения частично или полностью менять содержимое данного сайта. Части страниц или весь сайт, включая все предложения и любую другую информацию, могут быть изменены частично или полностью, или удалены без специального уведомления.",
+      "sourceValue": "ООО «ФАРТ СПБ» сохраняет за собой право по своему усмотрению и без предупреждения частично или полностью менять содержимое данного сайта. Части страниц или весь сайт, включая все предложения и любую другую информацию, могут быть изменены частично или полностью, или удалены без специального уведомления."
+    },
+    {
+      "key": "ru.disclaimer.document.links-heading",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "4",
+      "type": "text",
+      "value": "4. Ссылки на другие сайты",
+      "sourceValue": "4. Ссылки на другие сайты"
+    },
+    {
+      "key": "ru.disclaimer.document.links",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "Ссылки на другие сайты, публикации и т",
+      "type": "text",
+      "value": "Ссылки на другие сайты, публикации и т.п. материалы не означают, что ООО «ФАРТ СПБ» подтверждает точность информации, размещенной на этих сайтах или опубликованной в этих изданиях, а также не означают, что мнение ООО «ФАРТ СПБ» совпадает полностью или частично с мнением авторов статей или владельцев сайтов.",
+      "sourceValue": "Ссылки на другие сайты, публикации и т.п. материалы не означают, что ООО «ФАРТ СПБ» подтверждает точность информации, размещенной на этих сайтах или опубликованной в этих изданиях, а также не означают, что мнение ООО «ФАРТ СПБ» совпадает полностью или частично с мнением авторов статей или владельцев сайтов."
+    },
+    {
+      "key": "ru.disclaimer.document.third-party-contents",
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "label": "ООО «ФАРТ СПБ» не несет никакой ответственности за содержание тех сайтов",
+      "type": "text",
+      "value": "ООО «ФАРТ СПБ» не несет никакой ответственности за содержание тех сайтов, на которые сделаны ссылки.",
+      "sourceValue": "ООО «ФАРТ СПБ» не несет никакой ответственности за содержание тех сайтов, на которые сделаны ссылки."
+    },
+    {
+      "key": "ru.about.partners.action-label",
+      "section": "О компании",
+      "group": "Партнёрам",
+      "label": "Подпись кнопки",
+      "type": "text",
+      "value": "Начать сотрудничество",
+      "sourceValue": "Начать сотрудничество"
+    },
+    {
+      "key": "ru.about.partners.description",
+      "section": "О компании",
+      "group": "Партнёрам",
+      "label": "Описание",
+      "type": "text",
+      "value": "Поставляем напитки оптом в многооборотных кегах и одноразовой ПЭТ-таре. Доставляем по Санкт-Петербургу и Ленинградской области, работаем с региональными дистрибьюторами.",
+      "sourceValue": "Поставляем напитки оптом в многооборотных кегах и одноразовой ПЭТ-таре. Доставляем по Санкт-Петербургу и Ленинградской области, работаем с региональными дистрибьюторами."
+    },
+    {
+      "key": "ru.shared.categories.navigation",
+      "section": "Общие",
+      "group": "Категории",
+      "label": "Навигация",
+      "type": "text",
+      "value": "Виды напитков",
+      "sourceValue": "Виды напитков"
+    },
+    {
+      "key": "ru.home.about.catalog-summary",
+      "section": "Главная",
+      "group": "О компании",
+      "label": "Описание ассортимента",
+      "type": "text",
+      "value": "В каталоге — {mead} сортов медовухи, {cider} сортов сидра и пуаре «Мистер Вильямс». Поставляем напитки оптом в кегах и ПЭТ-таре.",
+      "sourceValue": "В каталоге — {mead} сортов медовухи, {cider} сортов сидра и пуаре «Мистер Вильямс». Поставляем напитки оптом в кегах и ПЭТ-таре."
     }
   ]
 }

@@ -1,21 +1,22 @@
 <!-- Страница компании с историей, напитками и наградами. -->
 <script setup>
+import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import aboutHeroForeground from '../../assets/heroes/about/foreground.png?responsive'
-import aboutHeroMiddle from '../../assets/heroes/about/middle.png?responsive'
-import aboutHeroBackground from '../../assets/heroes/about/background.png?responsive'
+import aboutHeroForegroundSource from '../../assets/heroes/about/foreground.png?responsive'
+import aboutHeroMiddleSource from '../../assets/heroes/about/middle.png?responsive'
+import aboutHeroBackgroundSource from '../../assets/heroes/about/background.png?responsive'
 import SectionWatermark from '../../components/SectionWatermark.vue'
 import { sitePath } from '../../utils/site-path'
-import aboutCompanyImageUrl from '../../assets/about/about-company-enhanced.png'
-import threeCategoryGlassesUrl from '../../assets/about/three-category-glasses.png'
-import aboutDividerUrl from '../../assets/heroes/about/divider.png'
-import durdinPortraitUrl from '../../assets/about/durdin-portrait.png'
-import awardInterfood2007Url from '../../assets/awards/award-interfood-2007.jpg'
-import awardMedovukhaFest2016Url from '../../assets/awards/award-medovukha-fest-2016.jpg'
-import awardNewProduct2007Url from '../../assets/awards/award-new-product-2007.jpg'
-import awardMedovukhaFest2017ParticipantUrl from '../../assets/awards/award-medovukha-fest-2017-participant.jpg'
-import awardMedovukhaFest2017TastingUrl from '../../assets/awards/award-medovukha-fest-2017-tasting.jpg'
+import aboutCompanyImageUrlSource from '../../assets/about/about-company-enhanced.png'
+import threeCategoryGlassesUrlSource from '../../assets/about/three-category-glasses.png'
+import aboutDividerUrlSource from '../../assets/heroes/about/divider.png'
+import durdinPortraitUrlSource from '../../assets/about/durdin-portrait.png'
+import awardInterfood2007UrlSource from '../../assets/awards/award-interfood-2007.jpg'
+import awardMedovukhaFest2016UrlSource from '../../assets/awards/award-medovukha-fest-2016.jpg'
+import awardNewProduct2007UrlSource from '../../assets/awards/award-new-product-2007.jpg'
+import awardMedovukhaFest2017ParticipantUrlSource from '../../assets/awards/award-medovukha-fest-2017-participant.jpg'
+import awardMedovukhaFest2017TastingUrlSource from '../../assets/awards/award-medovukha-fest-2017-tasting.jpg'
 import CircleArrow from '../../components/CircleArrow.vue'
 import BaseButton from '../../components/BaseButton.vue'
 import ContactActionSection from '../../components/contact-action-section.vue'
@@ -23,6 +24,19 @@ import AwardCard from './AwardCard.vue'
 import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import CategoryGlass from './CategoryGlass.vue'
+
+const aboutHeroForeground = adminImage('image.about.hero.foreground', aboutHeroForegroundSource)
+const aboutHeroMiddle = adminImage('image.about.hero.middle', aboutHeroMiddleSource)
+const aboutHeroBackground = adminImage('image.about.hero.cover', aboutHeroBackgroundSource)
+const aboutCompanyImageUrl = adminImage('image.about.today.photo', aboutCompanyImageUrlSource)
+const threeCategoryGlassesUrl = adminImage('image.about.categories.image', threeCategoryGlassesUrlSource)
+const aboutDividerUrl = adminImage('image.about.hero.divider', aboutDividerUrlSource)
+const durdinPortraitUrl = adminImage('image.about.durdin.portrait', durdinPortraitUrlSource)
+const awardInterfood2007Url = adminImage('image.about.awards.interfood-image', awardInterfood2007UrlSource)
+const awardMedovukhaFest2016Url = adminImage('image.about.awards.medovukha-fest-2016-image', awardMedovukhaFest2016UrlSource)
+const awardNewProduct2007Url = adminImage('image.about.awards.new-product-image', awardNewProduct2007UrlSource)
+const awardMedovukhaFest2017ParticipantUrl = adminImage('image.about.awards.medovukha-fest-2017-participant-image', awardMedovukhaFest2017ParticipantUrlSource)
+const awardMedovukhaFest2017TastingUrl = adminImage('image.about.awards.medovukha-fest-2017-tasting-image', awardMedovukhaFest2017TastingUrlSource)
 
 const categoriesSection = ref(null)
 const categoriesSize = ref({ width: 1536, height: 1024 })
@@ -137,33 +151,38 @@ const aboutHeroLayers = {
 
 const awards = [
   {
-    year: '2007',
-    title: 'Золотая медаль «Интерфуд»',
-    text: 'Лучшая продовольственная продукция.',
+    id: 'interfood',
+    year: adminText('ru.about.awards.interfood.year'),
+    title: adminText('ru.about.awards.interfood.title'),
+    text: adminText('ru.about.awards.interfood.text'),
     image: awardInterfood2007Url,
   },
   {
-    year: '2007',
-    title: 'Новая продукция Петербурга',
-    text: 'Смотр-конкурс «Лучшая продовольственная продукция».',
+    id: 'new-product',
+    year: adminText('ru.about.awards.new-product.year'),
+    title: adminText('ru.about.awards.new-product.title'),
+    text: adminText('ru.about.awards.new-product.text'),
     image: awardNewProduct2007Url,
   },
   {
-    year: '2016',
-    title: 'Народная дегустация',
-    text: 'Потребительский конкурс «Медовуха Fest».',
+    id: 'medovukha-fest-2016',
+    year: adminText('ru.about.awards.medovukha-fest-2016.year'),
+    title: adminText('ru.about.awards.medovukha-fest-2016.title'),
+    text: adminText('ru.about.awards.medovukha-fest-2016.text'),
     image: awardMedovukhaFest2016Url,
   },
   {
-    year: '2017',
-    title: 'Участник «Медовуха Fest»',
-    text: 'За активное участие в гастрономическом фестивале.',
+    id: 'medovukha-fest-2017-participant',
+    year: adminText('ru.about.awards.medovukha-fest-2017-participant.year'),
+    title: adminText('ru.about.awards.medovukha-fest-2017-participant.title'),
+    text: adminText('ru.about.awards.medovukha-fest-2017-participant.text'),
     image: awardMedovukhaFest2017ParticipantUrl,
   },
   {
-    year: '2017',
-    title: 'Народная дегустация',
-    text: 'Потребительский конкурс «Медовуха Fest».',
+    id: 'medovukha-fest-2017-tasting',
+    year: adminText('ru.about.awards.medovukha-fest-2017-tasting.year'),
+    title: adminText('ru.about.awards.medovukha-fest-2017-tasting.title'),
+    text: adminText('ru.about.awards.medovukha-fest-2017-tasting.text'),
     image: awardMedovukhaFest2017TastingUrl,
   },
 ]
@@ -179,10 +198,17 @@ const awards = [
       :layer-layout="aboutHeroLayout"
       layer-entrance="foreground-first"
     >
-      <template #title>Традиция<br>живёт здесь</template>
-      <span class="wide:block wide:whitespace-nowrap">Петербургский производитель медовухи, </span>
-      <span class="wide:block wide:whitespace-nowrap">сидра и пуаре с собственной историей, </span>
-      <span class="wide:block wide:whitespace-nowrap">характером и узнаваемыми рецептами.</span>
+      <template #title>
+        <template v-for="(line, index) in adminLines('ru.about.hero.title')" :key="index">
+          <br v-if="index > 0">
+          {{ line }}
+        </template>
+      </template>
+      <span
+        v-for="(line, index) in adminLines('ru.about.hero.description', true)"
+        :key="index"
+        class="wide:block wide:whitespace-nowrap"
+      >{{ line }}</span>
     </PageHero>
 
     <HeroDivider :image-url="aboutDividerUrl" />
@@ -190,20 +216,23 @@ const awards = [
     <section class="bg-surface pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="tradition-title">
       <div class="site-container grid gap-12 site-grid wide:gap-y-16">
         <div class="nav:col-span-12">
-          <p class="font-display text-h1 text-brand uppercase">Медовуха</p>
-          <p class="mt-3 text-label font-extrabold tracking-widest uppercase">Напиток с историей</p>
+          <p class="font-display text-h1 text-brand uppercase">{{ adminText('ru.about.tradition.drink') }}</p>
+          <p class="mt-3 text-label font-extrabold tracking-widest uppercase">{{ adminText('ru.about.tradition.caption') }}</p>
         </div>
 
         <div class="nav:col-span-12">
           <h2 id="tradition-title" class="font-display text-h2 uppercase">
-            От княжеских дворов<br>до заводов Питера
+            <template v-for="(line, index) in adminLines('ru.about.tradition.title')" :key="index">
+              <br v-if="index > 0">
+              {{ line }}
+            </template>
           </h2>
           <div class="mt-6 grid gap-6 text-body-large font-medium text-subtle">
             <p>
-              На Руси медовые напитки варили и в крестьянских избах, и на княжеских дворах. Ими встречали дружины и отмечали народные праздники.
+              {{ adminText('ru.about.tradition.origins') }}
             </p>
             <p>
-              Традиция пережила распространение государственных кабаков, а с началом индустриальной эпохи медовые напитки снова стали заметной частью городской культуры.
+              {{ adminText('ru.about.tradition.industrial-history') }}
             </p>
           </div>
         </div>
@@ -211,39 +240,39 @@ const awards = [
     </section>
 
     <section class="relative min-h-svh overflow-hidden bg-brand pt-20 text-surface sm:pt-24 nav:pb-24 wide:py-28" aria-labelledby="durdin-title">
-      <SectionWatermark text="Дурдин" />
+      <SectionWatermark :text="adminText('ru.about.durdin.caption-title')" />
 
       <div class="site-container relative z-10">
         <div class="grid gap-12 site-grid nav:gap-6">
           <div class="contents nav:block nav:col-span-5">
             <div class="nav:contents">
               <p class="font-display text-h1 text-surface">1874</p>
-              <p class="mt-3 text-label font-extrabold tracking-widest uppercase">Солодовня на Обводном канале</p>
+              <p class="mt-3 text-label font-extrabold tracking-widest uppercase">{{ adminText('ru.about.durdin.caption') }}</p>
             </div>
             <SiteImage width="1024" height="1536"
               class="order-last mx-auto -mb-10 block h-auto w-full max-w-64 -scale-x-100 nav:absolute nav:order-none nav:mt-75 nav:mb-0 nav:ml-35 nav:max-w-sm nav:-scale-x-250 nav:scale-250"
               :src="durdinPortraitUrl"
-              alt="Стилизованный портрет Ивана Алексеевича Дурдина с подмигиванием"
+              :alt="adminText('ru.about.durdin.portrait-alt')"
               decoding="async"
             />
           </div>
 
           <div class="nav:col-span-7">
             <h2 id="durdin-title" class="max-w-4xl font-display text-h2 uppercase">
-              Наследие Ивана Дурдина
+              {{ adminText('ru.about.durdin.title') }}
             </h2>
             <p class="mt-6 max-w-3xl text-body-large font-medium text-surface/75">
-              Товарищество пиво-медоваренного завода Ивана Дурдина входило в число лидеров дореволюционной индустрии Петербурга. Предприятие выпускало сортовое пиво и несколько видов мёда, разливало их в фирменные бутылки и развозило собственными подводами.
+              {{ adminText('ru.about.durdin.description') }}
             </p>
 
             <div class="mt-10 grid gap-4 sm:grid-cols-2">
               <article class="rounded-3xl bg-surface p-6 text-foreground sm:p-8">
-                <p class="font-display text-h4 text-brand uppercase">Имперский герб</p>
-                <p class="mt-6 text-body font-medium text-subtle">Завод получил право изображать герб Российской империи на этикетках.</p>
+                <p class="font-display text-h4 text-brand uppercase">{{ adminText('ru.about.durdin.crest-title') }}</p>
+                <p class="mt-6 text-body font-medium text-subtle">{{ adminText('ru.about.durdin.crest-description') }}</p>
               </article>
               <article class="rounded-3xl border border-surface/30 bg-brand p-6 sm:p-8">
-                <p class="font-display text-h4 text-surface uppercase">100 лошадей</p>
-                <p class="mt-6 text-body font-medium text-surface/70">Собственная служба доставки развозила продукцию по городу на грузовых подводах.</p>
+                <p class="font-display text-h4 text-surface uppercase">{{ adminText('ru.about.durdin.delivery-title') }}</p>
+                <p class="mt-6 text-body font-medium text-surface/70">{{ adminText('ru.about.durdin.delivery-description') }}</p>
               </article>
             </div>
           </div>
@@ -257,24 +286,24 @@ const awards = [
           <SiteImage width="1024" height="1536"
             class="absolute inset-0 size-full object-cover"
             :src="aboutCompanyImageUrl"
-            alt="Два стакана со светлым и тёмным напитками на барной стойке, иллюстрация в стиле плаката XIX века"
+            :alt="adminText('ru.about.today.photo-alt')"
           />
           <span class="absolute inset-0 bg-linear-to-t from-foreground/75 via-transparent to-transparent" aria-hidden="true" />
           <figcaption class="absolute right-6 bottom-6 left-6 text-label font-extrabold tracking-widest text-surface uppercase sm:right-8 sm:bottom-8 sm:left-8">
-            Варим с 2006 года
+            {{ adminText('ru.about.today.established') }}
           </figcaption>
         </figure>
 
         <article class="flex min-h-120 flex-col rounded-3xl bg-surface p-6 sm:p-8 nav:col-span-7 nav:min-h-160 wide:p-12">
             <h2 id="today-title" class="max-w-4xl font-display text-h2 uppercase">
-            Сегодня здесь варит «МЁДВЕДЬ»
+            {{ adminText('ru.about.today.title') }}
           </h2>
           <div class="mt-6 grid gap-6 text-body-large font-medium text-subtle sm:grid-cols-2">
             <p>
-              Товарищество пиво-медоваренного завода «МЁДВЕДЬ» начало работу в 2006 году и продолжило петербургскую традицию медоварения под собственной маркой.
+              {{ adminText('ru.about.today.history') }}
             </p>
             <p>
-              Сегодня развиваем ассортимент и экспериментируем со вкусами, соединяя историческую основу с предпочтениями современных покупателей.
+              {{ adminText('ru.about.today.description') }}
             </p>
           </div>
         </article>
@@ -288,11 +317,11 @@ const awards = [
       </div>
       <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-foreground/75 via-transparent to-transparent" aria-hidden="true" />
       <div class="site-container pointer-events-none relative z-10 flex flex-1 flex-col items-center text-center">
-        <h2 id="products-title" class="font-display text-h2 uppercase">Три категории</h2>
-        <p id="products-description" class="mt-6 max-w-3xl text-body-large font-medium">Медовуха, сидр и пуаре — три характера напитков «МЁДВЕДЬ».</p>
+        <h2 id="products-title" class="font-display text-h2 uppercase">{{ adminText('ru.about.categories.title') }}</h2>
+        <p id="products-description" class="mt-6 max-w-3xl text-body-large font-medium">{{ adminText('ru.about.categories.description') }}</p>
 
         <BaseButton class="pointer-events-auto mt-auto gap-4" variant="surface" :href="sitePath('/katalog/')">
-          <span>Перейти в каталог</span>
+          <span>{{ adminText('ru.about.categories.link') }}</span>
           <span class="text-body-large" aria-hidden="true">→</span>
         </BaseButton>
       </div>
@@ -302,9 +331,14 @@ const awards = [
       <div class="site-container">
         <div class="flex flex-wrap items-end justify-between gap-10">
           <div class="flex max-w-4xl flex-col gap-6">
-            <h2 id="awards-title" class="font-display text-h2 uppercase">Дело говорит<br>за себя</h2>
+            <h2 id="awards-title" class="font-display text-h2 uppercase">
+              <template v-for="(line, index) in adminLines('ru.about.awards.title')" :key="index">
+                <br v-if="index > 0">
+                {{ line }}
+              </template>
+            </h2>
             <p class="max-w-xl text-body-large font-medium text-subtle">
-              Качество продукции отмечено дипломами выставок и фестивалей напитков.
+              {{ adminText('ru.about.awards.description') }}
             </p>
           </div>
           <div class="flex gap-4" aria-label="Управление галереей дипломов">
@@ -343,7 +377,7 @@ const awards = [
         >
           <AwardCard
             v-for="award in awards"
-            :key="`${award.year}-${award.title}`"
+            :key="award.id"
             :award="award"
           />
         </ul>
@@ -352,13 +386,13 @@ const awards = [
 
     <ContactActionSection
       title-id="partnership-title"
-      title="Работаем с теми, кто знает толк"
+      :title="adminText('ru.about.partners.title')"
       :href="sitePath('/kontakty/')"
-      action-label="Начать сотрудничество"
-      action-title="Связаться"
+      :action-label="adminText('ru.about.partners.action-label')"
+      :action-title="adminText('ru.about.partners.action')"
     >
       <p>
-        Поставляем напитки оптом в многооборотных кегах и одноразовой ПЭТ-таре. Доставляем по Санкт-Петербургу и Ленинградской области, работаем с региональными дистрибьюторами.
+        {{ adminText('ru.about.partners.description') }}
       </p>
     </ContactActionSection>
   </div>

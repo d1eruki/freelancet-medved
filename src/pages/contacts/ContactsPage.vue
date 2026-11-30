@@ -1,8 +1,9 @@
 <!-- Страница контактов с данными отделов и картой проезда. -->
 <script setup>
+import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import contactsHeroImageUrl from '../../assets/heroes/contacts/hero.png'
-import contactsHeroMiddleUrl from '../../assets/heroes/contacts/middle.png'
-import contactsDividerUrl from '../../assets/heroes/contacts/divider.png'
+import contactsHeroMiddleUrlSource from '../../assets/heroes/contacts/middle.png'
+import contactsDividerUrlSource from '../../assets/heroes/contacts/divider.png'
 import BaseButton from '../../components/BaseButton.vue'
 import BrandedMap from '../../components/branded-map.vue'
 import ContactInfoCard from './ContactInfoCard.vue'
@@ -11,23 +12,37 @@ import HeroDivider from '../../components/HeroDivider.vue'
 import ActionTile from '../../components/ActionTile.vue'
 import { contacts } from '../../data/contacts.js'
 import { sitePath } from '../../utils/site-path'
-import contentManifest from '../../../content-manifest.json'
 import contactsHero from '../../content/contacts-hero.json'
 
-const contentValues = new Map(contentManifest.fields.map(({ key, value }) => [key, value]))
-function heroValue(field) {
-  const { key, sourceValue } = contactsHero.fields[field]
-  return contentValues.get(key) ?? sourceValue
+function departmentContent(id, department) {
+  const key = `ru.contacts.departments.${id}`
+  return {
+    ...department,
+    label: adminText(`${key}.label`, department.label),
+    title: adminText(`${key}.title`, department.title),
+    hours: adminText(`${key}.hours`, department.hours),
+  }
 }
 
-const titleLines = heroValue('title').split(/\r?\n/)
-const descriptionLines = heroValue('description').split(/\r?\n/)
-const coverImages = import.meta.glob('/src/assets/admin-content/*.{avif,jpg,jpeg,png,webp}', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-})
-const coverImage = coverImages[`/${heroValue('cover')}`] ?? contactsHeroImageUrl
+const general = departmentContent('general', contacts.general)
+const sales = {
+  ...departmentContent('sales', contacts.sales),
+  additionalContact: {
+    ...contacts.sales.additionalContact,
+    name: adminText('ru.contacts.departments.sales.manager', contacts.sales.additionalContact.name),
+  },
+}
+const address = adminText('ru.contacts.address.street', contacts.address)
+const routeUrl = address === contacts.address
+  ? contacts.routeUrl
+  : `https://yandex.ru/maps/?mode=routes&rtext=~${encodeURIComponent(address)}&rtt=auto`
+
+const contactsHeroMiddleUrl = adminImage('image.contacts.hero.middle', contactsHeroMiddleUrlSource)
+const contactsDividerUrl = adminImage('image.contacts.hero.divider', contactsDividerUrlSource)
+
+const titleLines = adminLines(contactsHero.fields.title.key)
+const descriptionLines = adminLines(contactsHero.fields.description.key)
+const coverImage = adminImage(contactsHero.fields.cover.key, contactsHeroImageUrl)
 
 const contactsHeroLayers = {
   background: {
@@ -86,13 +101,13 @@ const contactsHeroLayout = {
     <section class="section-decorated bg-panel pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="contacts-details-title">
       <div class="site-container">
         <div class="grid items-end gap-6 site-grid nav:gap-8">
-          <h2 id="contacts-details-title" class="font-display text-h2 wrap-break-word hyphens-auto uppercase nav:col-span-8">Связаться</h2>
-          <p class="max-w-md text-body-large font-medium text-subtle nav:col-span-4">Выберите контакт в зависимости от вашего вопроса.</p>
+          <h2 id="contacts-details-title" class="font-display text-h2 wrap-break-word hyphens-auto uppercase nav:col-span-8">{{ adminText('ru.contacts.departments.title') }}</h2>
+          <p class="max-w-md text-body-large font-medium text-subtle nav:col-span-4">{{ adminText('ru.contacts.departments.description') }}</p>
         </div>
 
         <div class="mt-12 grid gap-4 sm:mt-16 site-grid">
-          <ContactInfoCard class="nav:col-span-6" v-bind="contacts.general" />
-          <ContactInfoCard class="nav:col-span-6" v-bind="contacts.sales" />
+          <ContactInfoCard class="nav:col-span-6" v-bind="general" />
+          <ContactInfoCard class="nav:col-span-6" v-bind="sales" />
         </div>
       </div>
     </section>
@@ -101,14 +116,14 @@ const contactsHeroLayout = {
       <div class="site-container">
         <div class="grid gap-12 site-grid nav:gap-10">
           <div class="nav:col-span-5">
-            <h2 id="contacts-address-title" class="font-display text-h2 wrap-break-word hyphens-auto uppercase">Наш адрес</h2>
-            <address class="mt-6 max-w-3xl text-body-large font-bold not-italic">{{ contacts.address }}</address>
-            <p class="mt-6 max-w-2xl text-body font-medium text-subtle">Въезд со стороны набережной Обводного канала, между домами 205А и 207Б.</p>
-            <BaseButton class="mt-10 inline-flex items-center justify-center" :href="contacts.routeUrl" target="_blank" rel="noopener noreferrer">
-              Построить маршрут
+            <h2 id="contacts-address-title" class="font-display text-h2 wrap-break-word hyphens-auto uppercase">{{ adminText('ru.contacts.address.title') }}</h2>
+            <address class="mt-6 max-w-3xl text-body-large font-bold not-italic">{{ address }}</address>
+            <p class="mt-6 max-w-2xl text-body font-medium text-subtle">{{ adminText('ru.contacts.address.directions') }}</p>
+            <BaseButton class="mt-10 inline-flex items-center justify-center" :href="routeUrl" target="_blank" rel="noopener noreferrer">
+              {{ adminText('ru.contacts.address.route-link') }}
             </BaseButton>
           </div>
-          <BrandedMap class="nav:col-span-7" :embed-url="contacts.mapEmbedUrl" :title="contacts.mapTitle" :marker-url="contacts.addressMapUrl" />
+          <BrandedMap class="nav:col-span-7" :embed-url="contacts.mapEmbedUrl" :title="adminText('ru.contacts.address.map-title', contacts.mapTitle)" :marker-url="contacts.addressMapUrl" />
         </div>
       </div>
     </section>
@@ -116,12 +131,12 @@ const contactsHeroLayout = {
     <section class="bg-foreground py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="contacts-catalog-title">
       <div class="site-container">
         <div class="grid items-end gap-6 site-grid nav:gap-8">
-          <h2 id="contacts-catalog-title" class="font-display text-h2 uppercase nav:col-span-7">Наши напитки</h2>
-          <p class="max-w-md text-body-large font-medium text-surface/75 nav:col-span-5">Выберите формат поставки — покажем подходящий ассортимент.</p>
+          <h2 id="contacts-catalog-title" class="font-display text-h2 uppercase nav:col-span-7">{{ adminText('ru.contacts.catalog.title') }}</h2>
+          <p class="max-w-md text-body-large font-medium text-surface/75 nav:col-span-5">{{ adminText('ru.contacts.catalog.description') }}</p>
         </div>
         <div class="mt-12 grid gap-4 sm:mt-16 site-grid">
-          <ActionTile class="nav:col-span-6" :href="sitePath('/katalog/?packaging=kegs#assortment')" label="Оптовые поставки" title="Кеги 30 л" compact />
-          <ActionTile class="nav:col-span-6" :href="sitePath('/katalog/?packaging=packaged#assortment')" label="Бутылки и банки" title="Фасовка" tone="surface" compact />
+          <ActionTile class="nav:col-span-6" :href="sitePath('/katalog/?packaging=kegs#assortment')" :label="adminText('ru.contacts.catalog.kegs-label')" :title="adminText('ru.contacts.catalog.kegs-title')" compact />
+          <ActionTile class="nav:col-span-6" :href="sitePath('/katalog/?packaging=packaged#assortment')" :label="adminText('ru.contacts.catalog.packaged-label')" :title="adminText('ru.contacts.catalog.packaged-title')" tone="surface" compact />
         </div>
       </div>
     </section>

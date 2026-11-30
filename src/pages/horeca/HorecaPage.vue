@@ -1,10 +1,11 @@
 <!-- Страница сотрудничества с барами и ресторанами с заявкой на дегустацию. -->
 <script setup>
+import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
 import { ref } from 'vue'
-import horecaHeroForeground from '../../assets/heroes/horeca/foreground.png?responsive'
-import horecaHeroMiddle from '../../assets/heroes/horeca/middle.png?responsive'
-import horecaHeroBackground from '../../assets/heroes/horeca/background.png?responsive'
+import horecaHeroForegroundSource from '../../assets/heroes/horeca/foreground.png?responsive'
+import horecaHeroMiddleSource from '../../assets/heroes/horeca/middle.png?responsive'
+import horecaHeroBackgroundSource from '../../assets/heroes/horeca/background.png?responsive'
 import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import ContactActionSection from '../../components/contact-action-section.vue'
@@ -15,8 +16,14 @@ import CatalogCategoryCard from '../catalog/CatalogCategoryCard.vue'
 import HorecaCocktailsSection from './HorecaCocktailsSection.vue'
 import { catalogCategories } from '../../data/catalog'
 import { sitePath } from '../../utils/site-path'
-import horecaDividerUrl from '../../assets/heroes/horeca/divider.png'
-import deliveryHorseCartUrl from '../../assets/horeca/delivery-horse-cart.png'
+import horecaDividerUrlSource from '../../assets/heroes/horeca/divider.png'
+import deliveryHorseCartUrlSource from '../../assets/horeca/delivery-horse-cart.png'
+
+const horecaHeroForeground = adminImage('image.horeca.hero.foreground', horecaHeroForegroundSource)
+const horecaHeroMiddle = adminImage('image.horeca.hero.middle', horecaHeroMiddleSource)
+const horecaHeroBackground = adminImage('image.horeca.hero.cover', horecaHeroBackgroundSource)
+const horecaDividerUrl = adminImage('image.horeca.hero.divider', horecaDividerUrlSource)
+const deliveryHorseCartUrl = adminImage('image.horeca.delivery.image', deliveryHorseCartUrlSource)
 
 const isTastingFormOpen = ref(false)
 
@@ -67,13 +74,20 @@ const horecaHeroLayers = {
       :layers="horecaHeroLayers"
       :layer-layout="horecaHeroLayout"
     >
-      <template #title>Для ваших<br>гостей</template>
-      <span class="wide:block wide:whitespace-nowrap">Медовуха, сидр и пуаре «МЁДВЕДЬ» </span>
-      <span class="wide:block wide:whitespace-nowrap">для баров и ресторанов. Поставляем напитки оптом </span>
-      <span class="wide:block wide:whitespace-nowrap">в многооборотных кегах и одноразовой ПЭТ-таре.</span>
+      <template #title>
+        <template v-for="(line, index) in adminLines('ru.horeca.hero.title')" :key="index">
+          <br v-if="index > 0">
+          {{ line }}
+        </template>
+      </template>
+      <span
+        v-for="(line, index) in adminLines('ru.horeca.hero.description', true)"
+        :key="index"
+        class="wide:block wide:whitespace-nowrap"
+      >{{ line }}</span>
       <template #actions>
         <BaseButton class="w-full max-w-xl px-6 py-4 sm:w-auto" aria-haspopup="dialog" @click="isTastingFormOpen = true">
-          Заказать дегустационный сет
+          {{ adminText('ru.horeca.hero.tasting-link') }}
         </BaseButton>
       </template>
     </PageHero>
@@ -82,7 +96,7 @@ const horecaHeroLayers = {
       source="horeca-hero-tasting"
       v-if="isTastingFormOpen"
       id-prefix="horeca-tasting"
-      title="Заказать дегустационный сет"
+      :title="adminText('ru.horeca.hero.tasting-link')"
       @close="isTastingFormOpen = false"
     />
 
@@ -92,9 +106,14 @@ const horecaHeroLayers = {
     <section class="horeca-assortment section-decorated bg-panel pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="horeca-assortment-title">
       <div class="site-container">
         <div class="grid items-end gap-6 site-grid nav:gap-8">
-          <h2 id="horeca-assortment-title" class="font-display text-h2 break-words hyphens-auto uppercase nav:col-span-8">Три характера<br>для вашей карты</h2>
+          <h2 id="horeca-assortment-title" class="font-display text-h2 break-words hyphens-auto uppercase nav:col-span-8">
+            <template v-for="(line, index) in adminLines('ru.horeca.assortment.title')" :key="index">
+              <br v-if="index > 0">
+              {{ line }}
+            </template>
+          </h2>
           <p class="max-w-md text-body-large font-medium text-subtle nav:col-span-4">
-            Пряные, яблочные и грушевые вкусы. Выберите сорта для своего бара или ресторана — от сухих до сладких.
+            {{ adminText('ru.horeca.assortment.description') }}
           </p>
         </div>
 
@@ -110,23 +129,28 @@ const horecaHeroLayers = {
     <section class="bg-panel py-20 text-foreground sm:py-24 wide:py-28" aria-labelledby="horeca-formats-title">
       <div class="site-container grid items-start gap-12 site-grid sm:gap-16 nav:gap-8">
         <div class="nav:col-span-5">
-          <h2 id="horeca-formats-title" class="font-display text-h2 break-words hyphens-auto uppercase">Напитки<br>в нужном<br>формате</h2>
+          <h2 id="horeca-formats-title" class="font-display text-h2 break-words hyphens-auto uppercase">
+            <template v-for="(line, index) in adminLines('ru.horeca.formats.title')" :key="index">
+              <br v-if="index > 0">
+              {{ line }}
+            </template>
+          </h2>
           <p class="mt-6 max-w-md text-body-large font-medium text-subtle">
-            Поставляем оптом. Формат тары и ассортимент согласуем при обсуждении заказа.
+            {{ adminText('ru.horeca.formats.description') }}
           </p>
         </div>
 
         <dl class="grid gap-12 sm:gap-16 nav:col-span-7">
           <div>
-            <dt class="font-display text-h3 text-brand uppercase">Многооборотные кеги</dt>
+            <dt class="font-display text-h3 text-brand uppercase">{{ adminText('ru.horeca.formats.kegs-title') }}</dt>
             <dd class="mt-6 max-w-xl text-body-large font-medium text-subtle">
-              Медовуха, сидр и пуаре для подачи в розлив. Доступные сорта и условия работы с многооборотной тарой уточните в отделе продаж.
+              {{ adminText('ru.horeca.formats.kegs-description') }}
             </dd>
           </div>
           <div>
-            <dt class="font-display text-h3 text-brand uppercase">Одноразовая ПЭТ-тара</dt>
+            <dt class="font-display text-h3 text-brand uppercase">{{ adminText('ru.horeca.formats.pet-title') }}</dt>
             <dd class="mt-6 max-w-xl text-body-large font-medium text-subtle">
-              Другой формат оптовой поставки — по согласованию с покупателем. Для знакомства с напитками подготовим выбранные сорта в ПЭТ-бутылках для дегустации.
+              {{ adminText('ru.horeca.formats.pet-description') }}
             </dd>
           </div>
         </dl>
@@ -148,23 +172,28 @@ const horecaHeroLayers = {
         class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-l from-transparent from-15% via-black/60 via-45% to-black/60"
       />
       <div class="site-container relative">
-        <h2 id="horeca-delivery-title" class="font-display text-h2 break-words hyphens-auto uppercase">Из Петербурга<br>к вашим гостям</h2>
+        <h2 id="horeca-delivery-title" class="font-display text-h2 break-words hyphens-auto uppercase">
+          <template v-for="(line, index) in adminLines('ru.horeca.delivery.title')" :key="index">
+            <br v-if="index > 0">
+            {{ line }}
+          </template>
+        </h2>
         <p class="mt-6 max-w-2xl text-body-large font-medium text-surface/75">
-          В Петербурге и области доставляем сами, в других регионах работаем с дистрибьюторами.
+          {{ adminText('ru.horeca.delivery.description') }}
         </p>
 
         <ul class="mt-12 grid gap-4 sm:mt-16 site-grid">
           <InfoCard
             class="shadow-2xl/10 nav:col-span-4"
-            title="Санкт-Петербург и область"
-            text="Доставляем напитки собственным транспортом. Адрес заведения и детали поставки обсудите с отделом продаж."
+            :title="adminText('ru.horeca.delivery.local-title')"
+            :text="adminText('ru.horeca.delivery.local-description')"
             variant="distribution"
             compact
           />
           <InfoCard
             class="shadow-2xl/10 nav:col-span-4"
-            title="Другие регионы"
-            text="Работаем через региональных дистрибьюторов. Свяжитесь с нами, чтобы уточнить возможность поставки в ваш город."
+            :title="adminText('ru.horeca.delivery.regions-title')"
+            :text="adminText('ru.horeca.delivery.regions-description')"
             variant="distribution"
             compact
           />
@@ -174,16 +203,16 @@ const horecaHeroLayers = {
 
     <ContactActionSection
       title-id="horeca-start-title"
-      title="Начнём со знакомства"
+      :title="adminText('ru.horeca.contact.title')"
       :href="sitePath('/kontakty/')"
-      action-label="Обсудить поставку и дегустацию"
-      action-title="Связаться с отделом продаж"
+      :action-label="adminText('ru.horeca.contact.action-label')"
+      :action-title="adminText('ru.horeca.contact.action-title')"
     >
       <p>
-        Расскажите о своём заведении: в каком городе работаете, какие напитки ищете и какой формат поставки вам нужен.
+        {{ adminText('ru.horeca.contact.inquiry') }}
       </p>
       <p>
-        Обсудим ассортимент и оптовые цены. Перед поставкой подготовим выбранные напитки для дегустации в ПЭТ-бутылках.
+        {{ adminText('ru.horeca.contact.tasting') }}
       </p>
     </ContactActionSection>
   </div>
