@@ -1,13 +1,18 @@
 <!-- Книга рецептов коктейлей с анимированным перелистыванием. -->
 <script setup>
+import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
-import bookCover from '../../assets/horeca/cocktails/cocktails-book-cover.png?responsive'
-import bookPages from '../../assets/horeca/cocktails/cocktails-book-pages-ink.png?responsive'
-import plainBookPages from '../../assets/horeca/cocktails/cocktails-book-pages.png?responsive'
+import bookCoverSource from '../../assets/horeca/cocktails/cocktails-book-cover.png?responsive'
+import bookPagesSource from '../../assets/horeca/cocktails/cocktails-book-pages-ink.png?responsive'
+import plainBookPagesSource from '../../assets/horeca/cocktails/cocktails-book-pages.png?responsive'
 import CircleArrow from '../../components/CircleArrow.vue'
 import CocktailRecipeCard from './CocktailRecipeCard.vue'
 import { cocktailRecipes } from '../../data/cocktail-recipes.js'
+
+const bookCover = adminImage('image.horeca.cocktails.book-cover', bookCoverSource)
+const bookPages = adminImage('image.horeca.cocktails.illustrated-pages', bookPagesSource)
+const plainBookPages = adminImage('image.horeca.cocktails.plain-pages', plainBookPagesSource)
 
 const activeIndex = ref(0)
 const activeRecipe = computed(() => cocktailRecipes[activeIndex.value])
@@ -118,7 +123,7 @@ function finishTouch(event) {
     :data-direction="direction > 0 ? 'forward' : 'backward'"
     :data-page-turn="switching && !mobileSlide"
     :data-mobile-turn="switching && mobileSlide"
-    aria-label="Наш вкус — ваш коктейль"
+    :aria-label="adminText('ru.horeca.cocktails.title').replaceAll('\n', ' ')"
     aria-roledescription="карусель"
     @touchstart.passive="startTouch"
     @touchend.passive="finishTouch"
@@ -134,7 +139,7 @@ function finishTouch(event) {
         class="cocktail-viewport absolute inset-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand"
         :aria-busy="switching"
         tabindex="0"
-        aria-label="Рецепты коктейлей. Листайте стрелками или свайпом"
+        :aria-label="adminText('ru.horeca.cocktails.slider-label')"
         @keydown.left.prevent="moveSlide(-1)"
         @keydown.right.prevent="moveSlide(1)"
       >
@@ -175,7 +180,12 @@ function finishTouch(event) {
               </svg>
               <div class="site-container relative z-10 flex h-full min-h-0 flex-col pt-12 pb-[7svh] sm:pt-16 nav:pt-24 nav:pb-6">
                 <div class="relative z-20 shrink-0">
-                  <h2 :id="switching ? `horeca-cocktails-title-${frame.key}` : 'horeca-cocktails-title'" class="font-display text-h2 break-words hyphens-auto uppercase">Наш вкус —<br>ваш коктейль</h2>
+                  <h2 :id="switching ? `horeca-cocktails-title-${frame.key}` : 'horeca-cocktails-title'" class="font-display text-h2 break-words hyphens-auto uppercase">
+                    <template v-for="(line, index) in adminLines('ru.horeca.cocktails.title')" :key="index">
+                      <br v-if="index > 0">
+                      {{ line }}
+                    </template>
+                  </h2>
                 </div>
                 <div class="cocktail-recipe-area relative mt-6 min-h-0 flex-1 nav:absolute nav:inset-0 nav:mt-0 nav:px-6 nav:pt-24 nav:pb-24">
                   <CocktailRecipeCard :recipe="frame.recipe" @previous="moveSlide(-1)" @next="moveSlide(1)" />
@@ -191,10 +201,10 @@ function finishTouch(event) {
       <div class="cocktail-controls site-container pointer-events-none absolute inset-0 z-20 hidden items-end justify-end pb-10 nav:flex">
         <p class="sr-only" aria-live="polite" aria-atomic="true">{{ activeIndex + 1 }} / {{ cocktailRecipes.length }} — {{ activeRecipe.name }}</p>
         <div class="pointer-events-auto flex gap-4">
-          <button class="group rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand" type="button" aria-label="Предыдущий рецепт" aria-controls="horeca-cocktail-slides" @click="moveSlide(-1)">
+          <button class="group rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand" type="button" :aria-label="adminText('ru.horeca.cocktails.previous-label')" aria-controls="horeca-cocktail-slides" @click="moveSlide(-1)">
             <CircleArrow direction="left" tone="brand" />
           </button>
-          <button class="group rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand" type="button" aria-label="Следующий рецепт" aria-controls="horeca-cocktail-slides" @click="moveSlide(1)">
+          <button class="group rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand" type="button" :aria-label="adminText('ru.horeca.cocktails.next-label')" aria-controls="horeca-cocktail-slides" @click="moveSlide(1)">
             <CircleArrow tone="brand" />
           </button>
         </div>

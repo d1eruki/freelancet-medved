@@ -1,9 +1,10 @@
 <!-- Страница каталога с категориями напитков и ассортиментом. -->
 <script setup>
+import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import catalogHeroForeground from '../../assets/heroes/catalog/foreground.png?responsive'
-import catalogHeroMiddle from '../../assets/heroes/catalog/middle.png?responsive'
-import catalogHeroBackground from '../../assets/heroes/catalog/background.png?responsive'
+import catalogHeroForegroundSource from '../../assets/heroes/catalog/foreground.png?responsive'
+import catalogHeroMiddleSource from '../../assets/heroes/catalog/middle.png?responsive'
+import catalogHeroBackgroundSource from '../../assets/heroes/catalog/background.png?responsive'
 import CatalogAssortment from './catalog-assortment.vue'
 import CatalogCategoryCard from './CatalogCategoryCard.vue'
 import {
@@ -13,7 +14,12 @@ import {
 import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import SupplySection from '../../components/supply-section.vue'
-import catalogDividerUrl from '../../assets/heroes/catalog/divider.png'
+import catalogDividerUrlSource from '../../assets/heroes/catalog/divider.png'
+
+const catalogHeroForeground = adminImage('image.catalog.hero.foreground', catalogHeroForegroundSource)
+const catalogHeroMiddle = adminImage('image.catalog.hero.middle', catalogHeroMiddleSource)
+const catalogHeroBackground = adminImage('image.catalog.hero.cover', catalogHeroBackgroundSource)
+const catalogDividerUrl = adminImage('image.catalog.hero.divider', catalogDividerUrlSource)
 
 defineProps({
   lenis: { type: Object, default: null },
@@ -126,16 +132,17 @@ const catalogHeroLayers = {
       :layer-layout="catalogHeroLayout"
       layer-entrance="foreground-first"
     >
-      <template #title>Наши<br />напитки</template>
-      <span class="wide:block wide:whitespace-nowrap"
-        >Медовуха, сидр и пуаре собственного
-      </span>
-      <span class="wide:block wide:whitespace-nowrap"
-        >производства. Выберите напиток по настроению —
-      </span>
-      <span class="wide:block wide:whitespace-nowrap"
-        >от пряных до свежих фруктовых вкусов.</span
-      >
+      <template #title>
+        <template v-for="(line, index) in adminLines('ru.catalog.hero.title')" :key="index">
+          <br v-if="index > 0">
+          {{ line }}
+        </template>
+      </template>
+      <span
+        v-for="(line, index) in adminLines('ru.catalog.hero.description', true)"
+        :key="index"
+        class="wide:block wide:whitespace-nowrap"
+      >{{ line }}</span>
     </PageHero>
 
     <HeroDivider :image-url="catalogDividerUrl" />
@@ -151,12 +158,12 @@ const catalogHeroLayers = {
             id="catalog-categories-title"
             class="font-display text-h2 break-words hyphens-auto uppercase nav:col-span-8"
           >
-            Три истории вкуса
+            {{ adminText('ru.catalog.categories.title') }}
           </h2>
           <p
             class="max-w-md text-body-large font-medium text-subtle nav:col-span-4"
           >
-            У каждой категории — свой состав, аромат и настроение.
+            {{ adminText('ru.catalog.categories.description') }}
           </p>
         </div>
 

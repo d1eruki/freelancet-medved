@@ -1,12 +1,17 @@
 <!-- Секция главной страницы о компании и её направлениях. -->
 <script setup>
+import { adminImage, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
-import productionImage from '../../assets/production/production-tanks.png?responsive'
-import marionLogoUrl from '../../assets/home/marion-logo.png'
-import marionWoman from '../../assets/home/marion-woman.png?responsive'
+import productionImageSource from '../../assets/production/production-tanks.png?responsive'
+import marionLogoUrlSource from '../../assets/home/marion-logo.png'
+import marionWomanSource from '../../assets/home/marion-woman.png?responsive'
 import { catalogCategories } from '../../data/catalog'
 import SectionWatermark from '../../components/SectionWatermark.vue'
 import { siteVariant } from '../../data/site-variants.js'
+
+const productionImage = adminImage('image.home.about.production-image', productionImageSource)
+const marionLogoUrl = adminImage('image.home.marion.logo', marionLogoUrlSource)
+const marionWoman = adminImage('image.home.marion.photo', marionWomanSource)
 </script>
 
 <template>
@@ -18,7 +23,7 @@ import { siteVariant } from '../../data/site-variants.js'
 
     <div class="site-container relative z-10">
       <h2 id="about-title" class="font-display text-h2 uppercase">
-        О компании
+        {{ adminText('ru.home.about.title') }}
       </h2>
 
       <div class="about-grid site-grid mt-12 grid gap-4 sm:mt-16">
@@ -32,7 +37,7 @@ import { siteVariant } from '../../data/site-variants.js'
             :src="productionImage.src"
             :srcset="productionImage.srcset"
             sizes="(min-width: 80rem) 746px, (min-width: 54rem) max(calc(58.33vw - 48px), 507px), max(calc(100vw - 32px), 381px)"
-            alt="Производственный цех с ёмкостями из нержавеющей стали"
+            :alt="adminText('ru.home.about.production-alt')"
           />
           <span
             class="absolute inset-0 bg-linear-to-t from-foreground via-foreground/5 to-transparent"
@@ -42,7 +47,7 @@ import { siteVariant } from '../../data/site-variants.js'
           <span
             class="absolute top-5 left-5 rounded-full bg-surface px-4 py-2 text-caption font-extrabold tracking-wider text-foreground uppercase sm:top-7 sm:left-7"
           >
-            Санкт-Петербург
+            {{ adminText('ru.home.about.location') }}
           </span>
 
           <figcaption
@@ -83,18 +88,16 @@ import { siteVariant } from '../../data/site-variants.js'
           <p
             class="relative z-10 text-label font-bold tracking-wider uppercase"
           >
-            Работаем
+            {{ adminText('ru.home.about.established-prefix') }}
           </p>
           <p class="relative z-10 mt-6 font-display text-h2 uppercase">
-            с 2006
+            {{ adminText('ru.home.about.established-year') }}
           </p>
 
           <p
             class="relative z-10 mt-auto max-w-lg text-body-large font-medium text-surface/75"
           >
-            В 2016 году завод отметил первый десятилетний юбилей. Всё это время
-            мы развиваем производство, увеличиваем ассортимент и
-            экспериментируем с новыми вкусами.
+            {{ adminText('ru.home.about.history') }}
           </p>
         </article>
 
@@ -109,15 +112,12 @@ import { siteVariant } from '../../data/site-variants.js'
               <p
                 class="mt-3 text-label font-extrabold tracking-wider uppercase"
               >
-                сортов медовухи
+                {{ adminText('ru.home.about.mead-label') }}
               </p>
             </div>
 
             <p class="text-body font-medium text-subtle sm:col-span-2">
-              В каталоге — {{ catalogCategories[0].items.length }} сортов
-              медовухи, {{ catalogCategories[1].items.length }} сортов сидра и
-              пуаре «Мистер Вильямс». Поставляем напитки оптом в кегах и
-              ПЭТ-таре.
+              {{ adminText('ru.home.about.catalog-summary').replaceAll('{mead}', catalogCategories[0].items.length).replaceAll('{cider}', catalogCategories[1].items.length) }}
             </p>
           </div>
         </article>
@@ -126,11 +126,10 @@ import { siteVariant } from '../../data/site-variants.js'
           class="about-delivery flex flex-col justify-between rounded-3xl border border-surface/20 bg-foreground p-6 sm:p-8 wide:p-10"
         >
           <p class="font-display text-h4 text-surface uppercase">
-            СПб → регионы
+            {{ adminText('ru.home.about.delivery-title') }}
           </p>
           <p class="mt-10 text-body font-medium text-surface/60">
-            Доставляем оптовые заказы по Санкт-Петербургу и Ленобласти
-            собственным транспортом, работаем с региональными дистрибьюторами.
+            {{ adminText('ru.home.about.delivery-description') }}
           </p>
         </article>
       </div>
@@ -144,20 +143,16 @@ import { siteVariant } from '../../data/site-variants.js'
             <SiteImage
               class="h-auto w-full max-w-sm"
               :src="marionLogoUrl"
-              alt="MARION"
+              :alt="adminText('ru.home.marion.logo-alt')"
               width="897"
               height="260"
             />
           </h3>
           <p class="mt-6 font-display text-h4 text-surface uppercase">
-            Когда мёда становится мало — мы идём в дикие яблочные сады
+            {{ adminText('ru.home.marion.title') }}
           </p>
           <p class="mt-6 text-body text-surface">
-            <strong class="font-extrabold">MARION CIDERS</strong> — наш
-            сайд-проект, в котором мы исследуем чистую эстетику натурального
-            сидроделия. 100% натуральные ингредиенты, устойчивая технология,
-            баланс между классическими сидровыми традициями и смелыми крафтовыми
-            релизами: от сухих охмелённых сортов до сочных ягодных профилей.
+            <strong class="font-extrabold">MARION CIDERS</strong> {{ adminText('ru.home.marion.description') }}
           </p>
         </div>
 
@@ -167,7 +162,7 @@ import { siteVariant } from '../../data/site-variants.js'
             :src="marionWoman.src"
             :srcset="marionWoman.srcset"
             sizes="(min-width: 54rem) calc((min(100vw, 1480px) - 72px) / 2), calc(100vw - 32px)"
-            alt="Девушка с бокалом сидра MARION"
+            :alt="adminText('ru.home.marion.photo-alt')"
             width="1536"
             height="1024"
           />
@@ -178,7 +173,7 @@ import { siteVariant } from '../../data/site-variants.js'
           rel="noopener noreferrer"
           class="absolute right-6 bottom-6 left-6 z-20 inline-block rounded-full bg-white px-6 py-3 text-center text-label font-extrabold text-foreground uppercase sm:right-8 sm:bottom-8 sm:left-8 nav:left-auto wide:right-10 wide:bottom-10"
         >
-          Перейти на сайт
+          {{ adminText('ru.home.marion.link') }}
         </a>
       </article>
     </div>
