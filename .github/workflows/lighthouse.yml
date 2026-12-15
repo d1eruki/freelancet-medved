@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 concurrency:
   group: lighthouse-${{ inputs.environment }}
@@ -39,6 +40,8 @@ jobs:
           cache: npm
       - name: Install project dependencies
         run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
       - name: Read route registry
         id: routes
         run: node scripts/check-lighthouse.mjs --list-pages

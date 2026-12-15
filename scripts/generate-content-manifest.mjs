@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { generateContentManifest, scanSources } from '@ya-admin-you-know/content-manifest'
+import { generateContentManifest, scanSources } from '@d1eruki/content-manifest'
 import contactsHero from '../src/content/contacts-hero.json' with { type: 'json' }
 import pageFields from '../src/content/page-fields.json' with { type: 'json' }
 
