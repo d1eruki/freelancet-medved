@@ -1,6 +1,6 @@
 {
   "name": "freelancet-medved",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "type": "module",
   "engines": {
@@ -33,7 +33,7 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@d1eruki/content-manifest": "0.2.2",
+    "@d1eruki/content-manifest": "0.2.3",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.0",
     "@tailwindcss/vite": "^4.3.0",
