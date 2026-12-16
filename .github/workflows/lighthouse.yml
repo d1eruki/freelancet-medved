@@ -8,20 +8,15 @@ on:
         type: choice
         options: [production, staging]
         default: production
-  workflow_call:
-    inputs:
-      environment:
-        description: Site environment to audit
+      revision:
+        description: Published commit
         type: string
-        default: production
+        required: false
 
 permissions:
   contents: read
   packages: read
-
-concurrency:
-  group: lighthouse-${{ inputs.environment }}
-  cancel-in-progress: false
+  deployments: read
 
 jobs:
   pages:
@@ -33,6 +28,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
@@ -58,6 +56,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
@@ -75,6 +76,20 @@ jobs:
           LIGHTHOUSE_MODULES: ${{ runner.temp }}/medved-lighthouse/node_modules
           LIGHTHOUSE_REPORTS: ${{ runner.temp }}/medved-lighthouse-${{ inputs.environment }}-reports/${{ matrix.id }}
         run: node scripts/check-lighthouse.mjs
+      - name: Verify the deployed revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: timeweb-${{ inputs.environment == 'staging' && 'testing' || 'main' }}
+          REVISION: ${{ inputs.revision || github.sha }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/deployments"
+          latest=$(gh api "$endpoint?environment=$TARGET&per_page=1" --jq '.[0]')
+          id=$(jq -r .id <<< "$latest")
+          state=$(gh api "$endpoint/$id/statuses" --jq '.[0].state')
+          if [[ "$(jq -r .sha <<< "$latest")" != "$REVISION" || "$state" != success ]]; then
+            echo "::error::Cannot confirm that the published revision matches the audit."
+            exit 1
+          fi
       - name: Save HTML and JSON reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
