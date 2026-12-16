@@ -1,6 +1,6 @@
 {
   "name": "freelancet-medved",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "type": "module",
   "engines": {
@@ -22,7 +22,11 @@
     "dev:original": "SITE_VARIANT=original vite",
     "dev:client": "SITE_VARIANT=client vite",
     "build:original": "SITE_VARIANT=original node scripts/build.mjs",
-    "build:client": "SITE_VARIANT=client node scripts/build.mjs"
+    "build:client": "SITE_VARIANT=client node scripts/build.mjs",
+    "content": "node scripts/generate-content-manifest.mjs",
+    "prebuild": "npm run content",
+    "prebuild:original": "npm run content",
+    "prebuild:client": "npm run content"
   },
   "dependencies": {
     "@tabler/icons-vue": "^3.48.0",
@@ -33,7 +37,7 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@d1eruki/content-manifest": "0.2.3",
+    "@d1eruki/content-manifest": "0.3.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.0",
     "@tailwindcss/vite": "^4.3.0",

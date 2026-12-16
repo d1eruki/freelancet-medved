@@ -1,6 +1,4 @@
-import manifest from '../../content-manifest.json' with { type: 'json' }
-
-const fields = new Map(manifest.fields.map((field) => [field.key, field]))
+const { text, edits } = import.meta.env.VITE_ADMIN_CONTENT
 const replacements = import.meta.env
   ? {
       ...import.meta.glob('/src/assets/admin-content/*.{jpg,jpeg,png,webp}', {
@@ -17,8 +15,7 @@ const replacements = import.meta.env
   : {}
 
 export function adminText(key, fallback = '') {
-  const field = fields.get(key)
-  return field?.type === 'text' ? field.value : fallback
+  return Object.hasOwn(text, key) ? text[key] : fallback
 }
 
 export function adminLines(key, preserveSpaces = false) {
@@ -28,9 +25,8 @@ export function adminLines(key, preserveSpaces = false) {
 }
 
 export function adminImage(key, fallback) {
-  const field = fields.get(key)
-  if (field?.type !== 'image' || field.value === field.sourceValue) return fallback
-  const replacement = replacements[`/${field.value}`]
+  if (!Object.hasOwn(edits, key)) return fallback
+  const replacement = replacements[`/${edits[key]}`]
   if (!replacement) return fallback
   if (typeof fallback === 'string') {
     return typeof replacement === 'string' ? replacement : replacement.src
@@ -39,6 +35,5 @@ export function adminImage(key, fallback) {
 }
 
 export function adminTextOverride(key) {
-  const field = fields.get(key)
-  return field?.type === 'text' && field.value !== field.sourceValue ? field.value : undefined
+  return Object.hasOwn(text, key) && Object.hasOwn(edits, key) ? edits[key] : undefined
 }

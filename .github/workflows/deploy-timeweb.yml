@@ -4,22 +4,31 @@ on:
   push:
     branches: [main, testing]
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish after a full check on the deployment branch
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   packages: read
+  deployments: read
 
 concurrency:
-  group: timeweb-${{ github.ref_name }}
+  group: timeweb-${{ github.event_name == 'workflow_dispatch' && !inputs.deploy && github.run_id || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   checks:
     uses: ./.github/workflows/checks.yml
+    with:
+      deploy: ${{ inputs.deploy || false }}
 
   deploy:
     needs: checks
-    if: ${{ vars.TIMEWEB_ENABLED == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/testing') }}
+    environment: timeweb-${{ github.ref_name }}
+    if: ${{ needs.checks.outputs.deploy == 'true' && vars.TIMEWEB_ENABLED == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/testing') }}
     runs-on: ubuntu-24.04
     env:
       SITE_ENV: ${{ github.ref == 'refs/heads/testing' && 'staging' || 'production' }}
@@ -65,6 +74,16 @@ jobs:
         run: npm run build:client
         env:
           SITE_BASE: /
+      - run: git diff --exit-code --quiet -- content-manifest.json
+      - name: Confirm the branch still points to this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "::error::A newer revision is available. Stopping this deployment."
+            exit 1
+          fi
       - name: Configure SSH
         env:
           TIMEWEB_SSH_KEY: ${{ secrets.TIMEWEB_SSH_KEY }}
@@ -119,9 +138,18 @@ jobs:
           NODE
 
   lighthouse:
-    name: Lighthouse after deployment
+    name: Start independent Lighthouse audit
     needs: deploy
-    if: ${{ needs.deploy.result == 'success' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/testing') }}
-    uses: ./.github/workflows/lighthouse.yml
-    with:
-      environment: ${{ github.ref == 'refs/heads/testing' && 'staging' || 'production' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Schedule audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.ref_name == 'testing' && 'staging' || 'production' }}
+        run: |
+          gh workflow run lighthouse.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
+            -f revision="$GITHUB_SHA" -f environment="$TARGET"
