@@ -3,6 +3,10 @@ name: Lighthouse site audit
 on:
   workflow_dispatch:
     inputs:
+      deployment_id:
+        description: Deployment ID for content committed within the publication run
+        required: false
+        type: string
       revision:
         description: Published commit
         type: string
@@ -76,12 +80,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TARGET: timeweb-main
           REVISION: ${{ inputs.revision || github.sha }}
+          DEPLOYMENT_ID: ${{ inputs.deployment_id }}
         run: |
           endpoint="repos/$GITHUB_REPOSITORY/deployments"
           latest=$(gh api "$endpoint?environment=$TARGET&per_page=1" --jq '.[0]')
           id=$(jq -er .id <<< "$latest")
           state=$(gh api "$endpoint/$id/statuses" --jq '.[0].state')
-          test "$(jq -r .sha <<< "$latest")" = "$REVISION"
+          if [[ -n "$DEPLOYMENT_ID" ]]; then
+            test "$id" = "$DEPLOYMENT_ID" && test "$GITHUB_SHA" = "$REVISION" || exit 1
+          else
+            test "$(jq -r .sha <<< "$latest")" = "$REVISION"
+          fi
           test "$state" = success
       - name: Save HTML and JSON reports
         if: always()

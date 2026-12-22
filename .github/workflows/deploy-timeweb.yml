@@ -1,6 +1,24 @@
 name: Deploy to Timeweb
 
 on:
+  workflow_call:
+    inputs:
+      publication:
+        type: string
+        required: true
+      revision:
+        type: string
+        required: true
+    secrets:
+      TIMEWEB_SSH_KEY:
+        required: true
+      TIMEWEB_KNOWN_HOSTS:
+        required: true
+      PUBLISH_ARTIFACT_KEY:
+        required: true
+    outputs:
+      deployed:
+        value: ${{ jobs.deploy.outputs.deployed }}
   push:
     branches: [main]
   workflow_dispatch:
@@ -21,20 +39,23 @@ concurrency:
 
 jobs:
   checks:
+    if: inputs.publication == ''
     uses: ./.github/workflows/checks.yml
     with:
       deploy: ${{ inputs.deploy || false }}
 
   deploy:
     needs: checks
+    outputs:
+      deployed: ${{ steps.done.outputs.deployed }}
     environment: timeweb-${{ github.ref_name }}
-    if: ${{ needs.checks.outputs.deploy == 'true' && vars.TIMEWEB_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && ((inputs.publication != '' && inputs.revision != '') || (needs.checks.result == 'success' && needs.checks.outputs.deploy == 'true')) && vars.TIMEWEB_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.revision || github.sha }}
           persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
@@ -60,7 +81,25 @@ jobs:
           if (!validate(production)) throw new Error('Invalid production directory')
           appendFileSync(process.env.GITHUB_ENV, `TIMEWEB_PATH=${production}\n`)
           NODE
+      - name: Download the validated site
+        if: inputs.publication != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: admin-validated-site
+          path: ${{ runner.temp }}/admin-site-encrypted
+      - name: Restore the previously validated build
+        if: inputs.publication != ''
+        env:
+          PUBLICATION_ID: ${{ inputs.publication }}
+          PUBLISH_ARTIFACT_KEY: ${{ secrets.PUBLISH_ARTIFACT_KEY }}
+        run: |
+          node node_modules/@d1eruki/content-manifest/publication.mjs open site "$RUNNER_TEMP/admin-site-encrypted" "$RUNNER_TEMP/admin-site"
+          mkdir dist
+          tar -xf "$RUNNER_TEMP/admin-site/artifact.tar" -C dist
+          test -s dist/index.html
+          test -s dist/.htaccess
       - name: Build for domain root
+        if: inputs.publication == ''
         run: npm run build
         env:
           SITE_BASE: /
@@ -68,7 +107,7 @@ jobs:
       - name: Confirm the branch still points to this revision
         env:
           GH_TOKEN: ${{ github.token }}
-          REVISION: ${{ github.sha }}
+          REVISION: ${{ inputs.revision || github.sha }}
         run: |
           current=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
           if [[ "$current" != "$REVISION" ]]; then
@@ -92,8 +131,11 @@ jobs:
           TIMEWEB_HOST: ${{ vars.TIMEWEB_HOST }}
           TIMEWEB_USER: ${{ vars.TIMEWEB_USER }}
         run: node scripts/deploy-timeweb.mjs
+      - id: done
+        run: echo "deployed=true" >> "$GITHUB_OUTPUT"
 
   lighthouse:
+    if: inputs.publication == ''
     name: Start independent Lighthouse audit
     needs: deploy
     runs-on: ubuntu-24.04
