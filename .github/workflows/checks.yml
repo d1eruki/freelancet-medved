@@ -2,7 +2,7 @@ name: Project checks
 
 on:
   pull_request:
-    branches: [main, testing]
+    branches: [main]
   workflow_call:
     inputs:
       deploy:
@@ -35,7 +35,6 @@ jobs:
       quality: ${{ steps.select.outputs.quality }}
       manifest: ${{ steps.select.outputs.manifest }}
       pages: ${{ steps.select.outputs.pages }}
-      variants: ${{ steps.select.outputs.variants }}
       filter: ${{ steps.select.outputs.filter }}
       api: ${{ steps.select.outputs.api }}
       deploy: ${{ steps.select.outputs.deploy }}
@@ -45,7 +44,7 @@ jobs:
           filter: blob:none
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           package-manager-cache: false
       - name: Identify the published revision or PR base
         id: base
@@ -109,22 +108,15 @@ jobs:
   pages:
     needs: plan
     if: needs.plan.outputs.pages == 'true'
-    name: Pages (${{ matrix.variant }}, ${{ matrix.environment }}, ${{ matrix.base }})
+    name: Pages (${{ matrix.base }})
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        variant: ${{ fromJSON(needs.plan.outputs.variants) }}
-        environment: [production, staging]
         base: [/, /freelancet-medved/]
-        exclude:
-          - environment: staging
-            base: /freelancet-medved/
     env:
-      SITE_ENV: ${{ matrix.environment }}
       SITE_BASE: ${{ matrix.base }}
-      SITE_VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7

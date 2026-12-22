@@ -32,6 +32,6 @@ export function findPage(path) {
   return pageRoutes.find((page) => page.path === normalized) ?? null
 }
 
-export function getPageRobots(page, environment = 'production') {
-  return environment === 'staging' ? 'noindex, nofollow' : page.robots || 'index, follow'
+export function getPageRobots(page) {
+  return page.robots || 'index, follow'
 }

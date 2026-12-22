@@ -8,21 +8,10 @@ import { preventHangingPrepositions } from '../src/directives/typography.js'
 import { contacts } from '../src/data/contacts.js'
 import { metrikaCounterId } from '../src/utils/metrika.js'
 import { runInNewContext } from 'node:vm'
-import { getSiteVariant } from '../src/data/site-variants.js'
 import { resolveProductRender } from '../src/data/product-render-settings.js'
 import { heroLayerMedia } from '../src/utils/hero-layer-layout.js'
 
 const output = path.resolve('dist')
-const buildInfo = JSON.parse(
-  await readFile(path.join(output, 'site-variant.json'), 'utf8'),
-)
-const variant = getSiteVariant(process.env.SITE_VARIANT || buildInfo.variant)
-assert.equal(
-  buildInfo.variant,
-  variant.name,
-  'Tests must use the built variant',
-)
-const staging = process.env.SITE_ENV === 'staging'
 const origin = 'https://medved.beer'
 const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8')
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
@@ -212,7 +201,7 @@ test('every published URL has its own HTML and metadata', async () => {
     assert.ok(html.includes(`<meta property="og:url" content="${url}">`), url)
     assert.ok(
       html.includes(
-        `<meta name="robots" content="${staging ? 'noindex, nofollow' : 'index, follow'}">`,
+        `<meta name="robots" content="index, follow">`,
       ),
       url,
     )
@@ -235,11 +224,6 @@ test('Metrika is included only in production and initializes only on the canonic
         /<noscript>[\s\S]*?<img src="https:\/\/mc\.yandex\.ru\/watch\/(\d+)"[\s\S]*?<\/noscript>/g,
       ),
     ]
-    if (staging) {
-      assert.equal(scripts.length, 0, url)
-      assert.equal(pixels.length, 0, url)
-      continue
-    }
     assert.equal(scripts.length, 1, url)
     assert.equal(pixels.length, 1, url)
     assert.ok(scripts[0].index < html.indexOf('</head>'), url)
@@ -247,7 +231,6 @@ test('Metrika is included only in production and initializes only on the canonic
     assert.equal(Number(pixels[0][1]), metrikaCounterId)
     for (const hostname of [
       'medved.beer',
-      'test.medved.beer',
       'localhost',
       '127.0.0.1',
     ]) {
@@ -506,7 +489,7 @@ test('unknown URLs use a non-indexable 404 page', async () => {
   assert.match(html, /<main>[\s\S]*?<h1\b[^>]*>[\s\S]*?404[\s\S]*?<\/h1>/)
   assert.ok(
     html.includes(
-      `<meta name="robots" content="${staging ? 'noindex, nofollow' : 'noindex, follow'}">`,
+      `<meta name="robots" content="noindex, follow">`,
     ),
   )
   assert.doesNotMatch(html, /<link rel="canonical"/)
@@ -567,22 +550,7 @@ test('deployment environment preserves redirects and indexing policy', async () 
     ...config.matchAll(/^RewriteRule\s+\S+\s+(\S+)\s+\[[^\]]*R=301[^\]]*\]$/gm),
   ].map((match) => match[1])
   assert.ok(redirects.length > 0)
-  if (staging) {
-    assert.match(config, /^DirectoryIndex index\.html$/m)
-    assert.match(
-      config,
-      /^Header always set X-Robots-Tag "noindex, nofollow"$/m,
-    )
-    const stagingOrigin = new URL(origin)
-    stagingOrigin.hostname = `test.${stagingOrigin.hostname}`
-    assert.ok(
-      redirects.every((target) =>
-        target.startsWith(`${stagingOrigin.origin}/`),
-      ),
-    )
-    assert.doesNotMatch(robots, /Sitemap:/)
-    assert.doesNotMatch(robots, /^Disallow:\s*\/$/m)
-  } else {
+  {
     assert.doesNotMatch(config, /X-Robots-Tag/)
     assert.ok(
       redirects.every(
@@ -833,17 +801,9 @@ async function assertTexturePreserved(original, optimized) {
   )
 }
 
-test('selected variant is present in prerendered HTML and excludes the other slider', async () => {
-  assert.equal(buildInfo.version, 1)
-  for (const url of [...urls, `${origin}/404.html`]) {
-    const pathname = new URL(url).pathname
-    const file =
-      pathname === '/404.html' ? '404.html' : `${pathname.slice(1)}index.html`
-    const html = await readFile(path.join(output, file), 'utf8')
-    assert.ok(html.includes(`data-site-variant="${variant.name}"`), file)
-  }
+test('prerendered homepage contains the intended slogan and slider', async () => {
   const compact = homeHtml.replace(/\s+/g, '')
-  assert.ok(compact.includes(variant.slogan.replace(/\s+/g, '')))
+  assert.ok(compact.includes('Пчелы умрут от зависти'.replace(/\s+/g, '')))
   assert.match(homeHtml, /href="https:\/\/marionciders\.com\/"/)
   const cssFiles = [
     ...new Set(Object.values(manifest).flatMap((item) => item.css || [])),
@@ -853,31 +813,15 @@ test('selected variant is present in prerendered HTML and excludes the other sli
       cssFiles.map((file) => readFile(path.join(output, file), 'utf8')),
     )
   ).join('\n')
-  const motionScope = css.match(
-    /\.is-moving-forward\[data-v-([0-9a-f]+)\]/,
-  )?.[1]
-  const firstPanel = homeHtml.match(
-    /<article\b[^>]*id="home-product-panel-medovuha"[^>]*>/,
-  )?.[0]
-  assert.ok(
-    motionScope && firstPanel?.includes(`data-v-${motionScope}`),
-    'Prerendered slider must match its scoped animation rules',
-  )
+  assert.match(css, /\.glass-composition/)
+  assert.match(homeHtml, /class="[^"]*glass-composition/)
+  assert.match(homeHtml, /paw-hand/)
   assert.equal(
     (homeHtml.match(/class="product-layer-clip"/g) || []).length,
-    variant.name === 'client' ? 6 : 12,
+    6,
   )
   const sources = Object.keys(manifest).join('\n')
-  if (variant.name === 'client') {
-    assert.doesNotMatch(sources, /product-renders\/[^/]+-can(?:-shadow)?\.webp/)
-    assert.ok(!manifest['src/components/ProductComposition.vue'])
-  } else {
-    assert.doesNotMatch(
-      sources,
-      /product-renders\/[^/]+-pair(?:-shadow)?\.webp/,
-    )
-    assert.ok(!manifest['src/components/product-composition-client.vue'])
-  }
+  assert.doesNotMatch(sources, /product-renders\/[^/]+-can(?:-shadow)?\.webp/)
 })
 
 test('active slider images retain dimensions and transparent shadows', async () => {
@@ -891,10 +835,7 @@ test('active slider images retain dimensions and transparent shadows', async () 
       [originalGlass.width, originalGlass.height],
     )
     assert.ok(glass.hasAlpha, glassSource)
-    const layers =
-      variant.name === 'client'
-        ? ['pair-shadow']
-        : ['can', 'glass-shadow', 'can-shadow']
+    const layers = ['pair-shadow']
     for (const layer of layers) {
       const sharedShadow = layer === 'glass-shadow' || layer === 'pair-shadow'
       const source = `src/assets/home/product-renders/${sharedShadow ? 'shared' : slug}-${layer}.webp`

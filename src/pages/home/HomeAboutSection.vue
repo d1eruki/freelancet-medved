@@ -7,7 +7,6 @@ import marionLogoUrlSource from '../../assets/home/marion-logo.png'
 import marionWomanSource from '../../assets/home/marion-woman.png?responsive'
 import { catalogCategories } from '../../data/catalog'
 import SectionWatermark from '../../components/SectionWatermark.vue'
-import { siteVariant } from '../../data/site-variants.js'
 
 const productionImage = adminImage('image.home.about.production-image', productionImageSource)
 const marionLogoUrl = adminImage('image.home.marion.logo', marionLogoUrlSource)
@@ -54,7 +53,7 @@ const marionWoman = adminImage('image.home.marion.photo', marionWomanSource)
             class="absolute right-6 bottom-6 left-6 sm:right-8 sm:bottom-8 sm:left-8"
           >
             <p class="font-display text-h3 uppercase">
-              {{ siteVariant.slogan }}
+              Пчелы умрут от зависти
             </p>
           </figcaption>
         </figure>

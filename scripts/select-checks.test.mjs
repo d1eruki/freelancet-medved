@@ -59,13 +59,13 @@ test('PHP checks, form checks and analytics combine without hiding changes', () 
   assert.doesNotMatch('image-loading.spec.mjs', new RegExp(form.filter))
   assert.ok(!selectChecks(['scripts/check-contact-api.mjs']).deploy)
 })
-test('variant aliases select only their consumers', () => {
-  const original = 'src/components/ProductComposition.vue'
-  const client = 'src/components/product-composition-client.vue'
-  assert.deepEqual(JSON.parse(selectChecks([original]).variants), ['original'])
-  assert.ok(!selectChecks([original]).deploy)
-  assert.deepEqual(JSON.parse(selectChecks([client]).variants), ['client'])
-  assert.ok(selectChecks([client]).deploy)
-  assert.deepEqual(JSON.parse(selectChecks([original, client]).variants), ['original', 'client'])
+test('slider changes select the relevant browser checks once', () => {
+  for (const file of ['src/components/ProductComposition.vue','src/data/product-slider-renders.js']) {
+    const plan = selectChecks([file])
+    assert.ok(plan.pages && plan.deploy && !plan.api)
+    for (const name of ['site','motion-and-webgl','image-loading','runtime-optimization'])
+      assert.match(name + '.spec.mjs',new RegExp(plan.filter))
+    assert.doesNotMatch('contact-form.spec.mjs',new RegExp(plan.filter))
+  }
   assert.equal(selectChecks(['tests/browser/site.spec.mjs']).deploy, false)
 })

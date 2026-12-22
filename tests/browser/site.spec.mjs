@@ -19,9 +19,7 @@ test('Прямые адреса всех опубликованных стран
     )
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
-      process.env.SITE_ENV === 'staging'
-        ? 'noindex, nofollow'
-        : 'index, follow',
+      'index, follow',
     )
     await expect(page).not.toHaveTitle('')
   }
@@ -169,8 +167,6 @@ test('Служебная страница 404 подключает Vue и ост
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0)
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     'content',
-    process.env.SITE_ENV === 'staging'
-      ? 'noindex, nofollow'
-      : 'noindex, follow',
+    'noindex, follow',
   )
 })

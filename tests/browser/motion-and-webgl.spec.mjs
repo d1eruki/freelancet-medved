@@ -1,9 +1,6 @@
 import { test, expect } from './fixtures.mjs'
-import { readFile } from 'node:fs/promises'
 
-const buildInfo = JSON.parse(await readFile(new URL('../../dist/site-variant.json', import.meta.url), 'utf8'))
-const client = buildInfo.variant === 'client'
-const kinds = client ? ['pair'] : ['can', 'glass']
+const kinds = ['pair']
 
 test.use({ reducedMotion: 'no-preference' })
 
@@ -26,31 +23,29 @@ async function switchDrink(page, isMobile, direction, slug) {
 
 async function expectComposition(panel) {
   const layers = panel.locator('.product-composition img')
-  if (client) await expect(layers).not.toHaveCount(0)
-  else await expect(layers).toHaveCount(4)
+  await expect(layers).not.toHaveCount(0)
   await expect.poll(() => layers.evaluateAll(images => {
     const visible = images.filter(image => image.checkVisibility())
     return visible.length > 0 && visible.every(image => image.complete && image.naturalWidth > 0)
   })).toBe(true)
 }
 
-function modelIsMoving(model, isClient) {
+function modelIsMoving(model) {
   // Клиентский бокал и кисть получают общий угол из расчёта инерции.
-  if (isClient) return Math.abs(Number.parseFloat(globalThis.getComputedStyle(model).rotate) || 0) > 0.1
-  return model.getAnimations().some(animation => animation.playState === 'running')
+  return Math.abs(Number.parseFloat(globalThis.getComputedStyle(model).rotate) || 0) > 0.1
 }
 
 test('Статичные слои загружаются, а анимация не блокирует переключение и переход в каталог', async ({ page, openPage, isMobile }) => {
   await openPage()
   await page.getByRole('heading', { name: 'Продукция', exact: true }).scrollIntoViewIfNeeded()
-  await expect(page.locator('html')).toHaveAttribute('data-site-variant', buildInfo.variant)
   await expect(page.getByRole('link', { name: 'Перейти на сайт', exact: true })).toHaveAttribute('href', 'https://marionciders.com/')
   await expectComposition(page.getByRole('tabpanel'))
   // Обрезанные модели и полноразмерные тени имеют разные прямоугольники,
   // но их обёртки должны двигаться одинаково, а наклон — оставаться синхронным.
   const current = page.getByRole('tabpanel')
-  const visibleHands = client && await current.locator('.paw-hand').evaluateAll(hands =>
+  const visibleHands = await current.locator('.paw-hand').evaluateAll(hands =>
     hands.some(hand => hand.checkVisibility()))
+  expect(visibleHands).toBe(!isMobile)
   // Записываем кадры до действия: короткая фаза ловли не должна зависеть
   // от скорости команд Playwright и интервалов expect.poll.
   const catchSamples = visibleHands ? await page.evaluateHandle(() => {
@@ -81,17 +76,13 @@ test('Статичные слои загружаются, а анимация н
   if (isMobile) await current.getByRole('button', { name: 'Следующий напиток' }).click()
   else { await page.getByRole('tab', { selected: true }).focus(); await page.keyboard.press('ArrowRight') }
   await expect(current).toHaveAttribute('aria-labelledby', 'home-product-tab-sidr')
-  await expect.poll(() => current.locator(client ? '.product-model.product-pair' : '.product-model.product-can').evaluate(modelIsMoving, client)).toBe(true)
+  await expect.poll(() => current.locator('.product-model.product-pair').evaluate(modelIsMoving)).toBe(true)
   const motion = await current.evaluate((panel, kinds) => Object.fromEntries(kinds.map(kind => {
     const model = panel.querySelector(`.product-model.product-${kind}`)
     const wrapper = model.closest('.product-motion-layer')
     return [kind, { delay: globalThis.getComputedStyle(wrapper).transitionDelay, tiltDelay: globalThis.getComputedStyle(model).animationDelay }]
   })), kinds)
-  if (client) expect(motion.pair).toEqual({ delay: '0s', tiltDelay: '0s' })
-  else {
-    expect(motion.can).toEqual({ delay: '0s', tiltDelay: '0s' })
-    expect(motion.glass).toEqual({ delay: '0.1s', tiltDelay: '0.1s' })
-  }
+  expect(motion.pair).toEqual({ delay: '0s', tiltDelay: '0s' })
   for (let sample = 0; sample < 6; sample++) {
     const layers = await current.evaluate((panel, kinds) => kinds.map(kind => {
       const model = panel.querySelector(`.product-model.product-${kind}`)
@@ -123,7 +114,7 @@ test('Статичные слои загружаются, а анимация н
       expect(Math.abs(contact.angleDifference)).toBeLessThan(0.1)
     }
   }
-  await expect.poll(() => current.locator(client ? '.product-model.product-pair' : '.product-model.product-can').evaluate(modelIsMoving, client)).toBe(false)
+  await expect.poll(() => current.locator('.product-model.product-pair').evaluate(modelIsMoving)).toBe(false)
   await expectComposition(await switchDrink(page, isMobile, 'next', 'puare'))
   const panel = await switchDrink(page, isMobile, 'previous', 'sidr')
   await panel.getByRole('link', { name: 'Подробнее', exact: true }).click()

@@ -26,9 +26,7 @@ function classify(path, readPair) {
   if (path === 'scripts/deploy-timeweb.test.mjs') return ['deployment-tests']
   if (path === 'scripts/check-build.test.mjs' || path.startsWith('tests/browser/')) return ['browser']
   if (['src/data/product-slider-renders.js', 'src/components/ProductComposition.vue'].includes(path))
-    return ['original']
-  if (['src/data/product-slider-renders-client.js', 'src/components/product-composition-client.vue'].includes(path))
-    return ['client']
+    return ['slider']
   if (['src/utils/metrika.js', 'src/components/metrika-notice.vue'].includes(path)) return ['analytics']
   if (
     [
@@ -62,13 +60,12 @@ function plan(changes, reason) {
   const full = changes.has('full')
   const shared =
     full || changes.has('shared') || changes.has('browser') || changes.has('form') || changes.has('analytics')
-  const variants = ['original', 'client'].filter((name) => shared || changes.has(name))
   const filters = new Set(['site'])
   if (changes.has('form') || changes.has('analytics')) {
     filters.add('contact-form')
     filters.add('metrika')
   }
-  if (changes.has('client') || changes.has('original')) {
+  if (changes.has('slider')) {
     filters.add('motion-and-webgl')
     filters.add('image-loading')
     filters.add('runtime-optimization')
@@ -80,10 +77,9 @@ function plan(changes, reason) {
     quality: full || [...changes].some((key) => key !== 'metadata'),
     manifest: full || changes.has('manifest'),
     api,
-    pages: variants.length > 0,
-    variants: JSON.stringify(variants),
+    pages: shared || changes.has('slider'),
     filter: all ? '.*' : '(' + [...filters].join('|') + ')\\.spec\\.mjs$',
-    deploy: full || ['client', 'shared', 'api', 'form', 'analytics'].some((key) => changes.has(key)),
+    deploy: full || ['slider', 'shared', 'api', 'form', 'analytics'].some((key) => changes.has(key)),
   }
 }
 

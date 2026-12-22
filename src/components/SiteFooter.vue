@@ -88,6 +88,9 @@ const socialLinks = [
         <div class="min-w-0 text-surface/65">
           <p>© 2017 ООО «ФАРТ СПБ».</p>
           <p class="mt-3">Шрифт Gabin разработан Э Рен Че в Школе дизайна НИУ ВШЭ.</p>
+          <p class="mt-3">
+            Задизайнено <a class="footer-link text-surface" href="https://d1eruki.github.io/port-heaven/" target="_blank" rel="noopener noreferrer">@dieruki</a>
+          </p>
         </div>
         <nav aria-label="Юридическая информация">
           <ul class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-8">

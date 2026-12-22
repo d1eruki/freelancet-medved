@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { execFile } from 'node:child_process'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import os from 'node:os'
@@ -59,16 +60,11 @@ export async function deployTimeweb({ host, user, destination, source = path.res
     }
   }
 
-  // Оба домена Timeweb получают только клиентскую сборку для корня домена.
-  const buildInfo = JSON.parse(await readFile(path.join(source, 'site-variant.json'), 'utf8'))
-  if (buildInfo.version !== 1 || buildInfo.variant !== 'client' || buildInfo.base !== '/'
-    || !['production', 'staging'].includes(buildInfo.environment)) {
-    throw new Error('Timeweb requires a client build with SITE_BASE=/')
-  }
-  const html = await readFile(path.join(source, 'index.html'), 'utf8')
-  if (!/<html\b[^>]*\bdata-site-variant="client"/.test(html)) {
-    throw new Error('Timeweb requires client HTML matching site-variant.json')
-  }
+  const info = JSON.parse(await readFile(path.join(source, 'build-info.json'), 'utf8'))
+  if (info.version !== 1 || info.base !== '/') throw new Error('Timeweb requires a root build with SITE_BASE=/')
+  const html = await readFile(path.join(source, 'index.html'))
+  if (info.indexSha256 !== createHash('sha256').update(html).digest('hex'))
+    throw new Error('Timeweb requires HTML matching build-info.json')
 
   const manifestPath = path.posix.join(path.posix.dirname(destination), manifestName)
   const sshOptions = ['-i', path.join(os.homedir(), '.ssh/id_ed25519'),
