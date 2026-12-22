@@ -9,7 +9,7 @@
 }
 
 @theme {
-  --color-brand: var(--site-brand); /* Vite подставляет цвет из site-variants.js. */
+  --color-brand: #d9771a;
   --color-foreground: #101010;
   --color-surface: #fff4df;
   --color-panel: #f0e2c9;

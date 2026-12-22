@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile, mkdir } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile, mkdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -14,19 +14,18 @@ const presetIndex = args.indexOf('--preset')
 const preset = presetIndex < 0 ? 'slider' : args[presetIndex + 1]
 if (!['slider', 'slider-combined'].includes(preset))
   throw new Error('Выберите --preset slider или slider-combined')
-if (preset === 'slider-combined' && directoryIndex < 0)
+if (directoryIndex < 0)
   throw new Error(
-    'Для цельной композиции укажите --directory: картинки сайта не заменяются',
+    'Для экспорта укажите --directory: картинки сайта не заменяются',
   )
 const separate = preset === 'slider'
 const target = fileURLToPath(
   new URL('../src/assets/home/product-renders/', import.meta.url),
 )
-const directory =
-  directoryIndex < 0 ? target : resolve(args[directoryIndex + 1])
-if (!separate && directory === resolve(target))
+const directory = resolve(args[directoryIndex + 1])
+if (directory === resolve(target))
   throw new Error(
-    'Цельную композицию сохраняйте вне каталога изображений сайта',
+    'Рендеры сохраняйте вне каталога изображений сайта',
   )
 const temporary = await mkdtemp(join(tmpdir(), 'medved-slider-layers-'))
 try {
@@ -87,29 +86,10 @@ try {
       const name = `${render.name}-${layer}.webp`
       const file = render.files.find((file) => file.name === name)
       if (!file) throw new Error(`Не получен слой ${name}`)
-      // Сайт использует одну общую тень; явный экспорт сохраняет полный набор слоёв.
-      const sharedShadow =
-        directoryIndex < 0 &&
-        (layer === 'glass-shadow' || layer === 'pair-shadow')
-      if (sharedShadow && render.name !== 'medovuha') continue
-      const outputName = sharedShadow ? `shared-${layer}.webp` : name
-      await writeFile(join(directory, outputName), file.bytes)
+      await writeFile(join(directory, name), file.bytes)
     }
   }
-  if (directory === target && separate) {
-    const metadataFile = new URL(
-      '../src/data/product-slider-renders.js',
-      import.meta.url,
-    )
-    const metadata = await readFile(metadataFile, 'utf8')
-    await writeFile(
-      metadataFile,
-      metadata.replace(
-        /^export const productRenderFrame = .*$/m,
-        `export const productRenderFrame = Object.freeze(${JSON.stringify(frame)})`,
-      ),
-    )
-  } else {
+  {
     // Отдельный каталог позволяет сверить рендеры до замены изображений сайта.
     await writeFile(
       join(directory, 'frame.json'),

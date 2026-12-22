@@ -3,21 +3,54 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const environment = process.env.SITE_ENV || 'production'
-const sites = {
-  production: { url: 'https://medved.beer/', analytics: 'Метрика включена.' },
-  staging: { url: 'https://test.medved.beer/', analytics: 'Метрика отключена; результаты нельзя напрямую сравнивать с production.' },
-}
-if (!Object.hasOwn(sites, environment)) throw new Error('SITE_ENV must be production or staging')
-const { url: siteUrl, analytics } = sites[environment]
+const siteUrl = 'https://medved.beer/'
 const pagePath = process.env.LIGHTHOUSE_PAGE_PATH || '/'
 const pageId = pageIdForPath(pagePath)
 const url = new URL(pagePath, siteUrl).href
-const includeSeo = environment === 'production'
-const profiles = ['mobile', 'desktop']
+const devices = {
+  mobile: [390, 844, 3, 4, 150, 1638],
+  tablet: [820, 1180, 2, 2, 100, 4096],
+  desktop: [1440, 900, 1, 1, 40, 10240],
+}
+
+function profileConfig(profile, desktop, mobileUserAgent) {
+  if (!Object.hasOwn(devices, profile)) throw new Error('Unknown profile: ' + profile)
+  const [width, height, deviceScaleFactor, cpuSlowdownMultiplier, rttMs, throughputKbps] = devices[profile]
+  const mobile = profile !== 'desktop'
+  const base = mobile ? { extends: 'lighthouse:default' } : desktop
+  return {
+    ...base,
+    settings: {
+      ...base.settings,
+      formFactor: mobile ? 'mobile' : 'desktop',
+      screenEmulation: { mobile, width, height, deviceScaleFactor, disabled: false },
+      emulatedUserAgent:
+        profile === 'tablet'
+          ? mobileUserAgent.replace(' Mobile ', ' ')
+          : mobile
+            ? mobileUserAgent
+            : desktop.settings.emulatedUserAgent,
+      throttlingMethod: 'simulate',
+      throttling: { cpuSlowdownMultiplier, rttMs, throughputKbps },
+    },
+  }
+}
+
+function checkProfile(actual, expected) {
+  for (const key of ['screenEmulation', 'throttling']) {
+    for (const [field, value] of Object.entries(expected[key])) {
+      if (actual[key][field] !== value) throw new Error('Profile mismatch: ' + key + '.' + field)
+    }
+  }
+  for (const key of ['formFactor', 'emulatedUserAgent', 'throttlingMethod']) {
+    if (actual[key] !== expected[key]) throw new Error('Profile mismatch: ' + key)
+  }
+}
+
+const profiles = Object.keys(devices)
 const runs = 3
-const categories = ['performance', 'accessibility', 'best-practices', ...(includeSeo ? ['seo'] : [])]
-const directory = resolve(process.env.LIGHTHOUSE_REPORTS || `/tmp/medved-lighthouse-${environment}-reports/${pageId}`)
+const categories = ['performance', 'accessibility', 'best-practices', 'seo']
+const directory = resolve(process.env.LIGHTHOUSE_REPORTS || `/tmp/medved-lighthouse-production-reports/${pageId}`)
 
 function pageIdForPath(path) {
   if (!/^\/(?:[a-z0-9-]+\/)*$/.test(path)) throw new Error('Invalid LIGHTHOUSE_PAGE_PATH')
@@ -58,10 +91,10 @@ function number(value, digits = 0) {
 }
 
 async function summarize() {
-  const columns = ['Профиль', 'Успешные замеры', 'Скорость: медиана (диапазон)', 'Доступность', 'Практики', ...(includeSeo ? ['SEO'] : []), 'LCP, с', 'TBT, мс', 'CLS']
+  const columns = ['Профиль', 'Успешные замеры', 'Скорость: медиана (диапазон)', 'Доступность', 'Практики', 'SEO', 'LCP, с', 'TBT, мс', 'CLS']
   const lines = [
-    `# Lighthouse: ${environment} — ${pagePath}`, '', url, '',
-    `Возраст подтверждён заранее; холодный кеш. ${analytics} Каждый профиль измеряется трижды, последовательно.`, '',
+    `# Lighthouse: production — ${pagePath}`, '', url, '',
+    `Возраст подтверждён заранее; холодный кеш. Метрика включена. Каждый профиль измеряется трижды, последовательно.`, '',
     `| ${columns.join(' | ')} |`,
     `| ${columns.map(() => '---').join(' | ')} |`,
   ]
@@ -95,7 +128,7 @@ async function summarize() {
     const values = [
       profile, `${reports.length}/${runs}`, `${number(median(speed))} (${range})`,
       number(median(scores('accessibility'))), number(median(scores('best-practices'))),
-      ...(includeSeo ? [number(median(scores('seo')))] : []),
+      number(median(scores('seo'))),
       number(lcp === null ? null : lcp / 1000, 2), number(metric('total-blocking-time')),
       number(metric('cumulative-layout-shift'), 3),
     ]
@@ -121,8 +154,8 @@ async function collect() {
   if (!process.env.LIGHTHOUSE_MODULES) throw new Error('Укажите LIGHTHOUSE_MODULES с временными зависимостями аудита')
   const require = createRequire(resolve(process.env.LIGHTHOUSE_MODULES, 'audit.cjs'))
   const load = name => import(pathToFileURL(require.resolve(name)).href)
-  const [{ default: lighthouse }, chromeLauncher, { default: puppeteer }, { default: desktop }] = await Promise.all([
-    load('lighthouse'), load('chrome-launcher'), load('puppeteer-core'), load('lighthouse/core/config/lr-desktop-config.js'),
+  const [{ default: lighthouse }, chromeLauncher, { default: puppeteer }, { default: desktop }, { userAgents }] = await Promise.all([
+    load('lighthouse'), load('chrome-launcher'), load('puppeteer-core'), load('lighthouse/core/config/lr-desktop-config.js'), load('lighthouse/core/config/constants.js'),
   ])
   for (const profile of profiles) {
     for (let run = 1; run <= runs; run++) {
@@ -150,7 +183,7 @@ async function collect() {
         await session.detach()
         browser.disconnect()
         browser = null
-        const config = profile === 'desktop' ? desktop : { extends: 'lighthouse:default' }
+        const config = profileConfig(profile, desktop, userAgents.mobile)
         const result = await lighthouse(url, {
           port: chrome.port, output: ['html', 'json'], logLevel: 'error',
           onlyCategories: categories,
@@ -158,6 +191,7 @@ async function collect() {
           clearStorageTypes: ['file_systems', 'indexeddb', 'websql', 'shader_cache', 'service_workers', 'cache_storage'],
         }, config)
         if (!result) throw new Error('Lighthouse не вернул результат')
+        checkProfile(result.lhr.configSettings, config.settings)
         await writeFile(resolve(directory, `${name}.html`), result.report[0])
         await writeFile(resolve(directory, `${name}.json`), result.report[1])
       } catch (error) {

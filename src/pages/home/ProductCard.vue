@@ -1,10 +1,9 @@
 <!-- Слайд категории продукции с описанием, композицией и навигацией. -->
 <script setup>
 import { computed } from 'vue'
-import ProductComposition from '#product-composition'
+import ProductComposition from '../../components/ProductComposition.vue'
 import CircleArrow from '../../components/CircleArrow.vue'
 import BaseButton from '../../components/BaseButton.vue'
-import { siteVariant } from '../../data/site-variants.js'
 
 const props = defineProps({
   product: {
@@ -19,10 +18,6 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
-  motionDirection: {
-    type: String,
-    default: '',
-  },
   dragging: {
     type: Boolean,
     default: false,
@@ -36,9 +31,6 @@ const props = defineProps({
 const emit = defineEmits(['previous', 'next'])
 
 const dragAngleCss = computed(() => `${props.dragAngle}deg`)
-const compositionMotion = computed(() => siteVariant.name === 'client' ? {
-  pawMotion: props.pawMotion,
-} : {})
 </script>
 
 <template>
@@ -46,8 +38,6 @@ const compositionMotion = computed(() => siteVariant.name === 'client' ? {
     class="product-card relative isolate block bg-transparent"
     :class="{
       'is-text-hidden': textHidden,
-      'is-moving-forward': siteVariant.name !== 'client' && motionDirection === 'forward',
-      'is-moving-backward': siteVariant.name !== 'client' && motionDirection === 'backward',
       'is-dragging': dragging,
     }"
     :aria-label="product.name"
@@ -97,7 +87,7 @@ const compositionMotion = computed(() => siteVariant.name === 'client' ? {
           :tabindex="active ? 0 : -1"
           :aria-label="`Подробнее о напитке «${product.name}»`"
         >
-          <ProductComposition :renders="product.renders" v-bind="compositionMotion" />
+          <ProductComposition :renders="product.renders" :paw-motion="pawMotion" />
         </a>
 
         <button
@@ -123,62 +113,9 @@ const compositionMotion = computed(() => siteVariant.name === 'client' ? {
   opacity: 0;
 }
 
-.is-moving-forward :deep(.product-layer:not(.product-grip)) {
-  animation: product-inertia-forward 820ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-.is-moving-backward :deep(.product-layer:not(.product-grip)) {
-  animation: product-inertia-backward 820ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-.is-moving-forward :deep(.product-layer.product-glass), .is-moving-backward :deep(.product-layer.product-glass) {
-  animation-delay: 100ms;
-  animation-fill-mode: backwards;
-}
 .is-dragging :deep(.product-composition), .is-dragging :deep(.product-motion-layer), .is-dragging :deep(.product-layer) { transition: none; }
 .is-dragging :deep(.product-layer:not(.product-grip)) { rotate: v-bind(dragAngleCss); }
 
-@keyframes product-inertia-forward {
-  0% {
-    rotate: 0deg;
-  }
-
-  18%, 72% {
-    rotate: 4deg;
-  }
-
-  85% {
-    rotate: -2deg;
-  }
-
-  93% {
-    rotate: 1deg;
-  }
-
-  100% {
-    rotate: 0deg;
-  }
-}
-
-@keyframes product-inertia-backward {
-  0% {
-    rotate: 0deg;
-  }
-
-  18%, 72% {
-    rotate: -4deg;
-  }
-
-  85% {
-    rotate: 2deg;
-  }
-
-  93% {
-    rotate: -1deg;
-  }
-
-  100% {
-    rotate: 0deg;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   :deep(.product-layer) {
     animation: none;

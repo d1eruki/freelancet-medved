@@ -1,15 +1,21 @@
 <!-- Первый экран главной страницы с анимированной многослойной иллюстрацией. -->
 <script setup>
+import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import BaseButton from '../../components/BaseButton.vue'
 import { sitePath } from '../../utils/site-path'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useImageLoading } from '../../composables/use-image-loading.js'
 import LayeredHeroComposition from '../../components/LayeredHeroComposition.vue'
 import { layerEntranceTimings } from '../../utils/hero-entrance'
-import heroLayerForeground from '../../assets/heroes/home/foreground-layer.png?responsive'
-import heroLayerMiddleBlink from '../../assets/heroes/home/middle-blink.png?responsive'
-import heroLayerMiddle from '../../assets/heroes/home/middle-layer.png?responsive'
-import heroLayerBackground from '../../assets/heroes/home/background-layer.png?responsive'
+import heroLayerForegroundSource from '../../assets/heroes/home/foreground-layer.png?responsive'
+import heroLayerMiddleBlinkSource from '../../assets/heroes/home/middle-blink.png?responsive'
+import heroLayerMiddleSource from '../../assets/heroes/home/middle-layer.png?responsive'
+import heroLayerBackgroundSource from '../../assets/heroes/home/background-layer.png?responsive'
+
+const heroLayerForeground = adminImage('image.home.hero.foreground', heroLayerForegroundSource)
+const heroLayerMiddleBlink = adminImage('image.home.hero.blink', heroLayerMiddleBlinkSource)
+const heroLayerMiddle = adminImage('image.home.hero.middle', heroLayerMiddleSource)
+const heroLayerBackground = adminImage('image.home.hero.cover', heroLayerBackgroundSource)
 
 const heroLayerSizes = 'max(100vw, calc((100svh + 8svh) * 1.3042))'
 const heroFigureSizes = '(min-width: 80rem) min(75vw, 105.48svh), (min-width: 40rem) min(120vw, 168.76svh), min(150vw, 210.95svh)'
@@ -87,7 +93,7 @@ function loadBlinkFrame() {
   const preloadBlink = (srcset, src) => {
     const image = new Image()
     image.sizes = heroFigureSizes
-    image.srcset = srcset
+    if (srcset) image.srcset = srcset
     image.src = src
     return image.decode()
   }
@@ -140,16 +146,16 @@ onBeforeUnmount(() => {
   >
     <div class="site-container flex h-full flex-col gap-10 pt-24 pb-4 sm:pt-32 sm:pb-8 wide:pt-36">
       <h1 id="hero-title" class="home-hero-title absolute top-62 left-0 z-20 w-full -translate-y-full px-4 text-center font-display text-h1 uppercase sm:top-1/2 sm:-translate-y-1/2 sm:px-6" :style="layerEntranceTimings.rise">
-        <span class="font-normal">Лапу приложили</span><br>
-        к напиткам
-      </h1>
+        <template v-for="(line, index) in adminLines('ru.home.hero.title')" :key="index"><br v-if="index > 0"><span v-if="index === 0" class="font-normal">{{ line }}</span><template v-else>{{ line }}</template></template></h1>
 
       <div class="home-hero-details relative z-20 grid flex-1 grid-rows-[auto_minmax(0,1fr)] items-start gap-8 pt-44 sm:grid-cols-[1fr_1.4fr_1fr] sm:grid-rows-none sm:items-end sm:gap-6 sm:pt-0" :style="layerEntranceTimings.rise">
         <div class="max-w-sm sm:mb-12 wide:mb-16">
           <p class="hero-description text-center sm:text-left">
-            <span class="wide:block wide:whitespace-nowrap">Пиво-медоваренный завод «Медведь». </span>
-            <span class="wide:block wide:whitespace-nowrap">Производим медовуху, сидр и пуаре </span>
-            <span class="wide:block wide:whitespace-nowrap">в Санкт-Петербурге с 2006 года.</span>
+            <span
+        v-for="(line, index) in adminLines('ru.home.hero.description', true)"
+        :key="index"
+        class="wide:block wide:whitespace-nowrap"
+      >{{ line }}</span>
           </p>
         </div>
 
@@ -159,7 +165,7 @@ onBeforeUnmount(() => {
             class="w-full focus-visible:-translate-y-1 focus-visible:shadow-xl sm:w-auto"
             :href="sitePath('/katalog/')"
           >
-            Смотреть каталог
+            {{ adminText('ru.home.hero.catalog-link') }}
           </BaseButton>
 
         </div>

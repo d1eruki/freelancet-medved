@@ -1,22 +1,31 @@
 <!-- Страница производства с ингредиентами и этапами изготовления напитков. -->
 <script setup>
+import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
 import { ref, watch } from 'vue'
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-vue'
 import Snap from 'lenis/snap'
 import { sitePath } from '../../utils/site-path'
-import brewingImageUrl from '../../assets/production/production-brewing.png'
-import fermentationImageUrl from '../../assets/production/production-fermentation.png'
-import conditioningImageUrl from '../../assets/production/production-conditioning.png'
-import bottlingImageUrl from '../../assets/production/production-bottling.png'
-import ingredientsBackgroundUrl from '../../assets/production/ingredients-background.png'
-import productionHeroBackgroundUrl from '../../assets/heroes/production/background.png'
-import productionDividerUrl from '../../assets/heroes/production/divider.png'
+import brewingImageUrlSource from '../../assets/production/production-brewing.png'
+import fermentationImageUrlSource from '../../assets/production/production-fermentation.png'
+import conditioningImageUrlSource from '../../assets/production/production-conditioning.png'
+import bottlingImageUrlSource from '../../assets/production/production-bottling.png'
+import ingredientsBackgroundUrlSource from '../../assets/production/ingredients-background.png'
+import productionHeroBackgroundUrlSource from '../../assets/heroes/production/background.png'
+import productionDividerUrlSource from '../../assets/heroes/production/divider.png'
 import ActionTile from '../../components/ActionTile.vue'
 import InfoCard from '../../components/InfoCard.vue'
 import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import ProductionProcessStep from './ProductionProcessStep.vue'
+
+const brewingImageUrl = adminImage('image.production.process.brewing-image', brewingImageUrlSource)
+const fermentationImageUrl = adminImage('image.production.process.fermentation-image', fermentationImageUrlSource)
+const conditioningImageUrl = adminImage('image.production.process.conditioning-image', conditioningImageUrlSource)
+const bottlingImageUrl = adminImage('image.production.process.bottling-image', bottlingImageUrlSource)
+const ingredientsBackgroundUrl = adminImage('image.production.ingredients.cover', ingredientsBackgroundUrlSource)
+const productionHeroBackgroundUrl = adminImage('image.production.hero.cover', productionHeroBackgroundUrlSource)
+const productionDividerUrl = adminImage('image.production.hero.divider', productionDividerUrlSource)
 
 const productionHeroLayout = {
   mobile: {
@@ -40,18 +49,18 @@ const productionHeroLayers = {
 
 const ingredients = [
   {
-    title: 'Основа медовухи',
-    text: 'Цветочный и гречишный мёд формируют основу напитка, а патока дополняет рецептуру.',
+    title: adminText('ru.production.ingredients.honey.title'),
+    text: adminText('ru.production.ingredients.honey.description'),
     icons: ['hexagons'],
   },
   {
-    title: 'Фрукты и солод',
-    text: 'Используем соки из ягод и фруктов, квасное сусло и солод.',
+    title: adminText('ru.production.ingredients.fruit-malt.title'),
+    text: adminText('ru.production.ingredients.fruit-malt.description'),
     icons: ['apple', 'wheat'],
   },
   {
-    title: 'Травы и пряности',
-    text: 'Подбираем сочетания для каждого сорта и добавляем их на этапе дображивания.',
+    title: adminText('ru.production.ingredients.herbs-spices.title'),
+    text: adminText('ru.production.ingredients.herbs-spices.description'),
     icons: ['leaf'],
   },
 ]
@@ -59,26 +68,26 @@ const ingredients = [
 const processSteps = [
   {
     number: '01',
-    title: 'Варка',
-    text: 'Натуральные ингредиенты варятся в котле по рецептуре будущего напитка.',
+    title: adminText('ru.production.process.brewing.title'),
+    text: adminText('ru.production.process.brewing.description'),
     image: brewingImageUrl,
   },
   {
     number: '02',
-    title: 'Брожение',
-    text: 'Полученное сусло охлаждается, поступает в отдельную ёмкость, после чего в него добавляются дрожжи.',
+    title: adminText('ru.production.process.fermentation.title'),
+    text: adminText('ru.production.process.fermentation.description'),
     image: fermentationImageUrl,
   },
   {
     number: '03',
-    title: 'Дображивание',
-    text: 'Сусло снимается с дрожжей и выдерживается в танке с травами и пряностями, которые формируют вкус сорта.',
+    title: adminText('ru.production.process.conditioning.title'),
+    text: adminText('ru.production.process.conditioning.description'),
     image: conditioningImageUrl,
   },
   {
     number: '04',
-    title: 'Розлив',
-    text: 'Через несколько недель готовый напиток отправляется на розлив и дальнейшую транспортировку.',
+    title: adminText('ru.production.process.bottling.title'),
+    text: adminText('ru.production.process.bottling.description'),
     image: bottlingImageUrl,
   },
 ]
@@ -218,10 +227,10 @@ watch(
 )
 
 const qualityPoints = [
-  'Натуральное сырьё без добавления спирта',
-  'Подготовленная вода',
-  'Проверенные поставщики',
-  'Контроль времени и температуры',
+  adminText('ru.production.quality.ingredients'),
+  adminText('ru.production.quality.water'),
+  adminText('ru.production.quality.suppliers'),
+  adminText('ru.production.quality.control'),
 ]
 </script>
 
@@ -234,16 +243,17 @@ const qualityPoints = [
       :layer-layout="productionHeroLayout"
       layer-entrance="split-slide"
     >
-      <template #title>Варим<br />с душой</template>
-      <span class="wide:block wide:whitespace-nowrap"
-        >Воссоздаём рецептуры русских напитков
-      </span>
-      <span class="wide:block wide:whitespace-nowrap"
-        >в исторической солодовне, соединяя
-      </span>
-      <span class="wide:block wide:whitespace-nowrap"
-        >натуральное сырьё и современное оборудование.</span
-      >
+      <template #title>
+        <template v-for="(line, index) in adminLines('ru.production.hero.title')" :key="index">
+          <br v-if="index > 0">
+          {{ line }}
+        </template>
+      </template>
+      <span
+        v-for="(line, index) in adminLines('ru.production.hero.description', true)"
+        :key="index"
+        class="wide:block wide:whitespace-nowrap"
+      >{{ line }}</span>
     </PageHero>
 
     <HeroDivider :image-url="productionDividerUrl" />
@@ -257,7 +267,7 @@ const qualityPoints = [
           <p class="font-display text-h1 text-brand">1874</p>
           <p class="mt-3 font-display text-h4 text-brand">1880</p>
           <p class="mt-4 text-label font-extrabold tracking-widest uppercase">
-            Годы строительства
+            {{ adminText('ru.production.history.years-label') }}
           </p>
         </div>
 
@@ -266,12 +276,10 @@ const qualityPoints = [
             id="production-history-title"
             class="max-w-5xl font-display text-h2 uppercase"
           >
-            Завод с историей
+            {{ adminText('ru.production.history.title') }}
           </h2>
           <p class="mt-6 max-w-4xl text-body-large font-medium text-subtle">
-            Производство расположено в бывшей солодовне завода Ивана Дурдина. На
-            её восьмигранных трубах из красного кирпича сохранились медные
-            инициалы «И. Д.» и даты строительства.
+            {{ adminText('ru.production.history.description') }}
           </p>
         </div>
       </div>
@@ -301,13 +309,12 @@ const qualityPoints = [
               id="production-ingredients-title"
               class="font-display text-h2 uppercase nav:col-span-8"
             >
-              Честный состав
+              {{ adminText('ru.production.ingredients.title') }}
             </h2>
             <p
               class="max-w-md text-body-large font-medium text-surface/75 nav:col-span-4"
             >
-              Медовуха и сидр проходят естественное брожение без добавления
-              спирта.
+              {{ adminText('ru.production.ingredients.description') }}
             </p>
           </div>
 
@@ -344,7 +351,7 @@ const qualityPoints = [
                 id="production-process-title"
                 class="font-display text-h2 uppercase"
               >
-                Четыре этапа
+                {{ adminText('ru.production.process.title') }}
               </h2>
 
               <ol
@@ -400,7 +407,7 @@ const qualityPoints = [
             <div
               class="mt-10 grid w-full grid-cols-[3rem_1fr_3rem] items-center gap-4 nav:hidden"
               role="group"
-              aria-label="Переключение этапов производства"
+              :aria-label="adminText('ru.production.process.controls-label')"
             >
               <span
                 class="col-start-2 row-start-1 text-center text-label font-extrabold text-subtle"
@@ -448,12 +455,10 @@ const qualityPoints = [
             id="production-quality-title"
             class="max-w-4xl font-display text-h2 uppercase"
           >
-            За вкус отвечаем сами
+            {{ adminText('ru.production.quality.title') }}
           </h2>
           <p class="mt-6 max-w-2xl text-body-large font-medium text-surface/65">
-            Не экономим на ингредиентах и соблюдаем технологические режимы. Весь
-            ассортимент производится в соответствии с действующими требованиями
-            ТР ТС.
+            {{ adminText('ru.production.quality.description') }}
           </p>
         </div>
 
@@ -476,14 +481,14 @@ const qualityPoints = [
         <ActionTile
           class="nav:col-span-6"
           :href="sitePath('/katalog/')"
-          label="Попробовать результат"
-          title="В каталог"
+          :label="adminText('ru.production.links.catalog-label')"
+          :title="adminText('ru.production.links.catalog-title')"
         />
         <ActionTile
           class="nav:col-span-6"
           :href="sitePath('/kontakty/')"
-          label="Вопросы и сотрудничество"
-          title="Связаться"
+          :label="adminText('ru.production.links.contacts-label')"
+          :title="adminText('ru.production.links.contacts-title')"
           tone="surface"
         />
       </div>

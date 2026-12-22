@@ -1,15 +1,11 @@
+import { createHash } from 'node:crypto'
 import { access, mkdtemp, readFile, mkdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
 import { getMetrikaMarkup } from '../src/utils/metrika.js'
-import { getSiteVariant } from '../src/data/site-variants.js'
 
 const root = process.cwd()
-const variant = getSiteVariant(process.env.SITE_VARIANT)
-const siteEnvironment = process.env.SITE_ENV || 'production'
-if (!['production', 'staging'].includes(siteEnvironment)) throw new Error('SITE_ENV must be production or staging')
-const staging = siteEnvironment === 'staging'
 const output = path.join(root, 'dist')
 const serverOutput = await mkdtemp(path.join(root, 'node_modules', '.medved-ssr-'))
 
@@ -65,9 +61,7 @@ try {
   const { render, notFoundPage, pageRoutes, createStructuredData, getPageRobots } = await import(pathToFileURL(path.join(serverOutput, 'entry-server.mjs')).href)
   const serverAssetPrefix = `${pathToFileURL(serverOutput).href}/assets/`
   const publicAssetPrefix = `${process.env.SITE_BASE || '/freelancet-medved/'}assets/`
-  const metrika = staging
-    ? { head: '', body: '' }
-    : getMetrikaMarkup(new URL(pageRoutes[0].canonicalUrl).hostname)
+  const metrika = getMetrikaMarkup(new URL(pageRoutes[0].canonicalUrl).hostname)
 
   async function renderHtml(page, routePath) {
     const { html, modules, page: renderedPage } = await render(routePath)
@@ -106,7 +100,7 @@ try {
       ? `<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e').replaceAll('&', '\\u0026')}</script>`
       : ''
 
-    return setMetadata(template, page, getPageRobots(page, siteEnvironment))
+    return setMetadata(template, page, getPageRobots(page))
       .replace('</head>', () => `${links}\n    ${jsonLd}\n    ${metrika.head}\n  </head>`)
       .replace('<body>', () => `<body>\n    ${metrika.body}`)
       .replace('<div id="app"></div>', `<div id="app">${rendered}</div>`)
@@ -132,26 +126,14 @@ try {
   if (!config.includes('# @active-route-redirects@') || !config.includes('# @active-route-rewrites@')) {
     throw new Error('Missing Apache route markers')
   }
-  let generatedConfig = config
+  const generatedConfig = config
     .replace('# @active-route-redirects@', redirects)
     .replace('# @active-route-rewrites@', rewrites)
-  if (staging) {
-    // Явный HTTPS нужен за прокси Timeweb: относительный редирект Apache может вести на HTTP.
-    const stagingOrigin = new URL(canonicalOrigin)
-    stagingOrigin.hostname = `test.${stagingOrigin.hostname}`
-    generatedConfig = generatedConfig
-      .replace(/^RewriteCond %\{HTTP_HOST\} [^\n]+\nRewriteRule \^ [^\n]+%\{REQUEST_URI\} \[R=301,L,NE\]\n/m, '')
-      .replaceAll(canonicalOrigin, stagingOrigin.origin)
-    // HTTP-заголовок действует также после клиентской навигации и для файлов без HTML.
-    // Заглушка Timeweb index.htm может иметь приоритет по умолчанию; оставляем её на диске.
-    generatedConfig = `DirectoryIndex index.html\nHeader always set X-Robots-Tag "noindex, nofollow"\n${generatedConfig}`
-    // Разрешаем роботам прочитать noindex, но не рекламируем карту рабочего сайта.
-    await writeFile(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /api/\n')
-  }
   await writeFile(configPath, generatedConfig)
-  await writeFile(path.join(output, 'site-variant.json'), JSON.stringify({
-    version: 1, variant: variant.name, environment: siteEnvironment,
-    base: process.env.SITE_BASE || '/freelancet-medved/',
+  const html = await readFile(path.join(output, 'index.html'))
+  await writeFile(path.join(output, 'build-info.json'), JSON.stringify({
+    version: 1, base: process.env.SITE_BASE || '/freelancet-medved/',
+    indexSha256: createHash('sha256').update(html).digest('hex'),
   }, null, 2) + '\n')
 } finally {
   await rm(serverOutput, { recursive: true, force: true })

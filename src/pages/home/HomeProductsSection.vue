@@ -1,14 +1,17 @@
 <!-- Слайдер продукции на главной странице с переключением категорий. -->
 <script setup>
+import { adminImage, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
 import { sitePath } from '../../utils/site-path'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ProductCard from './ProductCard.vue'
-import { productSliderRenders } from '#product-slider-renders'
+import { productSliderRenders } from '../../data/product-slider-renders.js'
 import { catalogCategories } from '../../data/catalog'
-import barCounterTexture from '../../assets/home/bar-counter-texture.png?responsive'
-import productSliderBackground from '../../assets/home/product-slider-background.png?responsive'
-import { siteVariant } from '../../data/site-variants.js'
+import barCounterTextureSource from '../../assets/home/bar-counter-texture.png?responsive'
+import productSliderBackgroundSource from '../../assets/home/product-slider-background.png?responsive'
+
+const barCounterTexture = adminImage('image.home.products.counter', barCounterTextureSource)
+const productSliderBackground = adminImage('image.home.products.cover', productSliderBackgroundSource)
 const products = catalogCategories.map((category) => ({
   slug: category.slug,
   name: category.name,
@@ -24,13 +27,14 @@ const tabList = ref(null)
 const track = ref(null)
 const panelWidth = ref(0)
 const counterCandidates = barCounterTexture.srcset
-  .split(',')
+  ?.split(',')
   .map((candidate) => {
     const [url, descriptor] = candidate.trim().split(/\s+/)
     return { url, width: Number.parseInt(descriptor, 10) }
   })
 const counterBackground = computed(() => {
   if (!panelWidth.value) return undefined
+  if (!counterCandidates) return { backgroundImage: `url("${barCounterTexture.src}")` }
   const candidates = counterCandidates.map(
     ({ url, width }) => `url("${url}") ${width / panelWidth.value}x`,
   )
@@ -45,10 +49,8 @@ onMounted(() => {
 })
 const isTransitioning = ref(false)
 const isTextHidden = ref(false)
-const motionDirection = ref('')
 const dragOffset = ref(0)
 const isDragging = ref(false)
-const clientSlider = siteVariant.name === 'client'
 const restingPawSide = ref('right')
 const pawTransition = ref(null)
 const trackTransform = computed(
@@ -58,10 +60,6 @@ const trackTransform = computed(
 let gesture = null
 let suppressClick = false
 
-const textFadeDuration = 360
-const imageMotionDuration = 920
-let slideTimer
-let revealTimer
 let pawFrame
 
 const clampProgress = (value) => Math.max(0, Math.min(1, value))
@@ -71,7 +69,6 @@ const smoothProgress = (value) => {
 }
 
 function productPawMotion(index) {
-  if (!clientSlider) return undefined
   const width = panelWidth.value
   const emptyHand = () => ({ x: 0, angle: 0, withdraw: 1, thumb: 0 })
   const pose = {
@@ -177,7 +174,7 @@ function productPawMotion(index) {
   return pose
 }
 
-function beginClientTransition(index, dragRelease = false) {
+function beginPawTransition(index, dragRelease = false) {
   const from = activeIndex.value
   const direction =
     index === from
@@ -252,8 +249,6 @@ function handleTabKeydown(event, index) {
 }
 
 function clearTransitionTimers() {
-  window.clearTimeout(slideTimer)
-  window.clearTimeout(revealTimer)
   if (pawFrame) window.cancelAnimationFrame(pawFrame)
 }
 
@@ -266,52 +261,17 @@ function showProduct(index) {
     activeIndex.value = index
     return
   }
-  if (clientSlider) {
-    beginClientTransition(index)
-    return
-  }
-
-  isTransitioning.value = true
-  isTextHidden.value = true
-
-  slideTimer = window.setTimeout(() => {
-    settleProduct(index)
-  }, textFadeDuration)
+  beginPawTransition(index)
 }
 
 function settleProduct(index) {
-  if (
-    clientSlider &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    beginClientTransition(index, true)
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    beginPawTransition(index, true)
     return
   }
-  const direction =
-    index === activeIndex.value
-      ? dragOffset.value < 0
-        ? 'backward'
-        : 'forward'
-      : index > activeIndex.value
-        ? 'forward'
-        : 'backward'
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches
-  motionDirection.value = reducedMotion ? '' : direction
   activeIndex.value = index
   dragOffset.value = 0
   isDragging.value = false
-  isTransitioning.value = true
-  revealTimer = window.setTimeout(
-    () => {
-      motionDirection.value = ''
-      isTextHidden.value = false
-
-      isTransitioning.value = false
-    },
-    reducedMotion ? 0 : imageMotionDuration,
-  )
 }
 
 function startDrag(event) {
@@ -439,8 +399,7 @@ onBeforeUnmount(() => {
         decoding="async"
         data-product-background
         alt=""
-        class="h-full w-full object-cover"
-        :class="clientSlider ? 'object-bottom' : 'object-center'"
+        class="h-full w-full object-cover object-bottom"
       />
       <span class="absolute inset-0 bg-black/75" />
     </div>
@@ -451,7 +410,7 @@ onBeforeUnmount(() => {
           id="products-title"
           class="min-h-[1em] min-w-0 font-display text-h2 text-center text-surface uppercase nav:text-left wide:col-span-2"
         >
-          <span class="sr-only">Продукция</span>
+          <span class="sr-only">{{ adminText('ru.home.products.title') }}</span>
         </h2>
       </div>
     </div>
@@ -488,7 +447,6 @@ onBeforeUnmount(() => {
             :product="product"
             :active="index === activeIndex"
             :text-hidden="isTextHidden"
-            :motion-direction="motionDirection"
             :dragging="isDragging"
             :drag-angle="dragOffset < 0 ? 3 : -3"
             :paw-motion="productPawMotion(index)"
@@ -500,7 +458,7 @@ onBeforeUnmount(() => {
       </div>
 
       <span class="sr-only" aria-live="polite"
-        >Выбран напиток: {{ products[activeIndex].name }}</span
+        >{{ adminText('ru.home.products.selection-label') }} {{ products[activeIndex].name }}</span
       >
 
       <div
@@ -511,7 +469,7 @@ onBeforeUnmount(() => {
             ref="tabList"
             class="hidden flex-wrap items-center justify-center gap-3 nav:flex"
             role="tablist"
-            aria-label="Выбор напитка"
+            :aria-label="adminText('ru.home.products.slider-label')"
           >
             <button
               v-for="(product, index) in products"

@@ -2,15 +2,89 @@ name: Project checks
 
 on:
   pull_request:
-    branches: [main, testing]
+    branches: [main]
   workflow_call:
+    inputs:
+      deploy:
+        type: boolean
+        default: false
+    outputs:
+      deploy:
+        value: ${{ jobs.gate.outputs.deploy }}
   workflow_dispatch:
 
 permissions:
   contents: read
+  packages: read
+  deployments: read
+
+concurrency:
+  group: checks-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  plan:
+    name: Select checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+      packages: read
+    outputs:
+      quality: ${{ steps.select.outputs.quality }}
+      manifest: ${{ steps.select.outputs.manifest }}
+      pages: ${{ steps.select.outputs.pages }}
+      filter: ${{ steps.select.outputs.filter }}
+      api: ${{ steps.select.outputs.api }}
+      deploy: ${{ steps.select.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          filter: blob:none
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Identify the published revision or PR base
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: timeweb-${{ github.ref_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="$PR_BASE"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            endpoint="repos/$GITHUB_REPOSITORY/deployments"
+            latest=$(gh api "$endpoint?environment=$TARGET&per_page=1" --jq '.[0] // empty' || true)
+            id=$(jq -r '.id // empty' <<< "$latest")
+            if [[ -n "$id" ]]; then
+              status=$(gh api "$endpoint/$id/statuses" --jq '.[0].state' || true)
+              if [[ "$status" == success ]]; then base=$(jq -r '.sha' <<< "$latest"); fi
+            fi
+          fi
+          if [[ "$base" =~ ^[0-9a-f]{40}$ ]] && git fetch --no-tags --depth=1 --filter=blob:none origin "$base"; then
+            echo "sha=$base" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Load manifest tools only for content or selector changes
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+        run: |
+          if [[ -z "$BASE_SHA" ]] || ! git diff --quiet "$BASE_SHA" HEAD -- content-manifest.json scripts/select-checks.mjs scripts/select-checks.test.mjs; then
+            npm ci --ignore-scripts --no-audit --no-fund
+            node --test scripts/select-checks.test.mjs
+          fi
+      - name: Verify selection rules and choose checks
+        id: select
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+          ALLOW_DEPLOY: ${{ inputs.deploy }}
+        run: node scripts/select-checks.mjs
+
   quality:
+    needs: plan
+    if: needs.plan.outputs.quality == 'true'
     name: Lint, dependencies and deployment tests
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -21,27 +95,28 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+      - if: needs.plan.outputs.manifest == 'true'
+        run: |
+          npm run content
+          git diff --exit-code --quiet -- content-manifest.json
       - run: npm run lint
       - run: npm run audit
       - run: npm run test:deploy
 
   pages:
-    name: Pages (${{ matrix.variant }}, ${{ matrix.environment }}, ${{ matrix.base }})
+    needs: plan
+    if: needs.plan.outputs.pages == 'true'
+    name: Pages (${{ matrix.base }})
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        variant: [original, client]
-        environment: [production, staging]
         base: [/, /freelancet-medved/]
-        exclude:
-          - environment: staging
-            base: /freelancet-medved/
     env:
-      SITE_ENV: ${{ matrix.environment }}
       SITE_BASE: ${{ matrix.base }}
-      SITE_VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
@@ -49,12 +124,19 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm test
-      - run: npm run test:browser
+      - name: Run selected browser scenarios
+        env:
+          FILTER: ${{ needs.plan.outputs.filter }}
+        run: npm run test:browser -- "$FILTER"
 
   api:
+    needs: plan
+    if: needs.plan.outputs.api == 'true'
     name: Contact API (PHP ${{ matrix.php }})
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -74,5 +156,22 @@ jobs:
           extensions: mbstring
           coverage: none
       - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
       - run: php -l public/api/contact.php
       - run: npm run test:api
+
+  gate:
+    if: always()
+    needs: [plan, quality, pages, api]
+    runs-on: ubuntu-24.04
+    outputs:
+      deploy: ${{ needs.plan.outputs.deploy }}
+    steps:
+      - name: Confirm every required check succeeded
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '. as $jobs | .plan.result == "success" and
+            all(["quality","pages","api"][]; . as $key |
+              $jobs[$key].result == (if $jobs.plan.outputs[$key]=="true" then "success" else "skipped" end))' <<< "$RESULTS" >/dev/null

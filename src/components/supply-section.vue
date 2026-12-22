@@ -1,5 +1,6 @@
 <!-- Секция обращения в отдел оптовых поставок. -->
 <script setup>
+import { adminImage, adminText } from '../utils/admin-content.js'
 import SiteImage from './site-image.vue'
 import SectionLink from './SectionLink.vue'
 import { sitePath } from '../utils/site-path'
@@ -7,14 +8,14 @@ import deliveryHorseCartUrl from '../assets/horeca/delivery-horse-cart-catalog.p
 
 defineProps({
   headingId: { type: String, required: true },
-  title: { type: String, default: 'Нужна\nпоставка?' },
+  title: { type: String, default: adminText('ru.shared.supply.title') },
   description: {
     type: String,
-    default: 'Свяжитесь с отделом оптовых продаж, чтобы\nобсудить ассортимент и условия сотрудничества.',
+    default: adminText('ru.shared.supply.description'),
   },
   href: { type: String, default: () => sitePath('/kontakty/') },
-  label: { type: String, default: 'Контакты' },
-  imageUrl: { type: String, default: deliveryHorseCartUrl },
+  label: { type: String, default: adminText('ru.shared.supply.label') },
+  imageUrl: { type: String, default: adminImage('image.shared.supply.cover', deliveryHorseCartUrl) },
 })
 </script>
 
