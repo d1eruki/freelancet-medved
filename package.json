@@ -1,6 +1,6 @@
 {
   "name": "freelancet-medved",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "private": true,
   "type": "module",
   "engines": {
@@ -43,7 +43,7 @@
     "prettier": "3.10.3",
     "sharp": "^0.35.4",
     "tailwindcss": "^4.3.0",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vue-eslint-parser": "^10.4.1"
   }
 }
