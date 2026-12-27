@@ -161,7 +161,6 @@ onBeforeUnmount(() => {
       :src="layer.src"
       :fetchpriority="layer.fetchpriority"
       :alt="layer.alt ?? ''"
-      :aria-hidden="layer.alt ? undefined : 'true'"
     />
   </div>
 </template>

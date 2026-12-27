@@ -1,9 +1,8 @@
-<!-- Декоративное изображение на границе первого экрана и следующей секции. -->
+<!-- Изображение на границе первого экрана и следующей секции. -->
 <script setup>
 import SiteImage from './site-image.vue'
 defineProps({
-  imageUrl: { type: String, required: true },
-  imageSrcset: { type: String, default: undefined },
+  image: { type: Object, required: true },
   imageSizes: { type: String, default: undefined },
   fetchpriority: { type: String, default: undefined },
   media: { type: String, default: '' },
@@ -12,18 +11,16 @@ defineProps({
 </script>
 
 <template>
-  <div class="pointer-events-none relative z-10 h-0" aria-hidden="true">
+  <div class="pointer-events-none relative z-10 h-0">
     <SiteImage
       :critical="fetchpriority === 'high'"
       :picture="Boolean(media)"
       :media="media"
       class="hero-divider-image absolute inset-x-0 w-full"
       :class="{ 'hero-divider-image-natural': naturalHeight }"
-      :src="imageUrl"
-      :srcset="imageSrcset"
+      v-bind="image"
       :sizes="imageSizes"
       :fetchpriority="fetchpriority"
-      alt=""
       decoding="async"
     />
   </div>

@@ -7,15 +7,11 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useImageLoading } from '../../composables/use-image-loading.js'
 import LayeredHeroComposition from '../../components/LayeredHeroComposition.vue'
 import { layerEntranceTimings } from '../../utils/hero-entrance'
-import heroLayerForegroundSource from '../../assets/heroes/home/foreground-layer.png?responsive'
-import heroLayerMiddleBlinkSource from '../../assets/heroes/home/middle-blink.png?responsive'
-import heroLayerMiddleSource from '../../assets/heroes/home/middle-layer.png?responsive'
-import heroLayerBackgroundSource from '../../assets/heroes/home/background-layer.png?responsive'
 
-const heroLayerForeground = adminImage('image.home.hero.foreground', heroLayerForegroundSource)
-const heroLayerMiddleBlink = adminImage('image.home.hero.blink', heroLayerMiddleBlinkSource)
-const heroLayerMiddle = adminImage('image.home.hero.middle', heroLayerMiddleSource)
-const heroLayerBackground = adminImage('image.home.hero.cover', heroLayerBackgroundSource)
+const heroLayerForeground = adminImage('image.home.hero.foreground')
+const heroLayerMiddleBlink = adminImage('image.home.hero.blink')
+const heroLayerMiddle = adminImage('image.home.hero.middle')
+const heroLayerBackground = adminImage('image.home.hero.cover')
 
 const heroLayerSizes = 'max(100vw, calc((100svh + 8svh) * 1.3042))'
 const heroFigureSizes = '(min-width: 80rem) min(75vw, 105.48svh), (min-width: 40rem) min(120vw, 168.76svh), min(150vw, 210.95svh)'
@@ -54,13 +50,11 @@ const heroLayers = computed(() => ({
     ...(isBlinking.value ? heroLayerMiddleBlink : heroLayerMiddle),
     sizes: heroFigureSizes,
     className: heroLayerClassName,
-    alt: '',
   },
   foreground: {
     ...heroLayerForeground,
     sizes: heroFigureSizes,
     className: heroLayerClassName,
-    alt: 'Медведь с бутылкой напитка «Медведь»',
     fetchpriority: 'high',
   },
 }))

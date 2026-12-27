@@ -2,9 +2,6 @@
 <script setup>
 import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import catalogHeroForegroundSource from '../../assets/heroes/catalog/foreground.png?responsive'
-import catalogHeroMiddleSource from '../../assets/heroes/catalog/middle.png?responsive'
-import catalogHeroBackgroundSource from '../../assets/heroes/catalog/background.png?responsive'
 import CatalogAssortment from './catalog-assortment.vue'
 import CatalogCategoryCard from './CatalogCategoryCard.vue'
 import {
@@ -14,12 +11,11 @@ import {
 import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import SupplySection from '../../components/supply-section.vue'
-import catalogDividerUrlSource from '../../assets/heroes/catalog/divider.png'
 
-const catalogHeroForeground = adminImage('image.catalog.hero.foreground', catalogHeroForegroundSource)
-const catalogHeroMiddle = adminImage('image.catalog.hero.middle', catalogHeroMiddleSource)
-const catalogHeroBackground = adminImage('image.catalog.hero.cover', catalogHeroBackgroundSource)
-const catalogDividerUrl = adminImage('image.catalog.hero.divider', catalogDividerUrlSource)
+const catalogHeroForeground = adminImage('image.catalog.hero.foreground')
+const catalogHeroMiddle = adminImage('image.catalog.hero.middle')
+const catalogHeroBackground = adminImage('image.catalog.hero.cover')
+const catalogDivider = adminImage('image.catalog.hero.divider')
 
 defineProps({
   lenis: { type: Object, default: null },
@@ -108,7 +104,6 @@ const catalogHeroLayers = {
     ...catalogHeroBackground,
     sizes: '100vw',
     className: 'absolute inset-0 size-full object-cover object-center',
-    alt: 'Старинная иллюстрация: цветущие деревья у реки и город на дальнем берегу',
   },
   middle: {
     ...catalogHeroMiddle,
@@ -145,7 +140,7 @@ const catalogHeroLayers = {
       >{{ line }}</span>
     </PageHero>
 
-    <HeroDivider :image-url="catalogDividerUrl" />
+    <HeroDivider :image="catalogDivider" />
 
     <section
       v-if="!showAssortment"

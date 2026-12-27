@@ -3,16 +3,13 @@
 import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
-import bookCoverSource from '../../assets/horeca/cocktails/cocktails-book-cover.png?responsive'
-import bookPagesSource from '../../assets/horeca/cocktails/cocktails-book-pages-ink.png?responsive'
-import plainBookPagesSource from '../../assets/horeca/cocktails/cocktails-book-pages.png?responsive'
 import CircleArrow from '../../components/CircleArrow.vue'
 import CocktailRecipeCard from './CocktailRecipeCard.vue'
 import { cocktailRecipes } from '../../data/cocktail-recipes.js'
 
-const bookCover = adminImage('image.horeca.cocktails.book-cover', bookCoverSource)
-const bookPages = adminImage('image.horeca.cocktails.illustrated-pages', bookPagesSource)
-const plainBookPages = adminImage('image.horeca.cocktails.plain-pages', plainBookPagesSource)
+const bookCover = adminImage('image.horeca.cocktails.book-cover')
+const bookPages = adminImage('image.horeca.cocktails.illustrated-pages')
+const plainBookPages = adminImage('image.horeca.cocktails.plain-pages')
 
 const activeIndex = ref(0)
 const activeRecipe = computed(() => cocktailRecipes[activeIndex.value])
@@ -129,8 +126,15 @@ function finishTouch(event) {
     @touchend.passive="finishTouch"
     @touchcancel="touchStart = null"
   >
-    <div class="cocktail-binding pointer-events-none absolute overflow-hidden" aria-hidden="true">
-      <SiteImage width="1671" height="941" class="h-full w-[200%] max-w-none nav:w-full" :src="bookCover.src" :srcset="bookCover.srcset" sizes="(min-width: 54rem) 100vw, 200vw" alt="" decoding="async"/>
+    <div class="cocktail-binding pointer-events-none absolute overflow-hidden">
+      <SiteImage
+        width="1671"
+        height="941"
+        class="h-full w-[200%] max-w-none nav:w-full"
+        v-bind="bookCover"
+        sizes="(min-width: 54rem) 100vw, 200vw"
+        decoding="async"
+      />
     </div>
 
       <div
@@ -157,9 +161,24 @@ function finishTouch(event) {
         >
           <div class="cocktail-face">
             <div class="cocktail-page">
-              <div class="cocktail-paper pointer-events-none absolute overflow-hidden" aria-hidden="true">
-                <SiteImage width="1672" height="941" media="(width < 54rem)" class="h-full w-[200%] max-w-none nav:hidden" :src="plainBookPages.src" :srcset="plainBookPages.srcset" sizes="200vw" alt="" decoding="async"/>
-                <SiteImage width="1672" height="941" class="absolute bottom-0 left-0 h-auto w-[200%] max-w-none nav:inset-0 nav:h-full nav:w-full" :src="bookPages.src" :srcset="bookPages.srcset" sizes="(min-width: 54rem) 100vw, 200vw" alt="" decoding="async"/>
+              <div class="cocktail-paper pointer-events-none absolute overflow-hidden">
+                <SiteImage
+                  width="1672"
+                  height="941"
+                  media="(width < 54rem)"
+                  class="h-full w-[200%] max-w-none nav:hidden"
+                  v-bind="plainBookPages"
+                  sizes="200vw"
+                  decoding="async"
+                />
+                <SiteImage
+                  width="1672"
+                  height="941"
+                  class="absolute bottom-0 left-0 h-auto w-[200%] max-w-none nav:inset-0 nav:h-full nav:w-full"
+                  v-bind="bookPages"
+                  sizes="(min-width: 54rem) 100vw, 200vw"
+                  decoding="async"
+                />
               </div>
               <svg
                 class="cocktail-scene pointer-events-none hidden nav:block"

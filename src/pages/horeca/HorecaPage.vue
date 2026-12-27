@@ -3,9 +3,6 @@
 import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
 import { ref } from 'vue'
-import horecaHeroForegroundSource from '../../assets/heroes/horeca/foreground.png?responsive'
-import horecaHeroMiddleSource from '../../assets/heroes/horeca/middle.png?responsive'
-import horecaHeroBackgroundSource from '../../assets/heroes/horeca/background.png?responsive'
 import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import ContactActionSection from '../../components/contact-action-section.vue'
@@ -16,14 +13,12 @@ import CatalogCategoryCard from '../catalog/CatalogCategoryCard.vue'
 import HorecaCocktailsSection from './HorecaCocktailsSection.vue'
 import { catalogCategories } from '../../data/catalog'
 import { sitePath } from '../../utils/site-path'
-import horecaDividerUrlSource from '../../assets/heroes/horeca/divider.png'
-import deliveryHorseCartUrlSource from '../../assets/horeca/delivery-horse-cart.png'
 
-const horecaHeroForeground = adminImage('image.horeca.hero.foreground', horecaHeroForegroundSource)
-const horecaHeroMiddle = adminImage('image.horeca.hero.middle', horecaHeroMiddleSource)
-const horecaHeroBackground = adminImage('image.horeca.hero.cover', horecaHeroBackgroundSource)
-const horecaDividerUrl = adminImage('image.horeca.hero.divider', horecaDividerUrlSource)
-const deliveryHorseCartUrl = adminImage('image.horeca.delivery.image', deliveryHorseCartUrlSource)
+const horecaHeroForeground = adminImage('image.horeca.hero.foreground')
+const horecaHeroMiddle = adminImage('image.horeca.hero.middle')
+const horecaHeroBackground = adminImage('image.horeca.hero.cover')
+const horecaDivider = adminImage('image.horeca.hero.divider')
+const deliveryHorseCart = adminImage('image.horeca.delivery.image')
 
 const isTastingFormOpen = ref(false)
 
@@ -50,7 +45,6 @@ const horecaHeroLayers = {
     ...horecaHeroBackground,
     sizes: '100vw',
     className: 'absolute inset-0 size-full object-cover object-center',
-    alt: 'Старинный бар с деревянными полками, бутылками и хмелем',
   },
   middle: {
     ...horecaHeroMiddle,
@@ -100,7 +94,7 @@ const horecaHeroLayers = {
       @close="isTastingFormOpen = false"
     />
 
-    <HeroDivider :image-url="horecaDividerUrl" />
+    <HeroDivider :image="horecaDivider" />
 
     <div class="relative isolate bg-panel">
     <section class="horeca-assortment section-decorated bg-panel pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="horeca-assortment-title">
@@ -159,9 +153,7 @@ const horecaHeroLayers = {
 
     <section class="relative isolate overflow-hidden bg-panel py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="horeca-delivery-title">
       <SiteImage
-        :src="deliveryHorseCartUrl"
-        alt=""
-        aria-hidden="true"
+        v-bind="deliveryHorseCart"
         decoding="async"
         width="1776"
         height="888"

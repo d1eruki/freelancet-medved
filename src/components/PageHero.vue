@@ -10,7 +10,7 @@ const props = defineProps({
   titleId: { type: String, required: true },
   titleZIndex: { type: Number, default: 2 },
   imageUrl: { type: String, default: null },
-  imageAlt: { type: String, default: 'Производственный цех с оборудованием из нержавеющей стали' },
+  imageAlt: { type: String, default: '' },
   contentAlign: { type: String, default: 'left', validator: (value) => ['left', 'center'].includes(value) },
   pointerParallax: { type: Boolean, default: false },
   layers: { type: Object, default: null },

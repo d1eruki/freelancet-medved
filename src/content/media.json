@@ -59,7 +59,12 @@
       "section": "Контакты",
       "group": "Первый экран",
       "pagePath": "/kontakty",
-      "keys": ["ru.contacts.hero.title", "ru.contacts.hero.description", "image.contacts.hero.cover"]
+      "keys": [
+        "ru.contacts.hero.title",
+        "ru.contacts.hero.description",
+        "image.contacts.hero.cover",
+        "ru.contacts.hero.cover-alt"
+      ]
     },
     {
       "section": "Главная",
@@ -70,16 +75,26 @@
         "ru.home.hero.catalog-link",
         "ru.home.hero.description",
         "image.home.hero.foreground",
+        "ru.home.hero.foreground-alt",
         "image.home.hero.blink",
+        "ru.home.hero.blink-alt",
         "image.home.hero.middle",
-        "image.home.hero.cover"
+        "ru.home.hero.middle-alt",
+        "image.home.hero.cover",
+        "ru.home.hero.cover-alt"
       ]
     },
     {
       "section": "Главная",
       "group": "Продукция",
       "pagePath": "/",
-      "keys": ["ru.home.products.slider-label", "image.home.products.counter", "image.home.products.cover"]
+      "keys": [
+        "ru.home.products.slider-label",
+        "image.home.products.counter",
+        "ru.home.products.counter-alt",
+        "image.home.products.cover",
+        "ru.home.products.cover-alt"
+      ]
     },
     {
       "section": "Главная",
@@ -87,7 +102,6 @@
       "pagePath": "/",
       "keys": [
         "ru.home.about.title",
-        "ru.home.about.production-alt",
         "ru.home.about.location",
         "ru.home.about.established-prefix",
         "ru.home.about.established-year",
@@ -101,25 +115,24 @@
       "section": "Главная",
       "group": "Marion Ciders",
       "pagePath": "/",
-      "keys": [
-        "ru.home.marion.logo-alt",
-        "ru.home.marion.title",
-        "ru.home.marion.description",
-        "ru.home.marion.photo-alt",
-        "ru.home.marion.link"
-      ]
+      "keys": ["ru.home.marion.title", "ru.home.marion.description", "ru.home.marion.link"]
     },
     {
       "section": "Главная",
       "group": "О компании",
       "pagePath": "/",
-      "keys": ["image.home.about.production-image"]
+      "keys": ["image.home.about.production-image", "ru.home.about.production-alt"]
     },
     {
       "section": "Главная",
       "group": "Marion Ciders",
       "pagePath": "/",
-      "keys": ["image.home.marion.logo", "image.home.marion.photo"]
+      "keys": [
+        "image.home.marion.logo",
+        "ru.home.marion.logo-alt",
+        "image.home.marion.photo",
+        "ru.home.marion.photo-alt"
+      ]
     },
     {
       "section": "Каталог",
@@ -140,9 +153,13 @@
       "keys": [
         "ru.catalog.hero.description",
         "image.catalog.hero.foreground",
+        "ru.catalog.hero.foreground-alt",
         "image.catalog.hero.middle",
+        "ru.catalog.hero.middle-alt",
         "image.catalog.hero.cover",
-        "image.catalog.hero.divider"
+        "ru.catalog.hero.cover-alt",
+        "image.catalog.hero.divider",
+        "ru.catalog.hero.divider-alt"
       ]
     },
     {
@@ -210,22 +227,31 @@
       "pagePath": "/proizvodstvo",
       "keys": [
         "image.production.process.brewing-image",
+        "ru.production.process.brewing-alt",
         "image.production.process.fermentation-image",
+        "ru.production.process.fermentation-alt",
         "image.production.process.conditioning-image",
-        "image.production.process.bottling-image"
+        "ru.production.process.conditioning-alt",
+        "image.production.process.bottling-image",
+        "ru.production.process.bottling-alt"
       ]
     },
     {
       "section": "Производство",
       "group": "Состав",
       "pagePath": "/proizvodstvo",
-      "keys": ["image.production.ingredients.cover"]
+      "keys": ["image.production.ingredients.cover", "ru.production.ingredients.cover-alt"]
     },
     {
       "section": "Производство",
       "group": "Первый экран",
       "pagePath": "/proizvodstvo",
-      "keys": ["image.production.hero.cover", "image.production.hero.divider"]
+      "keys": [
+        "image.production.hero.cover",
+        "ru.production.hero.cover-alt",
+        "image.production.hero.divider",
+        "ru.production.hero.divider-alt"
+      ]
     },
     {
       "section": "О компании",
@@ -252,7 +278,6 @@
       "keys": [
         "ru.about.durdin.caption-title",
         "ru.about.durdin.caption",
-        "ru.about.durdin.portrait-alt",
         "ru.about.durdin.title",
         "ru.about.durdin.description",
         "ru.about.durdin.crest-title",
@@ -266,7 +291,6 @@
       "group": "Сегодня",
       "pagePath": "/o-kompanii",
       "keys": [
-        "ru.about.today.photo-alt",
         "ru.about.today.established",
         "ru.about.today.title",
         "ru.about.today.history",
@@ -298,33 +322,36 @@
       "keys": [
         "ru.about.hero.description",
         "image.about.hero.foreground",
+        "ru.about.hero.foreground-alt",
         "image.about.hero.middle",
-        "image.about.hero.cover"
+        "ru.about.hero.middle-alt",
+        "image.about.hero.cover",
+        "ru.about.hero.cover-alt"
       ]
     },
     {
       "section": "О компании",
       "group": "Сегодня",
       "pagePath": "/o-kompanii",
-      "keys": ["image.about.today.photo"]
+      "keys": ["image.about.today.photo", "ru.about.today.photo-alt"]
     },
     {
       "section": "О компании",
       "group": "Категории",
       "pagePath": "/o-kompanii",
-      "keys": ["image.about.categories.image"]
+      "keys": ["image.about.categories.image", "ru.about.categories.image-alt"]
     },
     {
       "section": "О компании",
       "group": "Первый экран",
       "pagePath": "/o-kompanii",
-      "keys": ["image.about.hero.divider"]
+      "keys": ["image.about.hero.divider", "ru.about.hero.divider-alt"]
     },
     {
       "section": "О компании",
       "group": "Иван Дурдин",
       "pagePath": "/o-kompanii",
-      "keys": ["image.about.durdin.portrait"]
+      "keys": ["image.about.durdin.portrait", "ru.about.durdin.portrait-alt"]
     },
     {
       "section": "О компании",
@@ -332,10 +359,15 @@
       "pagePath": "/o-kompanii",
       "keys": [
         "image.about.awards.interfood-image",
+        "ru.about.awards.interfood-alt",
         "image.about.awards.medovukha-fest-2016-image",
+        "ru.about.awards.medovukha-fest-2016-alt",
         "image.about.awards.new-product-image",
+        "ru.about.awards.new-product-alt",
         "image.about.awards.medovukha-fest-2017-participant-image",
-        "image.about.awards.medovukha-fest-2017-tasting-image"
+        "ru.about.awards.medovukha-fest-2017-participant-alt",
+        "image.about.awards.medovukha-fest-2017-tasting-image",
+        "ru.about.awards.medovukha-fest-2017-tasting-alt"
       ]
     },
     {
@@ -395,16 +427,20 @@
       "keys": [
         "ru.horeca.hero.description",
         "image.horeca.hero.foreground",
+        "ru.horeca.hero.foreground-alt",
         "image.horeca.hero.middle",
+        "ru.horeca.hero.middle-alt",
         "image.horeca.hero.cover",
-        "image.horeca.hero.divider"
+        "ru.horeca.hero.cover-alt",
+        "image.horeca.hero.divider",
+        "ru.horeca.hero.divider-alt"
       ]
     },
     {
       "section": "HoReCa",
       "group": "Доставка",
       "pagePath": "/horeca",
-      "keys": ["image.horeca.delivery.image"]
+      "keys": ["image.horeca.delivery.image", "ru.horeca.delivery.image-alt"]
     },
     {
       "section": "HoReCa",
@@ -416,8 +452,11 @@
         "ru.horeca.cocktails.previous-label",
         "ru.horeca.cocktails.next-label",
         "image.horeca.cocktails.book-cover",
+        "ru.horeca.cocktails.book-cover-alt",
         "image.horeca.cocktails.illustrated-pages",
-        "image.horeca.cocktails.plain-pages"
+        "ru.horeca.cocktails.illustrated-pages-alt",
+        "image.horeca.cocktails.plain-pages",
+        "ru.horeca.cocktails.plain-pages-alt"
       ]
     },
     {
@@ -449,7 +488,12 @@
       "section": "Контакты",
       "group": "Первый экран",
       "pagePath": "/kontakty",
-      "keys": ["image.contacts.hero.middle", "image.contacts.hero.divider"]
+      "keys": [
+        "image.contacts.hero.middle",
+        "ru.contacts.hero.middle-alt",
+        "image.contacts.hero.divider",
+        "ru.contacts.hero.divider-alt"
+      ]
     },
     {
       "section": "Страница 404",
@@ -594,11 +638,13 @@
       "pagePath": "/katalog/medovuha",
       "keys": [
         "ru.medovuha.hero.title",
-        "ru.medovuha.hero.image-alt",
         "ru.medovuha.hero.description",
         "image.medovuha.hero.glass",
+        "ru.medovuha.hero.image-alt",
         "image.medovuha.hero.cover",
-        "image.medovuha.hero.decoration"
+        "ru.medovuha.hero.cover-alt",
+        "image.medovuha.hero.decoration",
+        "ru.medovuha.hero.decoration-alt"
       ]
     },
     {
@@ -607,11 +653,13 @@
       "pagePath": "/katalog/sidr",
       "keys": [
         "ru.sidr.hero.title",
-        "ru.sidr.hero.image-alt",
         "ru.sidr.hero.description",
         "image.sidr.hero.glass",
+        "ru.sidr.hero.image-alt",
         "image.sidr.hero.cover",
-        "image.sidr.hero.decoration"
+        "ru.sidr.hero.cover-alt",
+        "image.sidr.hero.decoration",
+        "ru.sidr.hero.decoration-alt"
       ]
     },
     {
@@ -620,11 +668,13 @@
       "pagePath": "/katalog/puare",
       "keys": [
         "ru.puare.hero.title",
-        "ru.puare.hero.image-alt",
         "ru.puare.hero.description",
         "image.puare.hero.glass",
+        "ru.puare.hero.image-alt",
         "image.puare.hero.cover",
-        "image.puare.hero.decoration"
+        "ru.puare.hero.cover-alt",
+        "image.puare.hero.decoration",
+        "ru.puare.hero.decoration-alt"
       ]
     },
     {
@@ -634,7 +684,8 @@
         "ru.shared.supply.title",
         "ru.shared.supply.description",
         "ru.shared.supply.label",
-        "image.shared.supply.cover"
+        "image.shared.supply.cover",
+        "ru.shared.supply.cover-alt"
       ]
     },
     {
@@ -763,7 +814,61 @@
       "keys": ["ru.home.about.catalog-summary"]
     }
   ],
-  "alt": {},
+  "alt": {
+    "ru.contacts.hero.cover-alt": "image.contacts.hero.cover",
+    "ru.home.hero.foreground-alt": "image.home.hero.foreground",
+    "ru.home.hero.blink-alt": "image.home.hero.blink",
+    "ru.home.hero.middle-alt": "image.home.hero.middle",
+    "ru.home.hero.cover-alt": "image.home.hero.cover",
+    "ru.home.products.counter-alt": "image.home.products.counter",
+    "ru.home.products.cover-alt": "image.home.products.cover",
+    "ru.home.about.production-alt": "image.home.about.production-image",
+    "ru.home.marion.logo-alt": "image.home.marion.logo",
+    "ru.home.marion.photo-alt": "image.home.marion.photo",
+    "ru.catalog.hero.foreground-alt": "image.catalog.hero.foreground",
+    "ru.catalog.hero.middle-alt": "image.catalog.hero.middle",
+    "ru.catalog.hero.cover-alt": "image.catalog.hero.cover",
+    "ru.catalog.hero.divider-alt": "image.catalog.hero.divider",
+    "ru.production.process.brewing-alt": "image.production.process.brewing-image",
+    "ru.production.process.fermentation-alt": "image.production.process.fermentation-image",
+    "ru.production.process.conditioning-alt": "image.production.process.conditioning-image",
+    "ru.production.process.bottling-alt": "image.production.process.bottling-image",
+    "ru.production.ingredients.cover-alt": "image.production.ingredients.cover",
+    "ru.production.hero.cover-alt": "image.production.hero.cover",
+    "ru.production.hero.divider-alt": "image.production.hero.divider",
+    "ru.about.hero.foreground-alt": "image.about.hero.foreground",
+    "ru.about.hero.middle-alt": "image.about.hero.middle",
+    "ru.about.hero.cover-alt": "image.about.hero.cover",
+    "ru.about.today.photo-alt": "image.about.today.photo",
+    "ru.about.categories.image-alt": "image.about.categories.image",
+    "ru.about.hero.divider-alt": "image.about.hero.divider",
+    "ru.about.durdin.portrait-alt": "image.about.durdin.portrait",
+    "ru.about.awards.interfood-alt": "image.about.awards.interfood-image",
+    "ru.about.awards.medovukha-fest-2016-alt": "image.about.awards.medovukha-fest-2016-image",
+    "ru.about.awards.new-product-alt": "image.about.awards.new-product-image",
+    "ru.about.awards.medovukha-fest-2017-participant-alt": "image.about.awards.medovukha-fest-2017-participant-image",
+    "ru.about.awards.medovukha-fest-2017-tasting-alt": "image.about.awards.medovukha-fest-2017-tasting-image",
+    "ru.horeca.hero.foreground-alt": "image.horeca.hero.foreground",
+    "ru.horeca.hero.middle-alt": "image.horeca.hero.middle",
+    "ru.horeca.hero.cover-alt": "image.horeca.hero.cover",
+    "ru.horeca.hero.divider-alt": "image.horeca.hero.divider",
+    "ru.horeca.delivery.image-alt": "image.horeca.delivery.image",
+    "ru.horeca.cocktails.book-cover-alt": "image.horeca.cocktails.book-cover",
+    "ru.horeca.cocktails.illustrated-pages-alt": "image.horeca.cocktails.illustrated-pages",
+    "ru.horeca.cocktails.plain-pages-alt": "image.horeca.cocktails.plain-pages",
+    "ru.contacts.hero.middle-alt": "image.contacts.hero.middle",
+    "ru.contacts.hero.divider-alt": "image.contacts.hero.divider",
+    "ru.medovuha.hero.image-alt": "image.medovuha.hero.glass",
+    "ru.medovuha.hero.cover-alt": "image.medovuha.hero.cover",
+    "ru.medovuha.hero.decoration-alt": "image.medovuha.hero.decoration",
+    "ru.sidr.hero.image-alt": "image.sidr.hero.glass",
+    "ru.sidr.hero.cover-alt": "image.sidr.hero.cover",
+    "ru.sidr.hero.decoration-alt": "image.sidr.hero.decoration",
+    "ru.puare.hero.image-alt": "image.puare.hero.glass",
+    "ru.puare.hero.cover-alt": "image.puare.hero.cover",
+    "ru.puare.hero.decoration-alt": "image.puare.hero.decoration",
+    "ru.shared.supply.cover-alt": "image.shared.supply.cover"
+  },
   "responsive": [
     "image.about.hero.cover",
     "image.about.hero.foreground",

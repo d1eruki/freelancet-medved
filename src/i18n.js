@@ -34,6 +34,12 @@ export const i18n = createI18n({
   messages: { en },
 })
 
+// Описания изображений доступны только на языке посетителя.
+export function imageAlt(path) {
+  const { global } = i18n
+  return global.te(path, global.locale.value) ? global.tm(path) : ''
+}
+
 export function switchLocale() {
   if (!englishAvailable) return
   const locale = i18n.global.locale.value === 'ru' ? 'en' : 'ru'

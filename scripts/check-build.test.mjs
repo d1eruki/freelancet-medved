@@ -1,4 +1,5 @@
-import { i18n, resolveLocale } from '../src/i18n.js'
+import { i18n, imageAlt, resolveLocale } from '../src/i18n.js'
+import media from '../src/content/media.json' with { type: 'json' }
 import ru from '../src/locales/ru.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { readFile, readdir, stat } from 'node:fs/promises'
@@ -938,6 +939,45 @@ test('При частичном переводе Vue I18n сохраняет п�
     )
   } finally {
     global.locale.value = 'ru'
+    global.setLocaleMessage('en', original)
+    global.setLocaleMessage('ru', originalRu)
+  }
+})
+
+test('Каждому изображению соответствует отдельное описание в той же группе', () => {
+  assert.deepEqual(
+    Object.values(media.alt).sort(),
+    Object.keys(media.assets).sort(),
+  )
+  for (const [key, image] of Object.entries(media.alt)) {
+    const group = media.groups.find(({ keys }) => keys.includes(image))
+    assert.ok(group?.keys.includes(key), key)
+    assert.equal(
+      typeof key.split('.').reduce((value, name) => value?.[name], { ru }),
+      'string',
+      key,
+    )
+  }
+})
+
+test('ALT не подставляет русский оригинал при отсутствии перевода', () => {
+  const { global } = i18n
+  const original = global.getLocaleMessage('en')
+  const originalRu = global.getLocaleMessage('ru')
+  const locale = global.locale.value
+  try {
+    global.setLocaleMessage('ru', { hero: { alt: 'Оригинал' } })
+    global.locale.value = 'ru'
+    assert.equal(imageAlt('hero.alt'), 'Оригинал')
+    global.locale.value = 'en'
+    global.setLocaleMessage('en', {})
+    assert.equal(imageAlt('hero.alt'), '')
+    global.setLocaleMessage('en', { hero: { alt: '' } })
+    assert.equal(imageAlt('hero.alt'), '')
+    global.setLocaleMessage('en', { hero: { alt: 'Rock & Roll @ {bar}' } })
+    assert.equal(imageAlt('hero.alt'), 'Rock & Roll @ {bar}')
+  } finally {
+    global.locale.value = locale
     global.setLocaleMessage('en', original)
     global.setLocaleMessage('ru', originalRu)
   }

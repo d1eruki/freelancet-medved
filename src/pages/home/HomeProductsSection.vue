@@ -7,11 +7,9 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ProductCard from './ProductCard.vue'
 import { productSliderRenders } from '../../data/product-slider-renders.js'
 import { catalogCategories } from '../../data/catalog'
-import barCounterTextureSource from '../../assets/home/bar-counter-texture.png?responsive'
-import productSliderBackgroundSource from '../../assets/home/product-slider-background.png?responsive'
 
-const barCounterTexture = adminImage('image.home.products.counter', barCounterTextureSource)
-const productSliderBackground = adminImage('image.home.products.cover', productSliderBackgroundSource)
+const barCounterTexture = adminImage('image.home.products.counter')
+const productSliderBackground = adminImage('image.home.products.cover')
 const products = catalogCategories.map((category) => ({
   slug: category.slug,
   name: category.name,
@@ -383,22 +381,19 @@ onBeforeUnmount(() => {
       as="div"
       :background="counterBackground?.backgroundImage"
       data-product-counter
-      aria-hidden="true"
+      :alt="barCounterTexture.alt"
       class="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[30svh] w-full bg-size-[100%_100%] bg-no-repeat"
     />
     <div
       class="pointer-events-none absolute inset-x-0 top-0 bottom-[30svh] z-1 overflow-hidden"
-      aria-hidden="true"
     >
       <SiteImage
         width="1536"
         height="1024"
-        :src="productSliderBackground.src"
-        :srcset="productSliderBackground.srcset"
+        v-bind="productSliderBackground"
         sizes="max(100vw, calc(70svh * 1.5))"
         decoding="async"
         data-product-background
-        alt=""
         class="h-full w-full object-cover object-bottom"
       />
       <span class="absolute inset-0 bg-black/75" />

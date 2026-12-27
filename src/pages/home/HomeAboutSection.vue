@@ -2,15 +2,12 @@
 <script setup>
 import { adminImage, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
-import productionImageSource from '../../assets/production/production-tanks.png?responsive'
-import marionLogoUrlSource from '../../assets/home/marion-logo.png'
-import marionWomanSource from '../../assets/home/marion-woman.png?responsive'
 import { catalogCategories } from '../../data/catalog'
 import SectionWatermark from '../../components/SectionWatermark.vue'
 
-const productionImage = adminImage('image.home.about.production-image', productionImageSource)
-const marionLogoUrl = adminImage('image.home.marion.logo', marionLogoUrlSource)
-const marionWoman = adminImage('image.home.marion.photo', marionWomanSource)
+const productionImage = adminImage('image.home.about.production-image')
+const marionLogo = adminImage('image.home.marion.logo')
+const marionWoman = adminImage('image.home.marion.photo')
 </script>
 
 <template>
@@ -33,10 +30,8 @@ const marionWoman = adminImage('image.home.marion.photo', marionWomanSource)
             width="1672"
             height="941"
             class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
-            :src="productionImage.src"
-            :srcset="productionImage.srcset"
+            v-bind="productionImage"
             sizes="(min-width: 80rem) 746px, (min-width: 54rem) max(calc(58.33vw - 48px), 507px), max(calc(100vw - 32px), 381px)"
-            :alt="adminText('ru.home.about.production-alt')"
           />
           <span
             class="absolute inset-0 bg-linear-to-t from-foreground via-foreground/5 to-transparent"
@@ -139,13 +134,7 @@ const marionWoman = adminImage('image.home.marion.photo', marionWomanSource)
       >
         <div class="relative z-10 p-6 pb-0 sm:p-8 sm:pb-0 nav:pb-8 wide:p-10">
           <h3 id="marion-title">
-            <SiteImage
-              class="h-auto w-full max-w-sm"
-              :src="marionLogoUrl"
-              :alt="adminText('ru.home.marion.logo-alt')"
-              width="897"
-              height="260"
-            />
+            <SiteImage class="h-auto w-full max-w-sm" v-bind="marionLogo" width="897" height="260" />
           </h3>
           <p class="mt-6 font-display text-h4 text-surface uppercase">
             {{ adminText('ru.home.marion.title') }}
@@ -158,10 +147,8 @@ const marionWoman = adminImage('image.home.marion.photo', marionWomanSource)
         <figure class="relative z-10 flex items-end pt-8 nav:pt-10">
           <SiteImage
             class="block h-auto w-full origin-bottom translate-x-10 scale-125 nav:-translate-x-28"
-            :src="marionWoman.src"
-            :srcset="marionWoman.srcset"
+            v-bind="marionWoman"
             sizes="(min-width: 54rem) calc((min(100vw, 1480px) - 72px) / 2), calc(100vw - 32px)"
-            :alt="adminText('ru.home.marion.photo-alt')"
             width="1536"
             height="1024"
           />

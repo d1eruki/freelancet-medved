@@ -3,20 +3,8 @@
 import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
 import SiteImage from '../../components/site-image.vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import aboutHeroForegroundSource from '../../assets/heroes/about/foreground.png?responsive'
-import aboutHeroMiddleSource from '../../assets/heroes/about/middle.png?responsive'
-import aboutHeroBackgroundSource from '../../assets/heroes/about/background.png?responsive'
 import SectionWatermark from '../../components/SectionWatermark.vue'
 import { sitePath } from '../../utils/site-path'
-import aboutCompanyImageUrlSource from '../../assets/about/about-company-enhanced.png'
-import threeCategoryGlassesUrlSource from '../../assets/about/three-category-glasses.png'
-import aboutDividerUrlSource from '../../assets/heroes/about/divider.png'
-import durdinPortraitUrlSource from '../../assets/about/durdin-portrait.png'
-import awardInterfood2007UrlSource from '../../assets/awards/award-interfood-2007.jpg'
-import awardMedovukhaFest2016UrlSource from '../../assets/awards/award-medovukha-fest-2016.jpg'
-import awardNewProduct2007UrlSource from '../../assets/awards/award-new-product-2007.jpg'
-import awardMedovukhaFest2017ParticipantUrlSource from '../../assets/awards/award-medovukha-fest-2017-participant.jpg'
-import awardMedovukhaFest2017TastingUrlSource from '../../assets/awards/award-medovukha-fest-2017-tasting.jpg'
 import CircleArrow from '../../components/CircleArrow.vue'
 import BaseButton from '../../components/BaseButton.vue'
 import ContactActionSection from '../../components/contact-action-section.vue'
@@ -25,18 +13,18 @@ import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import CategoryGlass from './CategoryGlass.vue'
 
-const aboutHeroForeground = adminImage('image.about.hero.foreground', aboutHeroForegroundSource)
-const aboutHeroMiddle = adminImage('image.about.hero.middle', aboutHeroMiddleSource)
-const aboutHeroBackground = adminImage('image.about.hero.cover', aboutHeroBackgroundSource)
-const aboutCompanyImageUrl = adminImage('image.about.today.photo', aboutCompanyImageUrlSource)
-const threeCategoryGlassesUrl = adminImage('image.about.categories.image', threeCategoryGlassesUrlSource)
-const aboutDividerUrl = adminImage('image.about.hero.divider', aboutDividerUrlSource)
-const durdinPortraitUrl = adminImage('image.about.durdin.portrait', durdinPortraitUrlSource)
-const awardInterfood2007Url = adminImage('image.about.awards.interfood-image', awardInterfood2007UrlSource)
-const awardMedovukhaFest2016Url = adminImage('image.about.awards.medovukha-fest-2016-image', awardMedovukhaFest2016UrlSource)
-const awardNewProduct2007Url = adminImage('image.about.awards.new-product-image', awardNewProduct2007UrlSource)
-const awardMedovukhaFest2017ParticipantUrl = adminImage('image.about.awards.medovukha-fest-2017-participant-image', awardMedovukhaFest2017ParticipantUrlSource)
-const awardMedovukhaFest2017TastingUrl = adminImage('image.about.awards.medovukha-fest-2017-tasting-image', awardMedovukhaFest2017TastingUrlSource)
+const aboutHeroForeground = adminImage('image.about.hero.foreground')
+const aboutHeroMiddle = adminImage('image.about.hero.middle')
+const aboutHeroBackground = adminImage('image.about.hero.cover')
+const aboutCompanyImage = adminImage('image.about.today.photo')
+const threeCategoryGlasses = adminImage('image.about.categories.image')
+const aboutDivider = adminImage('image.about.hero.divider')
+const durdinPortrait = adminImage('image.about.durdin.portrait')
+const awardInterfood2007 = adminImage('image.about.awards.interfood-image')
+const awardMedovukhaFest2016 = adminImage('image.about.awards.medovukha-fest-2016-image')
+const awardNewProduct2007 = adminImage('image.about.awards.new-product-image')
+const awardMedovukhaFest2017Participant = adminImage('image.about.awards.medovukha-fest-2017-participant-image')
+const awardMedovukhaFest2017Tasting = adminImage('image.about.awards.medovukha-fest-2017-tasting-image')
 
 const categoriesSection = ref(null)
 const categoriesSize = ref({ width: 1536, height: 1024 })
@@ -47,17 +35,17 @@ const categoriesStageStyle = computed(() => {
 })
 const categoryGlasses = [
   {
-    label: 'Медовуха', href: sitePath('/katalog/medovuha/'), image: threeCategoryGlassesUrl,
+    label: 'Медовуха', href: sitePath('/katalog/medovuha/'), image: threeCategoryGlasses.src,
     bounds: { x: 394, y: 327, width: 232, height: 422 },
     contour: 'M 403 350 C 400 339 445 327 507 328 C 566 328 618 338 618 350 L 617 388 C 617 411 626 431 624 453 C 624 471 614 486 613 504 L 601 727 C 602 741 572 750 511 750 C 461 750 423 741 420 727 L 407 510 C 406 489 395 470 395 450 C 393 430 404 408 405 389 Z',
   },
   {
-    label: 'Сидр', href: sitePath('/katalog/sidr/'), image: threeCategoryGlassesUrl,
+    label: 'Сидр', href: sitePath('/katalog/sidr/'), image: threeCategoryGlasses.src,
     bounds: { x: 654, y: 335, width: 225, height: 419 },
     contour: 'M 661 350 C 661 339 706 335 766 336 C 825 336 873 340 874 350 L 872 389 C 872 413 880 433 880 451 C 880 470 869 485 869 505 L 858 731 C 858 746 819 754 769 754 C 718 754 679 745 678 731 L 666 509 C 665 488 654 471 654 453 C 653 434 662 412 663 391 Z',
   },
   {
-    label: 'Пуаре', href: sitePath('/katalog/puare/'), image: threeCategoryGlassesUrl,
+    label: 'Пуаре', href: sitePath('/katalog/puare/'), image: threeCategoryGlasses.src,
     bounds: { x: 909, y: 335, width: 227, height: 419 },
     contour: 'M 915 350 C 914 339 958 334 1019 335 C 1081 335 1128 340 1128 350 L 1126 389 C 1127 412 1135 433 1134 451 C 1134 472 1122 487 1121 507 L 1107 731 C 1106 746 1066 754 1019 754 C 974 754 934 745 932 731 L 918 510 C 917 489 907 472 907 453 C 906 434 915 412 916 391 Z',
   },
@@ -135,7 +123,6 @@ const aboutHeroLayers = {
     ...aboutHeroBackground,
     sizes: '100vw',
     className: 'absolute inset-0 size-full object-cover object-center',
-    alt: 'Старинная иллюстрация: мастер работает с медовыми сотами у окна с видом на Петербург',
   },
   middle: {
     ...aboutHeroMiddle,
@@ -155,35 +142,35 @@ const awards = [
     year: adminText('ru.about.awards.interfood.year'),
     title: adminText('ru.about.awards.interfood.title'),
     text: adminText('ru.about.awards.interfood.text'),
-    image: awardInterfood2007Url,
+    image: awardInterfood2007,
   },
   {
     id: 'new-product',
     year: adminText('ru.about.awards.new-product.year'),
     title: adminText('ru.about.awards.new-product.title'),
     text: adminText('ru.about.awards.new-product.text'),
-    image: awardNewProduct2007Url,
+    image: awardNewProduct2007,
   },
   {
     id: 'medovukha-fest-2016',
     year: adminText('ru.about.awards.medovukha-fest-2016.year'),
     title: adminText('ru.about.awards.medovukha-fest-2016.title'),
     text: adminText('ru.about.awards.medovukha-fest-2016.text'),
-    image: awardMedovukhaFest2016Url,
+    image: awardMedovukhaFest2016,
   },
   {
     id: 'medovukha-fest-2017-participant',
     year: adminText('ru.about.awards.medovukha-fest-2017-participant.year'),
     title: adminText('ru.about.awards.medovukha-fest-2017-participant.title'),
     text: adminText('ru.about.awards.medovukha-fest-2017-participant.text'),
-    image: awardMedovukhaFest2017ParticipantUrl,
+    image: awardMedovukhaFest2017Participant,
   },
   {
     id: 'medovukha-fest-2017-tasting',
     year: adminText('ru.about.awards.medovukha-fest-2017-tasting.year'),
     title: adminText('ru.about.awards.medovukha-fest-2017-tasting.title'),
     text: adminText('ru.about.awards.medovukha-fest-2017-tasting.text'),
-    image: awardMedovukhaFest2017TastingUrl,
+    image: awardMedovukhaFest2017Tasting,
   },
 ]
 
@@ -211,7 +198,7 @@ const awards = [
       >{{ line }}</span>
     </PageHero>
 
-    <HeroDivider :image-url="aboutDividerUrl" />
+    <HeroDivider :image="aboutDivider" />
 
     <section class="bg-surface pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="tradition-title">
       <div class="site-container grid gap-12 site-grid wide:gap-y-16">
@@ -249,10 +236,11 @@ const awards = [
               <p class="font-display text-h1 text-surface">1874</p>
               <p class="mt-3 text-label font-extrabold tracking-widest uppercase">{{ adminText('ru.about.durdin.caption') }}</p>
             </div>
-            <SiteImage width="1024" height="1536"
+            <SiteImage
+              width="1024"
+              height="1536"
               class="order-last mx-auto -mb-10 block h-auto w-full max-w-64 -scale-x-100 nav:absolute nav:order-none nav:mt-75 nav:mb-0 nav:ml-35 nav:max-w-sm nav:-scale-x-250 nav:scale-250"
-              :src="durdinPortraitUrl"
-              :alt="adminText('ru.about.durdin.portrait-alt')"
+              v-bind="durdinPortrait"
               decoding="async"
             />
           </div>
@@ -283,11 +271,7 @@ const awards = [
     <section class="section-decorated bg-panel py-20 text-foreground sm:py-24 wide:py-28" aria-labelledby="today-title">
       <div class="site-container grid gap-4 site-grid">
         <figure class="relative min-h-120 overflow-hidden rounded-3xl nav:col-span-5 nav:min-h-160">
-          <SiteImage width="1024" height="1536"
-            class="absolute inset-0 size-full object-cover"
-            :src="aboutCompanyImageUrl"
-            :alt="adminText('ru.about.today.photo-alt')"
-          />
+          <SiteImage width="1024" height="1536" class="absolute inset-0 size-full object-cover" v-bind="aboutCompanyImage" />
           <span class="absolute inset-0 bg-linear-to-t from-foreground/75 via-transparent to-transparent" aria-hidden="true" />
           <figcaption class="absolute right-6 bottom-6 left-6 text-label font-extrabold tracking-widest text-surface uppercase sm:right-8 sm:bottom-8 sm:left-8">
             {{ adminText('ru.about.today.established') }}
@@ -312,7 +296,12 @@ const awards = [
 
     <section ref="categoriesSection" class="relative isolate flex min-h-svh flex-col overflow-hidden bg-brand py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="products-title" aria-describedby="products-description">
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="categoriesStageStyle">
-        <SiteImage width="1536" height="1024" :src="threeCategoryGlassesUrl" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 size-full"/>
+        <SiteImage
+          width="1536"
+          height="1024"
+          v-bind="threeCategoryGlasses"
+          class="pointer-events-none absolute inset-0 size-full"
+        />
         <CategoryGlass v-for="glass in categoryGlasses" :key="glass.label" v-bind="glass" />
       </div>
       <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-foreground/75 via-transparent to-transparent" aria-hidden="true" />

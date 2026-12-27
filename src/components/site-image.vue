@@ -6,6 +6,7 @@ import { getAvifSource, getAvifSrcset, getImageBackground } from '../utils/image
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps({
+  alt: { type: String, default: '' },
   src: { type: String, default: undefined },
   srcset: { type: String, default: undefined },
   sizes: { type: String, default: undefined },
@@ -36,6 +37,9 @@ const bindings = computed(() => {
   const source = shouldLoad.value ? props.src : undefined
   if (props.as === 'image') return { href: source, 'data-src': props.src }
   if (props.as === 'div') return {
+    role: props.alt ? 'img' : undefined,
+    'aria-label': props.alt || undefined,
+    'aria-hidden': props.alt ? undefined : 'true',
     style: { backgroundImage: shouldLoad.value ? [
       props.background || (source ? `url(${JSON.stringify(source)})` : undefined),
       getImageBackground(source, props.background),
@@ -43,6 +47,7 @@ const bindings = computed(() => {
     'data-src': avifSource.value || props.src,
   }
   return {
+    alt: props.alt,
     src: source,
     srcset: shouldLoad.value ? props.srcset : undefined,
     sizes: props.sizes,

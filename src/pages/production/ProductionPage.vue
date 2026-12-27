@@ -6,26 +6,19 @@ import { ref, watch } from 'vue'
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-vue'
 import Snap from 'lenis/snap'
 import { sitePath } from '../../utils/site-path'
-import brewingImageUrlSource from '../../assets/production/production-brewing.png'
-import fermentationImageUrlSource from '../../assets/production/production-fermentation.png'
-import conditioningImageUrlSource from '../../assets/production/production-conditioning.png'
-import bottlingImageUrlSource from '../../assets/production/production-bottling.png'
-import ingredientsBackgroundUrlSource from '../../assets/production/ingredients-background.png'
-import productionHeroBackgroundUrlSource from '../../assets/heroes/production/background.png'
-import productionDividerUrlSource from '../../assets/heroes/production/divider.png'
 import ActionTile from '../../components/ActionTile.vue'
 import InfoCard from '../../components/InfoCard.vue'
 import PageHero from '../../components/PageHero.vue'
 import HeroDivider from '../../components/HeroDivider.vue'
 import ProductionProcessStep from './ProductionProcessStep.vue'
 
-const brewingImageUrl = adminImage('image.production.process.brewing-image', brewingImageUrlSource)
-const fermentationImageUrl = adminImage('image.production.process.fermentation-image', fermentationImageUrlSource)
-const conditioningImageUrl = adminImage('image.production.process.conditioning-image', conditioningImageUrlSource)
-const bottlingImageUrl = adminImage('image.production.process.bottling-image', bottlingImageUrlSource)
-const ingredientsBackgroundUrl = adminImage('image.production.ingredients.cover', ingredientsBackgroundUrlSource)
-const productionHeroBackgroundUrl = adminImage('image.production.hero.cover', productionHeroBackgroundUrlSource)
-const productionDividerUrl = adminImage('image.production.hero.divider', productionDividerUrlSource)
+const brewingImage = adminImage('image.production.process.brewing-image')
+const fermentationImage = adminImage('image.production.process.fermentation-image')
+const conditioningImage = adminImage('image.production.process.conditioning-image')
+const bottlingImage = adminImage('image.production.process.bottling-image')
+const ingredientsBackground = adminImage('image.production.ingredients.cover')
+const productionHeroBackground = adminImage('image.production.hero.cover')
+const productionDivider = adminImage('image.production.hero.divider')
 
 const productionHeroLayout = {
   mobile: {
@@ -41,9 +34,8 @@ const productionHeroLayout = {
 
 const productionHeroLayers = {
   background: {
-    src: productionHeroBackgroundUrl,
+    ...productionHeroBackground,
     className: 'absolute inset-0 size-full object-cover object-center',
-    alt: 'Иллюстрация исторического кирпичного цеха с рядами баков из нержавеющей стали',
   },
 }
 
@@ -70,25 +62,25 @@ const processSteps = [
     number: '01',
     title: adminText('ru.production.process.brewing.title'),
     text: adminText('ru.production.process.brewing.description'),
-    image: brewingImageUrl,
+    image: brewingImage,
   },
   {
     number: '02',
     title: adminText('ru.production.process.fermentation.title'),
     text: adminText('ru.production.process.fermentation.description'),
-    image: fermentationImageUrl,
+    image: fermentationImage,
   },
   {
     number: '03',
     title: adminText('ru.production.process.conditioning.title'),
     text: adminText('ru.production.process.conditioning.description'),
-    image: conditioningImageUrl,
+    image: conditioningImage,
   },
   {
     number: '04',
     title: adminText('ru.production.process.bottling.title'),
     text: adminText('ru.production.process.bottling.description'),
-    image: bottlingImageUrl,
+    image: bottlingImage,
   },
 ]
 
@@ -256,7 +248,7 @@ const qualityPoints = [
       >{{ line }}</span>
     </PageHero>
 
-    <HeroDivider :image-url="productionDividerUrl" />
+    <HeroDivider :image="productionDivider" />
 
     <section
       class="bg-surface pt-20 pb-28 text-foreground sm:pt-24 sm:pb-32 wide:pt-40 wide:pb-40"
@@ -292,9 +284,7 @@ const qualityPoints = [
       <SiteImage
         width="1903"
         height="826"
-        :src="ingredientsBackgroundUrl"
-        alt=""
-        aria-hidden="true"
+        v-bind="ingredientsBackground"
         class="pointer-events-none absolute inset-0 size-full object-cover object-center"
       />
       <div
@@ -388,19 +378,11 @@ const qualityPoints = [
                 :key="step.number"
                 class="absolute left-0 top-1/2 h-full w-full -translate-y-1/2 translate-x-[calc(var(--step-offset)*110%)] object-contain transition-[translate,opacity] duration-700 ease-in-out motion-reduce:transition-none nav:top-[calc(50%_+_var(--step-offset)*77%)] nav:h-[70%] nav:translate-x-0 nav:object-cover nav:transition-[top,opacity]"
                 :class="
-                  Math.abs(index - activeStepIndex) > 1
-                    ? 'opacity-0'
-                    : index === activeStepIndex
-                      ? 'opacity-100'
-                      : 'opacity-35'
+                  Math.abs(index - activeStepIndex) > 1 ? 'opacity-0' : index === activeStepIndex ? 'opacity-100' : 'opacity-35'
                 "
                 :style="{ '--step-offset': index - activeStepIndex }"
-                :src="step.image"
-                :alt="
-                  index === activeStepIndex
-                    ? `Иллюстрация этапа «${step.title}»`
-                    : ''
-                "
+                :src="step.image.src"
+                :alt="index === activeStepIndex ? step.image.alt : ''"
               />
             </div>
 

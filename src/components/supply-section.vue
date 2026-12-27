@@ -4,7 +4,6 @@ import { adminImage, adminText } from '../utils/admin-content.js'
 import SiteImage from './site-image.vue'
 import SectionLink from './SectionLink.vue'
 import { sitePath } from '../utils/site-path'
-import deliveryHorseCartUrl from '../assets/horeca/delivery-horse-cart-catalog.png'
 
 defineProps({
   headingId: { type: String, required: true },
@@ -15,8 +14,9 @@ defineProps({
   },
   href: { type: String, default: () => sitePath('/kontakty/') },
   label: { type: String, default: adminText('ru.shared.supply.label') },
-  imageUrl: { type: String, default: adminImage('image.shared.supply.cover', deliveryHorseCartUrl) },
 })
+
+const image = adminImage('image.shared.supply.cover')
 </script>
 
 <template>
@@ -34,14 +34,10 @@ defineProps({
     </template>
     <template #description>
       <span v-for="(line, index) in description.split('\n')" :key="index" class="nav:block">{{ `${line} ` }}</span>
+      <span v-if="image.alt" class="sr-only" role="img" :aria-label="image.alt" />
     </template>
     <template #illustration>
-      <SiteImage
-        :src="imageUrl"
-        alt=""
-        decoding="async"
-        class="block h-auto w-full"
-      />
+      <SiteImage v-bind="image" decoding="async" class="block h-auto w-full" />
     </template>
   </SectionLink>
 </template>

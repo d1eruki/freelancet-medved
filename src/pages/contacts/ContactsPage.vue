@@ -1,9 +1,6 @@
 <!-- Страница контактов с данными отделов и картой проезда. -->
 <script setup>
 import { adminImage, adminLines, adminText } from '../../utils/admin-content.js'
-import contactsHeroImageUrl from '../../assets/heroes/contacts/hero.png'
-import contactsHeroMiddleUrlSource from '../../assets/heroes/contacts/middle.png'
-import contactsDividerUrlSource from '../../assets/heroes/contacts/divider.png'
 import BaseButton from '../../components/BaseButton.vue'
 import BrandedMap from '../../components/branded-map.vue'
 import ContactInfoCard from './ContactInfoCard.vue'
@@ -37,23 +34,21 @@ const routeUrl =
     ? contacts.routeUrl
     : `https://yandex.ru/maps/?mode=routes&rtext=~${encodeURIComponent(address)}&rtt=auto`
 
-const contactsHeroMiddleUrl = adminImage('image.contacts.hero.middle', contactsHeroMiddleUrlSource)
-const contactsDividerUrl = adminImage('image.contacts.hero.divider', contactsDividerUrlSource)
+const contactsHeroMiddle = adminImage('image.contacts.hero.middle')
+const contactsDivider = adminImage('image.contacts.hero.divider')
 
 const titleLines = adminLines('ru.contacts.hero.title')
 const descriptionLines = adminLines('ru.contacts.hero.description')
-const coverImage = adminImage('image.contacts.hero.cover', contactsHeroImageUrl)
+const coverImage = adminImage('image.contacts.hero.cover')
 
 const contactsHeroLayers = {
   background: {
-    src: coverImage,
+    ...coverImage,
     className: 'absolute inset-0 size-full object-cover object-center',
-    alt: 'Иллюстрация кирпичного промышленного здания у воды',
   },
   middle: {
-    src: contactsHeroMiddleUrl,
+    ...contactsHeroMiddle,
     className: 'absolute left-0 h-auto w-[82vw] sm:w-[55vw] wide:w-[44vw]',
-    alt: 'Рабочие загружают бочки в деревянную повозку у завода',
   },
 }
 
@@ -91,7 +86,7 @@ const contactsHeroLayout = {
       >
     </PageHero>
 
-    <HeroDivider :image-url="contactsDividerUrl" />
+    <HeroDivider :image="contactsDivider" />
 
     <section
       class="section-decorated bg-panel pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28"
