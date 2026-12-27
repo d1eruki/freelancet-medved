@@ -11,6 +11,8 @@ on:
     outputs:
       deploy:
         value: ${{ jobs.gate.outputs.deploy }}
+      lighthouse:
+        value: ${{ jobs.plan.outputs.lighthouse }}
   workflow_dispatch:
 
 permissions:
@@ -38,6 +40,7 @@ jobs:
       filter: ${{ steps.select.outputs.filter }}
       api: ${{ steps.select.outputs.api }}
       deploy: ${{ steps.select.outputs.deploy }}
+      lighthouse: ${{ steps.select.outputs.lighthouse }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

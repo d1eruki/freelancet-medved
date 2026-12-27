@@ -135,9 +135,9 @@ jobs:
         run: echo "deployed=true" >> "$GITHUB_OUTPUT"
 
   lighthouse:
-    if: inputs.publication == ''
+    if: inputs.publication == '' && needs.checks.outputs.lighthouse != 'false'
     name: Start independent Lighthouse audit
-    needs: deploy
+    needs: [checks, deploy]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
