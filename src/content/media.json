@@ -1,0 +1,789 @@
+{
+  "assets": {
+    "image.contacts.hero.cover": "src/assets/heroes/contacts/hero.png",
+    "image.home.hero.foreground": "src/assets/heroes/home/foreground-layer.png",
+    "image.home.hero.blink": "src/assets/heroes/home/middle-blink.png",
+    "image.home.hero.middle": "src/assets/heroes/home/middle-layer.png",
+    "image.home.hero.cover": "src/assets/heroes/home/background-layer.png",
+    "image.home.products.counter": "src/assets/home/bar-counter-texture.png",
+    "image.home.products.cover": "src/assets/home/product-slider-background.png",
+    "image.home.about.production-image": "src/assets/production/production-tanks.png",
+    "image.home.marion.logo": "src/assets/home/marion-logo.png",
+    "image.home.marion.photo": "src/assets/home/marion-woman.png",
+    "image.catalog.hero.foreground": "src/assets/heroes/catalog/foreground.png",
+    "image.catalog.hero.middle": "src/assets/heroes/catalog/middle.png",
+    "image.catalog.hero.cover": "src/assets/heroes/catalog/background.png",
+    "image.catalog.hero.divider": "src/assets/heroes/catalog/divider.png",
+    "image.production.process.brewing-image": "src/assets/production/production-brewing.png",
+    "image.production.process.fermentation-image": "src/assets/production/production-fermentation.png",
+    "image.production.process.conditioning-image": "src/assets/production/production-conditioning.png",
+    "image.production.process.bottling-image": "src/assets/production/production-bottling.png",
+    "image.production.ingredients.cover": "src/assets/production/ingredients-background.png",
+    "image.production.hero.cover": "src/assets/heroes/production/background.png",
+    "image.production.hero.divider": "src/assets/heroes/production/divider.png",
+    "image.about.hero.foreground": "src/assets/heroes/about/foreground.png",
+    "image.about.hero.middle": "src/assets/heroes/about/middle.png",
+    "image.about.hero.cover": "src/assets/heroes/about/background.png",
+    "image.about.today.photo": "src/assets/about/about-company-enhanced.png",
+    "image.about.categories.image": "src/assets/about/three-category-glasses.png",
+    "image.about.hero.divider": "src/assets/heroes/about/divider.png",
+    "image.about.durdin.portrait": "src/assets/about/durdin-portrait.png",
+    "image.about.awards.interfood-image": "src/assets/awards/award-interfood-2007.jpg",
+    "image.about.awards.medovukha-fest-2016-image": "src/assets/awards/award-medovukha-fest-2016.jpg",
+    "image.about.awards.new-product-image": "src/assets/awards/award-new-product-2007.jpg",
+    "image.about.awards.medovukha-fest-2017-participant-image": "src/assets/awards/award-medovukha-fest-2017-participant.jpg",
+    "image.about.awards.medovukha-fest-2017-tasting-image": "src/assets/awards/award-medovukha-fest-2017-tasting.jpg",
+    "image.horeca.hero.foreground": "src/assets/heroes/horeca/foreground.png",
+    "image.horeca.hero.middle": "src/assets/heroes/horeca/middle.png",
+    "image.horeca.hero.cover": "src/assets/heroes/horeca/background.png",
+    "image.horeca.hero.divider": "src/assets/heroes/horeca/divider.png",
+    "image.horeca.delivery.image": "src/assets/horeca/delivery-horse-cart.png",
+    "image.horeca.cocktails.book-cover": "src/assets/horeca/cocktails/cocktails-book-cover.png",
+    "image.horeca.cocktails.illustrated-pages": "src/assets/horeca/cocktails/cocktails-book-pages-ink.png",
+    "image.horeca.cocktails.plain-pages": "src/assets/horeca/cocktails/cocktails-book-pages.png",
+    "image.contacts.hero.middle": "src/assets/heroes/contacts/middle.png",
+    "image.contacts.hero.divider": "src/assets/heroes/contacts/divider.png",
+    "image.medovuha.hero.glass": "src/assets/products/category-glasses/mead-glass.png",
+    "image.medovuha.hero.cover": "src/assets/heroes/drink-category/background.png",
+    "image.medovuha.hero.decoration": "src/assets/heroes/drink-category/side-ingredients.png",
+    "image.sidr.hero.glass": "src/assets/products/category-glasses/cider-glass.png",
+    "image.sidr.hero.cover": "src/assets/heroes/drink-category/background.png",
+    "image.sidr.hero.decoration": "src/assets/heroes/drink-category/side-ingredients.png",
+    "image.puare.hero.glass": "src/assets/products/category-glasses/perry-glass.png",
+    "image.puare.hero.cover": "src/assets/heroes/drink-category/background.png",
+    "image.puare.hero.decoration": "src/assets/heroes/drink-category/side-ingredients.png",
+    "image.shared.supply.cover": "src/assets/horeca/delivery-horse-cart-catalog.png"
+  },
+  "groups": [
+    {
+      "section": "Контакты",
+      "group": "Первый экран",
+      "pagePath": "/kontakty",
+      "keys": ["ru.contacts.hero.title", "ru.contacts.hero.description", "image.contacts.hero.cover"]
+    },
+    {
+      "section": "Главная",
+      "group": "Первый экран",
+      "pagePath": "/",
+      "keys": [
+        "ru.home.hero.title",
+        "ru.home.hero.catalog-link",
+        "ru.home.hero.description",
+        "image.home.hero.foreground",
+        "image.home.hero.blink",
+        "image.home.hero.middle",
+        "image.home.hero.cover"
+      ]
+    },
+    {
+      "section": "Главная",
+      "group": "Продукция",
+      "pagePath": "/",
+      "keys": ["ru.home.products.slider-label", "image.home.products.counter", "image.home.products.cover"]
+    },
+    {
+      "section": "Главная",
+      "group": "О компании",
+      "pagePath": "/",
+      "keys": [
+        "ru.home.about.title",
+        "ru.home.about.production-alt",
+        "ru.home.about.location",
+        "ru.home.about.established-prefix",
+        "ru.home.about.established-year",
+        "ru.home.about.history",
+        "ru.home.about.mead-label",
+        "ru.home.about.delivery-title",
+        "ru.home.about.delivery-description"
+      ]
+    },
+    {
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "pagePath": "/",
+      "keys": [
+        "ru.home.marion.logo-alt",
+        "ru.home.marion.title",
+        "ru.home.marion.description",
+        "ru.home.marion.photo-alt",
+        "ru.home.marion.link"
+      ]
+    },
+    {
+      "section": "Главная",
+      "group": "О компании",
+      "pagePath": "/",
+      "keys": ["image.home.about.production-image"]
+    },
+    {
+      "section": "Главная",
+      "group": "Marion Ciders",
+      "pagePath": "/",
+      "keys": ["image.home.marion.logo", "image.home.marion.photo"]
+    },
+    {
+      "section": "Каталог",
+      "group": "Первый экран",
+      "pagePath": "/katalog",
+      "keys": ["ru.catalog.hero.title"]
+    },
+    {
+      "section": "Каталог",
+      "group": "Категории",
+      "pagePath": "/katalog",
+      "keys": ["ru.catalog.categories.title", "ru.catalog.categories.description"]
+    },
+    {
+      "section": "Каталог",
+      "group": "Первый экран",
+      "pagePath": "/katalog",
+      "keys": [
+        "ru.catalog.hero.description",
+        "image.catalog.hero.foreground",
+        "image.catalog.hero.middle",
+        "image.catalog.hero.cover",
+        "image.catalog.hero.divider"
+      ]
+    },
+    {
+      "section": "Общие",
+      "group": "Ассортимент",
+      "keys": [
+        "ru.shared.assortment.title",
+        "ru.shared.assortment.description",
+        "ru.shared.assortment.drink-filter",
+        "ru.shared.assortment.packaging-filter",
+        "ru.shared.assortment.result-count",
+        "ru.shared.assortment.empty"
+      ]
+    },
+    {
+      "section": "Производство",
+      "group": "Первый экран",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.hero.title"]
+    },
+    {
+      "section": "Производство",
+      "group": "История",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.history.years-label", "ru.production.history.title", "ru.production.history.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Состав",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.ingredients.title", "ru.production.ingredients.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Этапы производства",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.process.title", "ru.production.process.controls-label"]
+    },
+    {
+      "section": "Производство",
+      "group": "Качество",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.quality.title", "ru.production.quality.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Ссылки",
+      "pagePath": "/proizvodstvo",
+      "keys": [
+        "ru.production.links.catalog-label",
+        "ru.production.links.catalog-title",
+        "ru.production.links.contacts-label",
+        "ru.production.links.contacts-title"
+      ]
+    },
+    {
+      "section": "Производство",
+      "group": "Первый экран",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.hero.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Этапы производства",
+      "pagePath": "/proizvodstvo",
+      "keys": [
+        "image.production.process.brewing-image",
+        "image.production.process.fermentation-image",
+        "image.production.process.conditioning-image",
+        "image.production.process.bottling-image"
+      ]
+    },
+    {
+      "section": "Производство",
+      "group": "Состав",
+      "pagePath": "/proizvodstvo",
+      "keys": ["image.production.ingredients.cover"]
+    },
+    {
+      "section": "Производство",
+      "group": "Первый экран",
+      "pagePath": "/proizvodstvo",
+      "keys": ["image.production.hero.cover", "image.production.hero.divider"]
+    },
+    {
+      "section": "О компании",
+      "group": "Первый экран",
+      "pagePath": "/o-kompanii",
+      "keys": ["ru.about.hero.title"]
+    },
+    {
+      "section": "О компании",
+      "group": "Традиция",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "ru.about.tradition.drink",
+        "ru.about.tradition.caption",
+        "ru.about.tradition.title",
+        "ru.about.tradition.origins",
+        "ru.about.tradition.industrial-history"
+      ]
+    },
+    {
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "ru.about.durdin.caption-title",
+        "ru.about.durdin.caption",
+        "ru.about.durdin.portrait-alt",
+        "ru.about.durdin.title",
+        "ru.about.durdin.description",
+        "ru.about.durdin.crest-title",
+        "ru.about.durdin.crest-description",
+        "ru.about.durdin.delivery-title",
+        "ru.about.durdin.delivery-description"
+      ]
+    },
+    {
+      "section": "О компании",
+      "group": "Сегодня",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "ru.about.today.photo-alt",
+        "ru.about.today.established",
+        "ru.about.today.title",
+        "ru.about.today.history",
+        "ru.about.today.description"
+      ]
+    },
+    {
+      "section": "О компании",
+      "group": "Категории",
+      "pagePath": "/o-kompanii",
+      "keys": ["ru.about.categories.title", "ru.about.categories.description"]
+    },
+    {
+      "section": "О компании",
+      "group": "Награды",
+      "pagePath": "/o-kompanii",
+      "keys": ["ru.about.awards.title", "ru.about.awards.description"]
+    },
+    {
+      "section": "О компании",
+      "group": "Партнёрам",
+      "pagePath": "/o-kompanii",
+      "keys": ["ru.about.partners.title", "ru.about.partners.action"]
+    },
+    {
+      "section": "О компании",
+      "group": "Первый экран",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "ru.about.hero.description",
+        "image.about.hero.foreground",
+        "image.about.hero.middle",
+        "image.about.hero.cover"
+      ]
+    },
+    {
+      "section": "О компании",
+      "group": "Сегодня",
+      "pagePath": "/o-kompanii",
+      "keys": ["image.about.today.photo"]
+    },
+    {
+      "section": "О компании",
+      "group": "Категории",
+      "pagePath": "/o-kompanii",
+      "keys": ["image.about.categories.image"]
+    },
+    {
+      "section": "О компании",
+      "group": "Первый экран",
+      "pagePath": "/o-kompanii",
+      "keys": ["image.about.hero.divider"]
+    },
+    {
+      "section": "О компании",
+      "group": "Иван Дурдин",
+      "pagePath": "/o-kompanii",
+      "keys": ["image.about.durdin.portrait"]
+    },
+    {
+      "section": "О компании",
+      "group": "Награды",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "image.about.awards.interfood-image",
+        "image.about.awards.medovukha-fest-2016-image",
+        "image.about.awards.new-product-image",
+        "image.about.awards.medovukha-fest-2017-participant-image",
+        "image.about.awards.medovukha-fest-2017-tasting-image"
+      ]
+    },
+    {
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "pagePath": "/horeca",
+      "keys": ["ru.horeca.hero.title", "ru.horeca.hero.tasting-link"]
+    },
+    {
+      "section": "HoReCa",
+      "group": "Ассортимент",
+      "pagePath": "/horeca",
+      "keys": ["ru.horeca.assortment.title", "ru.horeca.assortment.description"]
+    },
+    {
+      "section": "HoReCa",
+      "group": "Форматы поставки",
+      "pagePath": "/horeca",
+      "keys": [
+        "ru.horeca.formats.title",
+        "ru.horeca.formats.description",
+        "ru.horeca.formats.kegs-title",
+        "ru.horeca.formats.kegs-description",
+        "ru.horeca.formats.pet-title",
+        "ru.horeca.formats.pet-description"
+      ]
+    },
+    {
+      "section": "HoReCa",
+      "group": "Доставка",
+      "pagePath": "/horeca",
+      "keys": [
+        "ru.horeca.delivery.title",
+        "ru.horeca.delivery.description",
+        "ru.horeca.delivery.local-title",
+        "ru.horeca.delivery.local-description",
+        "ru.horeca.delivery.regions-title",
+        "ru.horeca.delivery.regions-description"
+      ]
+    },
+    {
+      "section": "HoReCa",
+      "group": "Связаться",
+      "pagePath": "/horeca",
+      "keys": [
+        "ru.horeca.contact.title",
+        "ru.horeca.contact.action-label",
+        "ru.horeca.contact.action-title",
+        "ru.horeca.contact.inquiry",
+        "ru.horeca.contact.tasting"
+      ]
+    },
+    {
+      "section": "HoReCa",
+      "group": "Первый экран",
+      "pagePath": "/horeca",
+      "keys": [
+        "ru.horeca.hero.description",
+        "image.horeca.hero.foreground",
+        "image.horeca.hero.middle",
+        "image.horeca.hero.cover",
+        "image.horeca.hero.divider"
+      ]
+    },
+    {
+      "section": "HoReCa",
+      "group": "Доставка",
+      "pagePath": "/horeca",
+      "keys": ["image.horeca.delivery.image"]
+    },
+    {
+      "section": "HoReCa",
+      "group": "Коктейли",
+      "pagePath": "/horeca",
+      "keys": [
+        "ru.horeca.cocktails.title",
+        "ru.horeca.cocktails.slider-label",
+        "ru.horeca.cocktails.previous-label",
+        "ru.horeca.cocktails.next-label",
+        "image.horeca.cocktails.book-cover",
+        "image.horeca.cocktails.illustrated-pages",
+        "image.horeca.cocktails.plain-pages"
+      ]
+    },
+    {
+      "section": "Контакты",
+      "group": "Отделы",
+      "pagePath": "/kontakty",
+      "keys": ["ru.contacts.departments.title", "ru.contacts.departments.description"]
+    },
+    {
+      "section": "Контакты",
+      "group": "Адрес",
+      "pagePath": "/kontakty",
+      "keys": ["ru.contacts.address.title", "ru.contacts.address.directions", "ru.contacts.address.route-link"]
+    },
+    {
+      "section": "Контакты",
+      "group": "Наши напитки",
+      "pagePath": "/kontakty",
+      "keys": [
+        "ru.contacts.catalog.title",
+        "ru.contacts.catalog.description",
+        "ru.contacts.catalog.kegs-label",
+        "ru.contacts.catalog.kegs-title",
+        "ru.contacts.catalog.packaged-label",
+        "ru.contacts.catalog.packaged-title"
+      ]
+    },
+    {
+      "section": "Контакты",
+      "group": "Первый экран",
+      "pagePath": "/kontakty",
+      "keys": ["image.contacts.hero.middle", "image.contacts.hero.divider"]
+    },
+    {
+      "section": "Страница 404",
+      "group": "Сообщение",
+      "pagePath": "/404.html",
+      "keys": ["ru.not-found.message.description", "ru.not-found.message.home-link"]
+    },
+    {
+      "section": "Главная",
+      "group": "Продукция",
+      "pagePath": "/",
+      "keys": ["ru.home.products.title", "ru.home.products.selection-label"]
+    },
+    {
+      "section": "О компании",
+      "group": "Категории",
+      "pagePath": "/o-kompanii",
+      "keys": ["ru.about.categories.link"]
+    },
+    {
+      "section": "О компании",
+      "group": "Интерфуд 2007",
+      "pagePath": "/o-kompanii",
+      "keys": ["ru.about.awards.interfood.year", "ru.about.awards.interfood.title", "ru.about.awards.interfood.text"]
+    },
+    {
+      "section": "О компании",
+      "group": "Новая продукция 2007",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "ru.about.awards.new-product.year",
+        "ru.about.awards.new-product.title",
+        "ru.about.awards.new-product.text"
+      ]
+    },
+    {
+      "section": "О компании",
+      "group": "Медовуха Fest 2016",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "ru.about.awards.medovukha-fest-2016.year",
+        "ru.about.awards.medovukha-fest-2016.title",
+        "ru.about.awards.medovukha-fest-2016.text"
+      ]
+    },
+    {
+      "section": "О компании",
+      "group": "Медовуха Fest 2017, участие",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "ru.about.awards.medovukha-fest-2017-participant.year",
+        "ru.about.awards.medovukha-fest-2017-participant.title",
+        "ru.about.awards.medovukha-fest-2017-participant.text"
+      ]
+    },
+    {
+      "section": "О компании",
+      "group": "Медовуха Fest 2017, дегустация",
+      "pagePath": "/o-kompanii",
+      "keys": [
+        "ru.about.awards.medovukha-fest-2017-tasting.year",
+        "ru.about.awards.medovukha-fest-2017-tasting.title",
+        "ru.about.awards.medovukha-fest-2017-tasting.text"
+      ]
+    },
+    {
+      "section": "Производство",
+      "group": "Состав: мёд",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.ingredients.honey.title", "ru.production.ingredients.honey.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Состав: фрукты и солод",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.ingredients.fruit-malt.title", "ru.production.ingredients.fruit-malt.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Состав: травы и пряности",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.ingredients.herbs-spices.title", "ru.production.ingredients.herbs-spices.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Этап: варка",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.process.brewing.title", "ru.production.process.brewing.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Этап: брожение",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.process.fermentation.title", "ru.production.process.fermentation.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Этап: дображивание",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.process.conditioning.title", "ru.production.process.conditioning.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Этап: розлив",
+      "pagePath": "/proizvodstvo",
+      "keys": ["ru.production.process.bottling.title", "ru.production.process.bottling.description"]
+    },
+    {
+      "section": "Производство",
+      "group": "Качество",
+      "pagePath": "/proizvodstvo",
+      "keys": [
+        "ru.production.quality.ingredients",
+        "ru.production.quality.water",
+        "ru.production.quality.suppliers",
+        "ru.production.quality.control"
+      ]
+    },
+    {
+      "section": "Контакты",
+      "group": "Адрес",
+      "pagePath": "/kontakty",
+      "keys": ["ru.contacts.address.street", "ru.contacts.address.map-title"]
+    },
+    {
+      "section": "Контакты",
+      "group": "Отделы",
+      "pagePath": "/kontakty",
+      "keys": [
+        "ru.contacts.departments.general.label",
+        "ru.contacts.departments.general.title",
+        "ru.contacts.departments.general.hours",
+        "ru.contacts.departments.sales.label",
+        "ru.contacts.departments.sales.title",
+        "ru.contacts.departments.sales.hours",
+        "ru.contacts.departments.sales.manager"
+      ]
+    },
+    {
+      "section": "Медовуха",
+      "group": "Первый экран",
+      "pagePath": "/katalog/medovuha",
+      "keys": [
+        "ru.medovuha.hero.title",
+        "ru.medovuha.hero.image-alt",
+        "ru.medovuha.hero.description",
+        "image.medovuha.hero.glass",
+        "image.medovuha.hero.cover",
+        "image.medovuha.hero.decoration"
+      ]
+    },
+    {
+      "section": "Сидр",
+      "group": "Первый экран",
+      "pagePath": "/katalog/sidr",
+      "keys": [
+        "ru.sidr.hero.title",
+        "ru.sidr.hero.image-alt",
+        "ru.sidr.hero.description",
+        "image.sidr.hero.glass",
+        "image.sidr.hero.cover",
+        "image.sidr.hero.decoration"
+      ]
+    },
+    {
+      "section": "Пуаре",
+      "group": "Первый экран",
+      "pagePath": "/katalog/puare",
+      "keys": [
+        "ru.puare.hero.title",
+        "ru.puare.hero.image-alt",
+        "ru.puare.hero.description",
+        "image.puare.hero.glass",
+        "image.puare.hero.cover",
+        "image.puare.hero.decoration"
+      ]
+    },
+    {
+      "section": "Общие",
+      "group": "Оптовые поставки",
+      "keys": [
+        "ru.shared.supply.title",
+        "ru.shared.supply.description",
+        "ru.shared.supply.label",
+        "image.shared.supply.cover"
+      ]
+    },
+    {
+      "section": "Политика конфиденциальности",
+      "group": "Документ",
+      "pagePath": "/politika-konfidencialnosti",
+      "keys": [
+        "ru.privacy.document.title",
+        "ru.privacy.document.introduction",
+        "ru.privacy.document.definitions-heading",
+        "ru.privacy.document.definitions-intro",
+        "ru.privacy.document.site-administration",
+        "ru.privacy.document.personal-data",
+        "ru.privacy.document.processing",
+        "ru.privacy.document.confidentiality",
+        "ru.privacy.document.user",
+        "ru.privacy.document.cookies",
+        "ru.privacy.document.ip-address",
+        "ru.privacy.document.article-2-heading",
+        "ru.privacy.document.article-2-1",
+        "ru.privacy.document.article-2-2",
+        "ru.privacy.document.article-2-3",
+        "ru.privacy.document.article-2-4",
+        "ru.privacy.document.article-3-heading",
+        "ru.privacy.document.article-3-1",
+        "ru.privacy.document.article-3-2",
+        "ru.privacy.document.article-3-2-1",
+        "ru.privacy.document.article-3-2-2",
+        "ru.privacy.document.article-3-2-3",
+        "ru.privacy.document.article-3-2-4",
+        "ru.privacy.document.article-3-3",
+        "ru.privacy.document.visitor-ip",
+        "ru.privacy.document.visitor-cookies",
+        "ru.privacy.document.visitor-browser",
+        "ru.privacy.document.visitor-access-time",
+        "ru.privacy.document.visitor-pages",
+        "ru.privacy.document.visitor-referrer",
+        "ru.privacy.document.article-3-3-1",
+        "ru.privacy.document.article-3-3-2",
+        "ru.privacy.document.article-3-4",
+        "ru.privacy.document.article-3-5",
+        "ru.privacy.document.profiling",
+        "ru.privacy.document.article-4-heading",
+        "ru.privacy.document.article-4-1",
+        "ru.privacy.document.article-4-1-1",
+        "ru.privacy.document.article-4-1-2",
+        "ru.privacy.document.article-4-1-3",
+        "ru.privacy.document.legitimate-interest-examples",
+        "ru.privacy.document.interest-usage",
+        "ru.privacy.document.interest-improvement",
+        "ru.privacy.document.interest-offers",
+        "ru.privacy.document.interest-consent",
+        "ru.privacy.document.article-4-3",
+        "ru.privacy.document.information-request",
+        "ru.privacy.document.user-identification",
+        "ru.privacy.document.user-feedback",
+        "ru.privacy.document.article-4-1-4",
+        "ru.privacy.document.article-4-1-5",
+        "ru.privacy.document.article-4-1-6",
+        "ru.privacy.document.article-4-1-7",
+        "ru.privacy.document.article-4-1-8",
+        "ru.privacy.document.article-4-1-9",
+        "ru.privacy.document.article-5-heading",
+        "ru.privacy.document.article-5-1",
+        "ru.privacy.document.article-5-2",
+        "ru.privacy.document.article-5-3",
+        "ru.privacy.document.article-6-heading",
+        "ru.privacy.document.article-6-1",
+        "ru.privacy.document.article-6-1-1",
+        "ru.privacy.document.article-6-1-2",
+        "ru.privacy.document.article-6-1-3",
+        "ru.privacy.document.article-6-2",
+        "ru.privacy.document.article-6-2-1",
+        "ru.privacy.document.article-6-2-2",
+        "ru.privacy.document.article-6-2-3",
+        "ru.privacy.document.article-7-heading",
+        "ru.privacy.document.article-7-1",
+        "ru.privacy.document.article-7-2",
+        "ru.privacy.document.article-7-2-1",
+        "ru.privacy.document.article-7-2-2",
+        "ru.privacy.document.article-7-2-3",
+        "ru.privacy.document.article-7-2-4",
+        "ru.privacy.document.article-7-3",
+        "ru.privacy.document.article-8-heading",
+        "ru.privacy.document.article-8-1",
+        "ru.privacy.document.article-8",
+        "ru.privacy.document.article-8-3",
+        "ru.privacy.document.article-8-4",
+        "ru.privacy.document.article-9-heading",
+        "ru.privacy.document.article-9-1",
+        "ru.privacy.document.article-9-2"
+      ]
+    },
+    {
+      "section": "Ограничение ответственности",
+      "group": "Документ",
+      "pagePath": "/disclaimer",
+      "keys": [
+        "ru.disclaimer.document.title",
+        "ru.disclaimer.document.rights-heading",
+        "ru.disclaimer.document.rights",
+        "ru.disclaimer.document.contents-heading",
+        "ru.disclaimer.document.contents",
+        "ru.disclaimer.document.changes-heading",
+        "ru.disclaimer.document.changes",
+        "ru.disclaimer.document.links-heading",
+        "ru.disclaimer.document.links",
+        "ru.disclaimer.document.third-party-contents"
+      ]
+    },
+    {
+      "section": "О компании",
+      "group": "Партнёрам",
+      "pagePath": "/o-kompanii",
+      "keys": ["ru.about.partners.action-label", "ru.about.partners.description"]
+    },
+    {
+      "section": "Общие",
+      "group": "Категории",
+      "keys": ["ru.shared.categories.navigation"]
+    },
+    {
+      "section": "Главная",
+      "group": "О компании",
+      "pagePath": "/",
+      "keys": ["ru.home.about.catalog-summary"]
+    }
+  ],
+  "alt": {},
+  "responsive": [
+    "image.about.hero.cover",
+    "image.about.hero.foreground",
+    "image.about.hero.middle",
+    "image.catalog.hero.cover",
+    "image.catalog.hero.foreground",
+    "image.catalog.hero.middle",
+    "image.home.about.production-image",
+    "image.home.hero.blink",
+    "image.home.hero.cover",
+    "image.home.hero.foreground",
+    "image.home.hero.middle",
+    "image.home.marion.photo",
+    "image.home.products.counter",
+    "image.home.products.cover",
+    "image.horeca.cocktails.book-cover",
+    "image.horeca.cocktails.illustrated-pages",
+    "image.horeca.cocktails.plain-pages",
+    "image.horeca.hero.cover",
+    "image.horeca.hero.foreground",
+    "image.horeca.hero.middle"
+  ]
+}

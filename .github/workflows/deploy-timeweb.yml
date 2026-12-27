@@ -103,7 +103,7 @@ jobs:
         run: npm run build
         env:
           SITE_BASE: /
-      - run: git diff --exit-code --quiet -- content-manifest.json
+      - run: git diff --exit-code --quiet -- src/locales/ru.json src/locales/en.json src/content/media.json
       - name: Confirm the branch still points to this revision
         env:
           GH_TOKEN: ${{ github.token }}

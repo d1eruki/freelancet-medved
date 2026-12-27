@@ -66,15 +66,8 @@ jobs:
           if [[ "$base" =~ ^[0-9a-f]{40}$ ]] && git fetch --no-tags --depth=1 --filter=blob:none origin "$base"; then
             echo "sha=$base" >> "$GITHUB_OUTPUT"
           fi
-      - name: Load manifest tools only for content or selector changes
-        env:
-          NODE_AUTH_TOKEN: ${{ github.token }}
-          BASE_SHA: ${{ steps.base.outputs.sha }}
-        run: |
-          if [[ -z "$BASE_SHA" ]] || ! git diff --quiet "$BASE_SHA" HEAD -- content-manifest.json scripts/select-checks.mjs scripts/select-checks.test.mjs; then
-            npm ci --ignore-scripts --no-audit --no-fund
-            node --test scripts/select-checks.test.mjs
-          fi
+      - name: Verify selection rules
+        run: node --test scripts/select-checks.test.mjs
       - name: Verify selection rules and choose checks
         id: select
         env:
@@ -100,7 +93,7 @@ jobs:
       - if: needs.plan.outputs.manifest == 'true'
         run: |
           npm run content
-          git diff --exit-code --quiet -- content-manifest.json
+          git diff --exit-code --quiet -- src/locales/ru.json src/locales/en.json src/content/media.json
       - run: npm run lint
       - run: npm run audit
       - run: npm run test:deploy
@@ -143,7 +136,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.4', '8.5']
+        php: ["8.4", "8.5"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7

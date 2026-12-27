@@ -1,21 +1,13 @@
-const { text, edits } = import.meta.env.VITE_ADMIN_CONTENT
-const replacements = import.meta.env
-  ? {
-      ...import.meta.glob('/src/assets/admin-content/*.{jpg,jpeg,png,webp}', {
-        eager: true,
-        import: 'default',
-        query: '?responsive',
-      }),
-      ...import.meta.glob('/src/assets/admin-content/*.avif', {
-        eager: true,
-        import: 'default',
-        query: '?url',
-      }),
-    }
-  : {}
+import { i18n } from '../i18n.js'
+import ru from '../locales/ru.json'
+import images from 'virtual:site-media'
+
+// Подключаем исходные тексты вместе со страницами, которым они нужны.
+i18n.global.setLocaleMessage('ru', ru)
 
 export function adminText(key, fallback = '') {
-  return Object.hasOwn(text, key) ? text[key] : fallback
+  const text = i18n.global.tm(key.replace(/^(ru|en)\./, ''))
+  return typeof text === 'string' ? text : fallback
 }
 
 export function adminLines(key, preserveSpaces = false) {
@@ -25,15 +17,8 @@ export function adminLines(key, preserveSpaces = false) {
 }
 
 export function adminImage(key, fallback) {
-  if (!Object.hasOwn(edits, key)) return fallback
-  const replacement = replacements[`/${edits[key]}`]
-  if (!replacement) return fallback
-  if (typeof fallback === 'string') {
-    return typeof replacement === 'string' ? replacement : replacement.src
-  }
-  return typeof replacement === 'string' ? { src: replacement } : replacement
-}
-
-export function adminTextOverride(key) {
-  return Object.hasOwn(text, key) && Object.hasOwn(edits, key) ? edits[key] : undefined
+  const image = images[key]
+  if (!image) throw new Error(`Unknown image slot: ${key}`)
+  if (typeof fallback === 'string') return typeof image === 'string' ? image : image.src
+  return typeof image === 'string' ? { src: image } : image
 }

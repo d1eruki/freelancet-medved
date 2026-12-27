@@ -3,6 +3,8 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import { englishAvailable, switchLocale } from './i18n.js'
+import BaseButton from './components/BaseButton.vue'
 import AgeGate from './components/AgeGate.vue'
 import CustomCursor from './components/CustomCursor.vue'
 import SiteHeader from './components/SiteHeader.vue'
@@ -96,6 +98,13 @@ onBeforeUnmount(() => {
       <component :is="pageComponent" v-bind="pageProps" />
     </main>
 
+    <div v-if="englishAvailable" class="bg-brand text-surface">
+      <div class="site-container flex justify-end pt-6">
+        <BaseButton variant="surface" :lang="$i18n.locale === 'ru' ? 'en' : 'ru'" @click="switchLocale">
+          {{ $i18n.locale === 'ru' ? 'English' : 'Русский' }}
+        </BaseButton>
+      </div>
+    </div>
     <SiteFooter />
     <MetrikaNotice v-if="isAgeConfirmed" />
   </div>

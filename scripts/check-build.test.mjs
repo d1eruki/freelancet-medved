@@ -1,3 +1,5 @@
+import { i18n, resolveLocale } from '../src/i18n.js'
+import ru from '../src/locales/ru.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import path from 'node:path'
@@ -912,4 +914,31 @@ test('render workshop retains independent separate and combined purposes', () =>
       .enabled,
     false,
   )
+})
+
+test('Язык сайта учитывает ручной выбор, доступность перевода и порядок языков браузера', () => {
+  assert.equal(resolveLocale('en', ['en-US'], false), 'ru')
+  assert.equal(resolveLocale('ru', ['en-GB'], true), 'ru')
+  assert.equal(resolveLocale(null, ['de-DE', 'en-GB', 'ru-RU'], true), 'en')
+  assert.equal(resolveLocale('unknown', ['de-DE'], true), 'ru')
+})
+
+test('При частичном переводе Vue I18n сохраняет пустые строки и берёт недостающие тексты из RU', () => {
+  const { global } = i18n
+  const original = global.getLocaleMessage('en')
+  const originalRu = global.getLocaleMessage('ru')
+  global.setLocaleMessage('ru', ru)
+  try {
+    global.setLocaleMessage('en', { contacts: { hero: { title: '' } } })
+    global.locale.value = 'en'
+    assert.equal(global.tm('contacts.hero.title'), '')
+    assert.equal(
+      global.tm('contacts.hero.description'),
+      global.getLocaleMessage('ru').contacts.hero.description,
+    )
+  } finally {
+    global.locale.value = 'ru'
+    global.setLocaleMessage('en', original)
+    global.setLocaleMessage('ru', originalRu)
+  }
 })

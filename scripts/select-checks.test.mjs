@@ -26,27 +26,22 @@ test('version-only changes skip deployment but dependencies do not', () => {
   )
   assert.ok(selectChecks(['package.json'], () => ['{}', 'broken']).deploy)
 })
-test('editor labels are separate from published replacements', () => {
-  const item = (value, group) =>
-    JSON.stringify({ schemaVersion: 1, fields: [{ key: 'title', type: 'text', sourceValue: 'old', value, group }] })
-  const plan = selectChecks(['content-manifest.json'], () => [item('a', 'one'), item('a', 'two')])
-  assert.ok(plan.manifest && !plan.deploy)
-  for (const [a, b] of [
-    ['old', 'new'],
-    ['new', 'old'],
-    ['a', 'b'],
-  ]) {
-    assert.ok(selectChecks(['content-manifest.json'], () => [item(a), item(b)]).deploy)
-  }
+test('media groups are metadata while paths and image sizes affect the site', () => {
+  const media = (asset, group, responsive = []) =>
+    JSON.stringify({ assets: { cover: asset }, groups: [group], responsive })
+  const plan = (a, b) => selectChecks(['src/content/media.json'], () => [a, b])
+  const initial = media('cover.png', 'hero')
+  const regrouped = plan(initial, media('cover.png', 'intro'))
+  assert.ok(regrouped.manifest && !regrouped.deploy)
+  assert.ok(plan(initial, media('other.png', 'hero')).deploy)
+  assert.ok(plan(initial, media('cover.png', 'hero', ['cover'])).deploy)
+  assert.ok(plan(initial, 'broken').deploy)
 })
-test('original text comes from source fields, not unedited manifest values', () => {
-  const plan = selectChecks(['content-manifest.json'], () =>
-    ['a', 'b'].map((value) =>
-      JSON.stringify({ schemaVersion: 1, fields: [{ type: 'text', key: 'name', value, sourceValue: value }] }),
-    ),
-  )
-  assert.ok(plan.manifest && !plan.deploy)
-  assert.ok(selectChecks(['src/content/page-fields.json']).deploy)
+test('dictionary changes validate sources and run page checks', () => {
+  for (const locale of ['ru', 'en']) {
+    const plan = selectChecks([`src/locales/${locale}.json`])
+    assert.ok(plan.manifest && plan.pages && plan.deploy)
+  }
 })
 test('PHP checks, form checks and analytics combine without hiding changes', () => {
   const api = selectChecks(['public/api/contact.php'])
@@ -60,12 +55,12 @@ test('PHP checks, form checks and analytics combine without hiding changes', () 
   assert.ok(!selectChecks(['scripts/check-contact-api.mjs']).deploy)
 })
 test('slider changes select the relevant browser checks once', () => {
-  for (const file of ['src/components/ProductComposition.vue','src/data/product-slider-renders.js']) {
+  for (const file of ['src/components/ProductComposition.vue', 'src/data/product-slider-renders.js']) {
     const plan = selectChecks([file])
     assert.ok(plan.pages && plan.deploy && !plan.api)
-    for (const name of ['site','motion-and-webgl','image-loading','runtime-optimization'])
-      assert.match(name + '.spec.mjs',new RegExp(plan.filter))
-    assert.doesNotMatch('contact-form.spec.mjs',new RegExp(plan.filter))
+    for (const name of ['site', 'motion-and-webgl', 'image-loading', 'runtime-optimization'])
+      assert.match(name + '.spec.mjs', new RegExp(plan.filter))
+    assert.doesNotMatch('contact-form.spec.mjs', new RegExp(plan.filter))
   }
   assert.equal(selectChecks(['tests/browser/site.spec.mjs']).deploy, false)
 })

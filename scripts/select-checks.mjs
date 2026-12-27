@@ -1,5 +1,3 @@
-import { createRequire } from 'node:module'
-const require = createRequire(import.meta.url)
 import { execFileSync } from 'node:child_process'
 import { appendFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
@@ -7,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util'
 // Compare only inputs consumed by the site. A failed comparison requires full coverage.
 function comparable(path, json) {
   const value = JSON.parse(json)
-  if (path === 'content-manifest.json') return require('@d1eruki/content-manifest/overrides').contentOverrides(value)
+  if (path === 'src/content/media.json') return { assets: value.assets, responsive: value.responsive }
   delete value.version
   if (path === 'package-lock.json') delete value.packages[''].version
   return value
@@ -15,18 +13,16 @@ function comparable(path, json) {
 
 function classify(path, readPair) {
   if (path === 'README.md' || path.startsWith('docs/') || path === 'scripts/select-checks.test.mjs') return ['metadata']
-  if (['package.json', 'package-lock.json', 'content-manifest.json'].includes(path)) {
+  if (['package.json', 'package-lock.json', 'src/content/media.json'].includes(path)) {
     const [before, after] = readPair(path).map((data) => comparable(path, data))
     if (!isDeepStrictEqual(before, after)) return ['full']
-    return [path === 'content-manifest.json' ? 'manifest' : 'metadata']
+    return [path === 'src/content/media.json' ? 'manifest' : 'metadata']
   }
-  if (path === 'scripts/generate-content-manifest.mjs') return ['manifest']
   if (path === 'public/api/contact.php') return ['api']
   if (path === 'scripts/check-contact-api.mjs') return ['api-tests']
   if (path === 'scripts/deploy-timeweb.test.mjs') return ['deployment-tests']
   if (path === 'scripts/check-build.test.mjs' || path.startsWith('tests/browser/')) return ['browser']
-  if (['src/data/product-slider-renders.js', 'src/components/ProductComposition.vue'].includes(path))
-    return ['slider']
+  if (['src/data/product-slider-renders.js', 'src/components/ProductComposition.vue'].includes(path)) return ['slider']
   if (['src/utils/metrika.js', 'src/components/metrika-notice.vue'].includes(path)) return ['analytics']
   if (
     [
@@ -36,7 +32,7 @@ function classify(path, readPair) {
     ].includes(path)
   )
     return ['form']
-  if (path.startsWith('src/content/')) return ['shared', 'manifest']
+  if (path.startsWith('src/content/') || path.startsWith('src/locales/')) return ['shared', 'manifest']
   if (path.startsWith('src/pages/') || path.startsWith('src/assets/')) return ['shared']
   return ['full']
 }
