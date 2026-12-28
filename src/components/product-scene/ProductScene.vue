@@ -1,5 +1,6 @@
 <!-- Интерактивная 3D-сцена продукции с загрузкой моделей и запасным изображением. -->
 <script setup>
+import { adminText } from '../../i18n.js'
 import SiteImage from '../site-image.vue'
 import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { createProductScene, productSceneKey } from '../../three/product/product-scene.js'
@@ -84,9 +85,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span ref="root" class="product-scene" :class="{ 'is-loading': !ready, 'has-error': error, 'is-can-only': canOnly }">
+  <span ref="root" data-content-group="models" data-content-title="Product models" class="product-scene" :class="{ 'is-loading': !ready, 'has-error': error, 'is-can-only': canOnly }">
     <SiteImage v-if="error && fallback" class="product-scene-fallback" :src="fallback" alt="" draggable="false" decoding="async"/>
-    <span v-if="active && !ready && !error" class="product-scene-loader" role="status" aria-label="Загрузка моделей">
+    <span v-if="active && !ready && !error" class="product-scene-loader" role="status" :aria-label="adminText('ru.shared.models.loading')">
       <span class="product-scene-spinner" aria-hidden="true" />
     </span>
     <span v-if="active && error" :class="fallback ? 'sr-only' : 'product-scene-error'" role="status">{{ error }}</span>

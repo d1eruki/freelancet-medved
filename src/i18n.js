@@ -34,6 +34,11 @@ export const i18n = createI18n({
   messages: { en },
 })
 
+export function adminText(key, fallback = '') {
+  const text = i18n.global.tm(key.replace(/^(ru|en)\./, ''))
+  return typeof text === 'string' ? text : fallback
+}
+
 // Описания изображений доступны только на языке посетителя.
 export function imageAlt(path) {
   const { global } = i18n

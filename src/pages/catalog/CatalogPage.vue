@@ -142,7 +142,7 @@ const catalogHeroLayers = {
 
     <HeroDivider :image="catalogDivider" />
 
-    <section
+    <section data-content-group="categories"
       v-if="!showAssortment"
       class="section-decorated bg-panel pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28"
       aria-labelledby="catalog-categories-title"

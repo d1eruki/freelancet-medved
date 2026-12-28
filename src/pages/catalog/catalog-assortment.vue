@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
         <FlavorCardSlider v-if="items.length" :key="selectionKey" class="mt-12 sm:hidden" :items="items" :lenis="lenis" />
 
         <ul v-if="items.length" class="mt-12 hidden gap-4 sm:mt-16 sm:grid sm:max-nav:grid-cols-2 site-grid">
-          <FlavorCard v-for="item in items" :key="`${selectionKey}-${item.name}`" class="nav:col-span-4" :item="item" />
+          <FlavorCard v-for="item in items" :key="`${selectionKey}-${item.id}`" class="nav:col-span-4" :item="item" />
         </ul>
         <p v-else class="mt-12 text-body-large font-medium sm:mt-16">{{ adminText('ru.shared.assortment.empty') }}</p>
       </div>

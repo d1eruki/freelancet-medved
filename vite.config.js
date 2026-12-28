@@ -1,3 +1,4 @@
+import { structurePlugin } from '@d1eruki/content-manifest/vite-plugin'
 import media from './src/content/media.json' with { type: 'json' }
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -34,6 +35,7 @@ export default defineConfig(() => {
   return {
     base: process.env.SITE_BASE || '/freelancet-medved/',
     plugins: [
+      structurePlugin(),
       siteMedia(),
       optimizeImagesPlugin(),
       optimizeModelsPlugin(),

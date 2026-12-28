@@ -373,7 +373,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
+  <section data-content-group="products"
     class="relative isolate flex min-h-svh flex-col overflow-hidden bg-surface text-foreground nav:h-svh"
     aria-labelledby="products-title"
   >
@@ -433,7 +433,7 @@ onBeforeUnmount(() => {
         >
           <ProductCard
             v-for="(product, index) in products"
-            :key="product.href"
+            :key="product.slug"
             :id="`home-product-panel-${product.slug}`"
             role="tabpanel"
             :aria-labelledby="`home-product-tab-${product.slug}`"
@@ -468,7 +468,7 @@ onBeforeUnmount(() => {
           >
             <button
               v-for="(product, index) in products"
-              :key="product.href"
+              :key="product.slug"
               :id="`home-product-tab-${product.slug}`"
               class="rounded-full px-5 py-3 text-label font-bold uppercase transition focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand"
               :class="

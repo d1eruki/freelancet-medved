@@ -11,7 +11,7 @@ const marionWoman = adminImage('image.home.marion.photo')
 </script>
 
 <template>
-  <section
+  <section data-content-group="about"
     class="relative isolate overflow-hidden bg-foreground py-20 text-surface sm:py-24 nav:min-h-svh wide:py-28"
     aria-labelledby="about-title"
   >
@@ -130,6 +130,7 @@ const marionWoman = adminImage('image.home.marion.photo')
 
       <article
         class="marion-promo relative isolate mt-10 grid gap-10 overflow-hidden rounded-3xl text-surface nav:grid-cols-2"
+        data-content-group="marion" data-content-title="Marion Ciders"
         aria-labelledby="marion-title"
       >
         <div class="relative z-10 p-6 pb-0 sm:p-8 sm:pb-0 nav:pb-8 wide:p-10">

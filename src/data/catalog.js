@@ -496,7 +496,7 @@ export const catalogCategories = catalogCategoryDefinitions.map(
     ...category,
     items: products
       .filter((product) => product.enabled !== false)
-      .map((product) => catalogProducts[product.id])
+      .map(({ id }) => ({ ...catalogProducts[id], id }))
       .sort((a, b) => Number(Boolean(b.popular)) - Number(Boolean(a.popular))),
   }),
 )

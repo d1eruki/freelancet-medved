@@ -115,7 +115,7 @@ function finishTouch(event) {
 </script>
 
 <template>
-  <section
+  <section data-content-group="cocktails"
     class="cocktail-book relative isolate mx-auto h-svh w-full max-w-[1680px] overflow-hidden text-[#49382c]"
     :data-direction="direction > 0 ? 'forward' : 'backward'"
     :data-page-turn="switching && !mobileSlide"

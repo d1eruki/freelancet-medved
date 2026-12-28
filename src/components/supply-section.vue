@@ -20,7 +20,7 @@ const image = adminImage('image.shared.supply.cover')
 </script>
 
 <template>
-  <SectionLink
+  <SectionLink data-content-group="supply"
     :heading-id="headingId"
     :title="title.replaceAll('\n', ' ')"
     :description="description.replaceAll('\n', ' ')"

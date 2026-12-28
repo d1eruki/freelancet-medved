@@ -1,5 +1,6 @@
 <!-- Карточка коктейля с ингредиентами, приготовлением и подачей. -->
 <script setup>
+import { adminText } from '../../i18n.js'
 import SiteImage from '../../components/site-image.vue'
 import { computed, ref } from 'vue'
 import CircleArrow from '../../components/CircleArrow.vue'
@@ -87,7 +88,7 @@ function preventTabDragClick(event) {
       <div
         class="-mx-6 flex shrink-0 gap-3 overflow-x-auto overscroll-x-contain px-6 py-1 select-none"
         role="tablist"
-        aria-label="Разделы рецепта"
+        :aria-label="adminText('ru.horeca.cocktails.sections')"
         @touchstart.stop
         @touchend.stop
         @pointerdown="startTabDrag"
@@ -166,10 +167,10 @@ function preventTabDragClick(event) {
           />
         </g>
       </svg>
-      <button class="group absolute top-1/2 left-0 -translate-y-1/2 rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand" type="button" aria-label="Предыдущий рецепт" aria-controls="horeca-cocktail-slides" @click="emit('previous')">
+      <button class="group absolute top-1/2 left-0 -translate-y-1/2 rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand" type="button" :aria-label="adminText('ru.horeca.cocktails.previousRecipe')" aria-controls="horeca-cocktail-slides" @click="emit('previous')">
         <CircleArrow direction="left" tone="brand" />
       </button>
-      <button class="group absolute top-1/2 right-0 -translate-y-1/2 rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand" type="button" aria-label="Следующий рецепт" aria-controls="horeca-cocktail-slides" @click="emit('next')">
+      <button class="group absolute top-1/2 right-0 -translate-y-1/2 rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand" type="button" :aria-label="adminText('ru.horeca.cocktails.nextRecipe')" aria-controls="horeca-cocktail-slides" @click="emit('next')">
         <CircleArrow tone="brand" />
       </button>
       </div>

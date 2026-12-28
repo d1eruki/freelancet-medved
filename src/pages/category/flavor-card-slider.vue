@@ -1,5 +1,6 @@
 <!-- Слайдер карточек напитков с навигацией и перелистыванием. -->
 <script setup>
+import { adminText } from '../../i18n.js'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import FlavorCard from './FlavorCard.vue'
 
@@ -153,13 +154,13 @@ onBeforeUnmount(() => {
     ref="track"
     :style="trackStyle"
     role="region"
-    aria-label="Вкусы"
+    :aria-label="adminText('ru.shared.categories.flavors')"
   >
     <div class="sticky" :style="{ top: `${stickyTop}px` }">
       <ul ref="deck" class="relative isolate grid overflow-hidden pb-8">
         <FlavorCard
           v-for="(item, index) in items"
-          :key="item.name"
+          :key="item.id"
           class="col-start-1 row-start-1"
           :item="item"
           :style="cardStyle(index)"

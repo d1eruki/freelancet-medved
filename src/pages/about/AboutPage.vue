@@ -200,7 +200,7 @@ const awards = [
 
     <HeroDivider :image="aboutDivider" />
 
-    <section class="bg-surface pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="tradition-title">
+    <section data-content-group="tradition" class="bg-surface pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="tradition-title">
       <div class="site-container grid gap-12 site-grid wide:gap-y-16">
         <div class="nav:col-span-12">
           <p class="font-display text-h1 text-brand uppercase">{{ adminText('ru.about.tradition.drink') }}</p>
@@ -226,7 +226,7 @@ const awards = [
       </div>
     </section>
 
-    <section class="relative min-h-svh overflow-hidden bg-brand pt-20 text-surface sm:pt-24 nav:pb-24 wide:py-28" aria-labelledby="durdin-title">
+    <section data-content-group="durdin" class="relative min-h-svh overflow-hidden bg-brand pt-20 text-surface sm:pt-24 nav:pb-24 wide:py-28" aria-labelledby="durdin-title">
       <SectionWatermark :text="adminText('ru.about.durdin.caption-title')" />
 
       <div class="site-container relative z-10">
@@ -268,7 +268,7 @@ const awards = [
       </div>
     </section>
 
-    <section class="section-decorated bg-panel py-20 text-foreground sm:py-24 wide:py-28" aria-labelledby="today-title">
+    <section data-content-group="today" class="section-decorated bg-panel py-20 text-foreground sm:py-24 wide:py-28" aria-labelledby="today-title">
       <div class="site-container grid gap-4 site-grid">
         <figure class="relative min-h-120 overflow-hidden rounded-3xl nav:col-span-5 nav:min-h-160">
           <SiteImage width="1024" height="1536" class="absolute inset-0 size-full object-cover" v-bind="aboutCompanyImage" />
@@ -294,7 +294,7 @@ const awards = [
       </div>
     </section>
 
-    <section ref="categoriesSection" class="relative isolate flex min-h-svh flex-col overflow-hidden bg-brand py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="products-title" aria-describedby="products-description">
+    <section data-content-group="categories" ref="categoriesSection" class="relative isolate flex min-h-svh flex-col overflow-hidden bg-brand py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="products-title" aria-describedby="products-description">
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" :style="categoriesStageStyle">
         <SiteImage
           width="1536"
@@ -316,7 +316,7 @@ const awards = [
       </div>
     </section>
 
-    <section class="overflow-hidden bg-surface py-20 text-brand sm:py-24 wide:py-28" aria-labelledby="awards-title">
+    <section data-content-group="awards" class="overflow-hidden bg-surface py-20 text-brand sm:py-24 wide:py-28" aria-labelledby="awards-title">
       <div class="site-container">
         <div class="flex flex-wrap items-end justify-between gap-10">
           <div class="flex max-w-4xl flex-col gap-6">
@@ -330,11 +330,11 @@ const awards = [
               {{ adminText('ru.about.awards.description') }}
             </p>
           </div>
-          <div class="flex gap-4" aria-label="Управление галереей дипломов">
+          <div class="flex gap-4" :aria-label="adminText('ru.about.awards.controls')">
             <button
               type="button"
               class="rounded-full transition-opacity focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-default disabled:opacity-30"
-              aria-label="Предыдущий диплом"
+              :aria-label="adminText('ru.about.awards.previous')"
               aria-controls="awards-track"
               :disabled="!canScrollAwardsBack"
               @click="scrollAwards(-1)"
@@ -344,7 +344,7 @@ const awards = [
             <button
               type="button"
               class="rounded-full transition-opacity focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-default disabled:opacity-30"
-              aria-label="Следующий диплом"
+              :aria-label="adminText('ru.about.awards.next')"
               aria-controls="awards-track"
               :disabled="!canScrollAwardsForward"
               @click="scrollAwards(1)"
@@ -359,7 +359,7 @@ const awards = [
           ref="awardsTrack"
           class="mt-12 ml-[calc(50%-50vw)] flex w-screen snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto overscroll-x-contain px-4 py-3 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-brand sm:mt-16 sm:scroll-px-[max(24px,calc((100vw-1480px)/2+24px))] sm:gap-8 sm:px-[max(24px,calc((100vw-1480px)/2+24px))] [&::-webkit-scrollbar]:hidden"
           tabindex="0"
-          aria-label="Дипломы и награды"
+          :aria-label="adminText('ru.about.awards.label')"
           data-lenis-prevent-touch
           @scroll.passive="updateAwardsNavigation"
           @keydown="handleAwardsKeydown"
@@ -373,7 +373,7 @@ const awards = [
       </div>
     </section>
 
-    <ContactActionSection
+    <ContactActionSection data-content-group="partners"
       title-id="partnership-title"
       :title="adminText('ru.about.partners.title')"
       :href="sitePath('/kontakty/')"

@@ -97,7 +97,7 @@ const horecaHeroLayers = {
     <HeroDivider :image="horecaDivider" />
 
     <div class="relative isolate bg-panel">
-    <section class="horeca-assortment section-decorated bg-panel pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="horeca-assortment-title">
+    <section data-content-group="assortment" class="horeca-assortment section-decorated bg-panel pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28" aria-labelledby="horeca-assortment-title">
       <div class="site-container">
         <div class="grid items-end gap-6 site-grid nav:gap-8">
           <h2 id="horeca-assortment-title" class="font-display text-h2 break-words hyphens-auto uppercase nav:col-span-8">
@@ -120,7 +120,7 @@ const horecaHeroLayers = {
     <HorecaCocktailsSection />
     </div>
 
-    <section class="bg-panel py-20 text-foreground sm:py-24 wide:py-28" aria-labelledby="horeca-formats-title">
+    <section data-content-group="formats" class="bg-panel py-20 text-foreground sm:py-24 wide:py-28" aria-labelledby="horeca-formats-title">
       <div class="site-container grid items-start gap-12 site-grid sm:gap-16 nav:gap-8">
         <div class="nav:col-span-5">
           <h2 id="horeca-formats-title" class="font-display text-h2 break-words hyphens-auto uppercase">
@@ -151,7 +151,7 @@ const horecaHeroLayers = {
       </div>
     </section>
 
-    <section class="relative isolate overflow-hidden bg-panel py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="horeca-delivery-title">
+    <section data-content-group="delivery" class="relative isolate overflow-hidden bg-panel py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="horeca-delivery-title">
       <SiteImage
         v-bind="deliveryHorseCart"
         decoding="async"
@@ -193,7 +193,7 @@ const horecaHeroLayers = {
       </div>
     </section>
 
-    <ContactActionSection
+    <ContactActionSection data-content-group="contact"
       title-id="horeca-start-title"
       :title="adminText('ru.horeca.contact.title')"
       :href="sitePath('/kontakty/')"

@@ -41,16 +41,19 @@ const productionHeroLayers = {
 
 const ingredients = [
   {
+    id: 'honey',
     title: adminText('ru.production.ingredients.honey.title'),
     text: adminText('ru.production.ingredients.honey.description'),
     icons: ['hexagons'],
   },
   {
+    id: 'fruit-malt',
     title: adminText('ru.production.ingredients.fruit-malt.title'),
     text: adminText('ru.production.ingredients.fruit-malt.description'),
     icons: ['apple', 'wheat'],
   },
   {
+    id: 'herbs-spices',
     title: adminText('ru.production.ingredients.herbs-spices.title'),
     text: adminText('ru.production.ingredients.herbs-spices.description'),
     icons: ['leaf'],
@@ -60,24 +63,28 @@ const ingredients = [
 const processSteps = [
   {
     number: '01',
+    id: 'brewing',
     title: adminText('ru.production.process.brewing.title'),
     text: adminText('ru.production.process.brewing.description'),
     image: brewingImage,
   },
   {
     number: '02',
+    id: 'fermentation',
     title: adminText('ru.production.process.fermentation.title'),
     text: adminText('ru.production.process.fermentation.description'),
     image: fermentationImage,
   },
   {
     number: '03',
+    id: 'conditioning',
     title: adminText('ru.production.process.conditioning.title'),
     text: adminText('ru.production.process.conditioning.description'),
     image: conditioningImage,
   },
   {
     number: '04',
+    id: 'bottling',
     title: adminText('ru.production.process.bottling.title'),
     text: adminText('ru.production.process.bottling.description'),
     image: bottlingImage,
@@ -219,10 +226,10 @@ watch(
 )
 
 const qualityPoints = [
-  adminText('ru.production.quality.ingredients'),
-  adminText('ru.production.quality.water'),
-  adminText('ru.production.quality.suppliers'),
-  adminText('ru.production.quality.control'),
+  { id: 'ingredients', text: adminText('ru.production.quality.ingredients') },
+  { id: 'water', text: adminText('ru.production.quality.water') },
+  { id: 'suppliers', text: adminText('ru.production.quality.suppliers') },
+  { id: 'control', text: adminText('ru.production.quality.control') },
 ]
 </script>
 
@@ -250,7 +257,7 @@ const qualityPoints = [
 
     <HeroDivider :image="productionDivider" />
 
-    <section
+    <section data-content-group="history"
       class="bg-surface pt-20 pb-28 text-foreground sm:pt-24 sm:pb-32 wide:pt-40 wide:pb-40"
       aria-labelledby="production-history-title"
     >
@@ -277,7 +284,7 @@ const qualityPoints = [
       </div>
     </section>
 
-    <section
+    <section data-content-group="ingredients"
       class="relative flex min-h-svh items-center overflow-hidden bg-brand py-20 text-surface sm:py-24 wide:py-28"
       aria-labelledby="production-ingredients-title"
     >
@@ -311,7 +318,7 @@ const qualityPoints = [
           <ul class="mt-12 grid gap-4 sm:mt-16 site-grid">
             <InfoCard
               v-for="ingredient in ingredients"
-              :key="ingredient.title"
+              :key="ingredient.id"
               class="nav:col-span-4"
               :title="ingredient.title"
               :text="ingredient.text"
@@ -325,7 +332,7 @@ const qualityPoints = [
 
     <div ref="processScrollSection" class="nav:h-[400svh]">
       <div class="nav:sticky nav:top-0 nav:h-svh">
-        <section
+        <section data-content-group="process"
           class="production-process section-decorated bg-panel overflow-hidden py-20 text-foreground sm:py-24 nav:h-full nav:overflow-visible nav:py-8"
           aria-labelledby="production-process-title"
           @keydown="handleProcessKeydown"
@@ -350,7 +357,7 @@ const qualityPoints = [
               >
                 <ProductionProcessStep
                   v-for="(step, index) in processSteps"
-                  :key="step.number"
+                  :key="step.id"
                   :number="step.number"
                   :title="step.title"
                   :text="step.text"
@@ -375,7 +382,7 @@ const qualityPoints = [
             >
               <SiteImage
                 v-for="(step, index) in processSteps"
-                :key="step.number"
+                :key="step.id"
                 class="absolute left-0 top-1/2 h-full w-full -translate-y-1/2 translate-x-[calc(var(--step-offset)*110%)] object-contain transition-[translate,opacity] duration-700 ease-in-out motion-reduce:transition-none nav:top-[calc(50%_+_var(--step-offset)*77%)] nav:h-[70%] nav:translate-x-0 nav:object-cover nav:transition-[top,opacity]"
                 :class="
                   Math.abs(index - activeStepIndex) > 1 ? 'opacity-0' : index === activeStepIndex ? 'opacity-100' : 'opacity-35'
@@ -427,7 +434,7 @@ const qualityPoints = [
       </div>
     </div>
 
-    <section
+    <section data-content-group="quality"
       class="bg-foreground py-20 text-surface sm:py-24 wide:py-28"
       aria-labelledby="production-quality-title"
     >
@@ -447,19 +454,19 @@ const qualityPoints = [
         <ul class="border-t border-surface/30 nav:col-span-5 nav:self-end">
           <li
             v-for="point in qualityPoints"
-            :key="point"
+            :key="point.id"
             class="flex items-center gap-4 border-b border-surface/30 py-5 text-body font-bold"
           >
             <span
               class="size-2 shrink-0 rounded-full bg-surface"
               aria-hidden="true"
             />
-            {{ point }}
+            {{ point.text }}
           </li>
         </ul>
       </div>
 
-      <div class="site-container mt-12 grid gap-4 sm:mt-16 site-grid">
+      <div data-content-group="links" data-content-title="Links" class="site-container mt-12 grid gap-4 sm:mt-16 site-grid">
         <ActionTile
           class="nav:col-span-6"
           :href="sitePath('/katalog/')"

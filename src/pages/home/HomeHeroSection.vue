@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
+  <section data-content-group="hero" data-content-title="Hero"
     ref="hero"
     class="relative isolate h-svh overflow-hidden bg-brand text-surface"
     aria-labelledby="hero-title"

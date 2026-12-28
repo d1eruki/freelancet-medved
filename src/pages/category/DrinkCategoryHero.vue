@@ -12,7 +12,7 @@ defineProps({
 </script>
 
 <template>
-  <section class="relative isolate min-h-svh overflow-hidden bg-foreground text-surface" :aria-labelledby="`${category.slug}-title`">
+  <section data-content-group="hero" data-content-title="Hero" class="relative isolate min-h-svh overflow-hidden bg-foreground text-surface" :aria-labelledby="`${category.slug}-title`">
     <SiteImage
       critical
       v-if="category.heroBackground"

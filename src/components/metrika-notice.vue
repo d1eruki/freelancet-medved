@@ -1,5 +1,6 @@
 <!-- Закрываемое уведомление об использовании Яндекс Метрики и cookies. -->
 <script setup>
+import { adminText } from '../i18n.js'
 import { onMounted, ref } from 'vue'
 import BaseButton from './BaseButton.vue'
 import { sitePath } from '../utils/site-path'
@@ -27,10 +28,10 @@ function dismissNotice() {
 </script>
 
 <template>
-  <aside
+  <aside data-content-group="analytics" data-content-title="Analytics notice"
     v-if="isVisible"
     class="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-3xl flex-col gap-10 rounded-3xl border border-foreground/20 bg-surface p-6 text-foreground shadow-xl sm:flex-row sm:items-center"
-    aria-label="Использование Яндекс Метрики"
+    :aria-label="adminText('ru.shared.analytics.notice')"
   >
     <p class="min-w-0 text-body">
       Мы используем Яндекс Метрику и cookies для анализа посещаемости сайта.

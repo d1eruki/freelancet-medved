@@ -1,5 +1,6 @@
 <!-- Подвал сайта с контактами, формой обратной связи и ссылками. -->
 <script setup>
+import { adminText } from '../i18n.js'
 import { contacts } from '../data/contacts.js'
 import { sitePath } from '../utils/site-path'
 import logoUrl from '../assets/branding/brand-logo.svg'
@@ -27,12 +28,12 @@ const socialLinks = [
 </script>
 
 <template>
-  <footer id="contact-form" class="scroll-mt-20 bg-brand text-surface" aria-label="Связь и контакты">
+  <footer id="contact-form" class="scroll-mt-20 bg-brand text-surface" :aria-label="adminText('ru.shared.navigation.contacts')">
     <div class="site-container py-20 sm:py-24 wide:py-28">
 
       <div class="grid items-start gap-12 sm:gap-16 nav:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div class="min-w-0">
-          <a class="block w-80 max-w-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-surface" :href="sitePath('/')" aria-label="МЁДВЕДЬ — на главную">
+          <a class="block w-80 max-w-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-surface" :href="sitePath('/')" :aria-label="adminText('ru.shared.navigation.home')">
             <span
               class="block aspect-511/133 w-full bg-surface"
               :style="{ mask: `url('${logoUrl}') center / contain no-repeat` }"
@@ -55,7 +56,7 @@ const socialLinks = [
               </address>
             </div>
           </div>
-          <ul v-if="showSocialLinks" class="mt-6 flex items-center gap-3" aria-label="Социальные сети">
+          <ul v-if="showSocialLinks" class="mt-6 flex items-center gap-3" :aria-label="adminText('ru.shared.navigation.social')">
             <li v-for="social in socialLinks" :key="social.label">
               <a
                 class="grid size-11 place-items-center rounded-full transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
@@ -92,7 +93,7 @@ const socialLinks = [
             Задизайнено <a class="footer-link text-surface" href="https://d1eruki.github.io/port-heaven/" target="_blank" rel="noopener noreferrer">@dieruki</a>
           </p>
         </div>
-        <nav aria-label="Юридическая информация">
+        <nav :aria-label="adminText('ru.shared.navigation.legal')">
           <ul class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-8">
             <li><a class="footer-link" :href="sitePath('/disclaimer/')">Ограничение ответственности</a></li>
             <li><a class="footer-link" :href="sitePath('/politika-konfidencialnosti/')">Политика конфиденциальности</a></li>

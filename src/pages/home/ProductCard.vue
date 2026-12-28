@@ -1,5 +1,6 @@
 <!-- Слайд категории продукции с описанием, композицией и навигацией. -->
 <script setup>
+import { adminText } from '../../i18n.js'
 import { computed } from 'vue'
 import ProductComposition from '../../components/ProductComposition.vue'
 import CircleArrow from '../../components/CircleArrow.vue'
@@ -73,7 +74,7 @@ const dragAngleCss = computed(() => `${props.dragAngle}deg`)
         <button
           class="product-copy group shrink-0 rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand nav:hidden"
           type="button"
-          aria-label="Предыдущий напиток"
+          :aria-label="adminText('ru.home.products.previous')"
           :tabindex="active ? 0 : -1"
           @click="emit('previous')"
         >
@@ -93,7 +94,7 @@ const dragAngleCss = computed(() => `${props.dragAngle}deg`)
         <button
           class="product-copy group shrink-0 rounded-full focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-brand nav:hidden"
           type="button"
-          aria-label="Следующий напиток"
+          :aria-label="adminText('ru.home.products.next')"
           :tabindex="active ? 0 : -1"
           @click="emit('next')"
         >

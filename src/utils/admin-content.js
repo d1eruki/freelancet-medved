@@ -1,15 +1,12 @@
-import { i18n, imageAlt } from '../i18n.js'
 import ru from '../locales/ru.json'
+import { adminText, imageAlt, i18n } from '../i18n.js'
 import { alt } from '../content/media.json'
 import images from 'virtual:site-media'
 
-// Подключаем исходные тексты вместе со страницами, которым они нужны.
+// Словарь загружается вместе с кодом страницы до рендера и гидратации.
 i18n.global.setLocaleMessage('ru', ru)
 
-export function adminText(key, fallback = '') {
-  const text = i18n.global.tm(key.replace(/^(ru|en)\./, ''))
-  return typeof text === 'string' ? text : fallback
-}
+export { adminText }
 
 export function adminLines(key, preserveSpaces = false) {
   const lines = adminText(key).split(/\r?\n/)

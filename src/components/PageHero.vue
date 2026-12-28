@@ -27,7 +27,7 @@ const { offset: parallaxOffset, reset: resetParallax, update: updateParallax } =
 </script>
 
 <template>
-  <section
+  <section data-content-group="hero" data-content-title="Hero"
     class="relative isolate min-h-svh overflow-hidden bg-foreground text-surface"
     :aria-labelledby="titleId"
     :style="layers ? layerEntranceTimings[layerEntrance] : animateCopy ? imageCopyTiming : undefined"

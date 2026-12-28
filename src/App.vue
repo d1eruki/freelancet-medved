@@ -35,6 +35,7 @@ const pageProps = computed(() => {
 onMounted(() => {
   const seo = page || notFoundPage
   document.title = seo.title
+  document.querySelector('meta[property="og:site_name"]')?.setAttribute('content', seo.siteName)
   document.querySelector('meta[name="description"]')?.setAttribute('content', seo.description)
   if (seo.canonicalUrl) document.querySelector('link[rel="canonical"]')?.setAttribute('href', seo.canonicalUrl)
   else document.querySelector('link[rel="canonical"]')?.remove()

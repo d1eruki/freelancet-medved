@@ -1,5 +1,6 @@
 <!-- Шапка сайта с логотипом, навигацией и мобильным меню. -->
 <script setup>
+import { adminText } from '../i18n.js'
 import SiteImage from './site-image.vue'
 import { sitePath } from '../utils/site-path'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -106,7 +107,7 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="site-container pointer-events-auto relative flex h-16 items-center sm:h-20 wide:grid wide:grid-cols-7 wide:grid-rows-[minmax(0,1fr)]">
-      <a class="absolute left-1/2 z-20 inline-flex -translate-x-1/2 wide:static wide:col-start-4 wide:row-start-1 wide:justify-self-center wide:translate-x-0" :href="sitePath('/')" aria-label="МЁДВЕДЬ — на главную">
+      <a class="absolute left-1/2 z-20 inline-flex -translate-x-1/2 wide:static wide:col-start-4 wide:row-start-1 wide:justify-self-center wide:translate-x-0" :href="sitePath('/')" :aria-label="adminText('ru.shared.navigation.home')">
         <BrandLogo class="max-h-28 sm:max-h-35 wide:max-h-none" />
       </a>
 
@@ -114,7 +115,7 @@ onBeforeUnmount(() => {
         id="main-navigation"
         class="mobile-navigation absolute inset-x-4 top-12 z-0 rounded-2xl rounded-tl-[4rem] bg-surface px-5 pt-12 pb-5 text-foreground shadow-xl transition-colors duration-300 ease-out sm:top-16 sm:pt-16 wide:relative wide:inset-auto wide:col-span-7 wide:col-start-1 wide:row-start-1 wide:grid wide:w-full wide:max-w-6xl wide:grid-cols-7 wide:items-center wide:justify-self-center wide:rounded-tl-2xl wide:bg-transparent wide:p-0 wide:shadow-none"
         :class="{ 'mobile-navigation--open': isMenuOpen }"
-        aria-label="Основная навигация"
+        :aria-label="adminText('ru.shared.navigation.main')"
       >
         <SiteImage as="div" class="mobile-menu-surface pointer-events-none absolute inset-0 rounded-[inherit] wide:hidden" :src="mobileMenuPaper" :enabled="hasMenuOpened" media="(width < 80rem)" aria-hidden="true" />
 

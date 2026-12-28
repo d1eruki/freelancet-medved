@@ -6,7 +6,7 @@ import { sitePath } from '../../utils/site-path'
 </script>
 
 <template>
-  <section
+  <section data-content-group="message" data-content-title="Page not found"
     class="h-svh bg-foreground text-surface"
     aria-labelledby="not-found-title"
   >

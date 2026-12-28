@@ -1,5 +1,6 @@
 <!-- Страница юридического документа с заголовком и текстом. -->
 <script setup>
+import { adminText } from '../../i18n.js'
 defineProps({
   page: {
     type: Object,
@@ -10,7 +11,7 @@ defineProps({
 </script>
 
 <template>
-  <div>
+  <div data-content-group="document">
     <section class="bg-foreground pt-32 pb-20 text-surface sm:pt-40 sm:pb-24 wide:pb-28" aria-labelledby="legal-page-title">
       <div class="site-container">
         <h1 id="legal-page-title" class="font-display text-h1 break-words uppercase">
@@ -19,7 +20,7 @@ defineProps({
       </div>
     </section>
 
-    <section class="bg-surface py-20 text-foreground sm:py-24 wide:py-28" aria-label="Текст документа">
+    <section class="bg-surface py-20 text-foreground sm:py-24 wide:py-28" :aria-label="adminText('ru.shared.legal.document')">
       <div class="site-container">
         <article class="legal-copy max-w-4xl text-body font-medium" data-typography-ignore v-html="page.html"></article>
       </div>

@@ -88,7 +88,7 @@ const contactsHeroLayout = {
 
     <HeroDivider :image="contactsDivider" />
 
-    <section
+    <section data-content-group="departments"
       class="section-decorated bg-panel pt-20 pb-20 text-foreground sm:pt-24 sm:pb-24 wide:pt-40 wide:pb-28"
       aria-labelledby="contacts-details-title"
     >
@@ -112,7 +112,7 @@ const contactsHeroLayout = {
       </div>
     </section>
 
-    <section class="bg-surface py-20 text-foreground sm:py-24 wide:py-28" aria-labelledby="contacts-address-title">
+    <section data-content-group="address" class="bg-surface py-20 text-foreground sm:py-24 wide:py-28" aria-labelledby="contacts-address-title">
       <div class="site-container">
         <div class="grid gap-12 site-grid nav:gap-10">
           <div class="nav:col-span-5">
@@ -142,7 +142,7 @@ const contactsHeroLayout = {
       </div>
     </section>
 
-    <section class="bg-foreground py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="contacts-catalog-title">
+    <section data-content-group="catalog" class="bg-foreground py-20 text-surface sm:py-24 wide:py-28" aria-labelledby="contacts-catalog-title">
       <div class="site-container">
         <div class="grid items-end gap-6 site-grid nav:gap-8">
           <h2 id="contacts-catalog-title" class="font-display text-h2 uppercase nav:col-span-7">

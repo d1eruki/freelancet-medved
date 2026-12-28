@@ -1,3 +1,4 @@
+import { discoverStructure } from '@d1eruki/content-manifest/discovery'
 import { i18n, imageAlt, resolveLocale } from '../src/i18n.js'
 import media from '../src/content/media.json' with { type: 'json' }
 import ru from '../src/locales/ru.json' with { type: 'json' }
@@ -949,8 +950,9 @@ test('Каждому изображению соответствует отде�
     Object.values(media.alt).sort(),
     Object.keys(media.assets).sort(),
   )
+  const { groups } = discoverStructure(process.cwd())
   for (const [key, image] of Object.entries(media.alt)) {
-    const group = media.groups.find(({ keys }) => keys.includes(image))
+    const group = groups.find(({ keys }) => keys.includes(image))
     assert.ok(group?.keys.includes(key), key)
     assert.equal(
       typeof key.split('.').reduce((value, name) => value?.[name], { ru }),

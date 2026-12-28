@@ -21,6 +21,7 @@ function escapeRegex(value) {
 
 function setMetadata(template, page, robots) {
   const values = [
+    [/<meta property="og:site_name" content="[^"]*">/, `<meta property="og:site_name" content="${escapeHtml(page.siteName)}">`],
     [/<title>[^<]*<\/title>/, `<title>${escapeHtml(page.title)}</title>`],
     [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeHtml(page.description)}">`],
     [/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`],
@@ -32,7 +33,7 @@ function setMetadata(template, page, robots) {
 
   let html = values.reduce((result, [pattern, replacement]) => {
     if (!pattern.test(result)) throw new Error(`Missing metadata element: ${pattern}`)
-    return result.replace(pattern, replacement)
+    return result.replace(pattern, () => replacement)
   }, template)
 
   const canonical = /<link rel="canonical" href="[^"]*">/
