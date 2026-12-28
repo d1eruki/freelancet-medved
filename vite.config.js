@@ -33,6 +33,7 @@ function siteMedia() {
 
 export default defineConfig(() => {
   return {
+    server: { host: true },
     base: process.env.SITE_BASE || '/freelancet-medved/',
     plugins: [
       structurePlugin(),
