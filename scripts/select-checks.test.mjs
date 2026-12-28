@@ -28,15 +28,14 @@ test('version-only changes skip deployment but dependencies do not', () => {
   )
   assert.ok(selectChecks(['package.json'], () => ['{}', 'broken']).deploy)
 })
-test('media groups are metadata while paths and image sizes affect the site', () => {
-  const media = (asset, group, responsive = []) =>
-    JSON.stringify({ assets: { cover: asset }, groups: [group], responsive })
+test('reformatting media preserves paths and image sizes while changing either requires deployment', () => {
+  const media = (asset, responsive = []) => JSON.stringify({ assets: { cover: asset }, responsive })
   const plan = (a, b) => selectChecks(['src/content/media.json'], () => [a, b])
-  const initial = media('cover.png', 'hero')
-  const regrouped = plan(initial, media('cover.png', 'intro'))
-  assert.ok(regrouped.manifest && !regrouped.deploy)
-  assert.ok(plan(initial, media('other.png', 'hero')).deploy)
-  assert.ok(plan(initial, media('cover.png', 'hero', ['cover'])).deploy)
+  const initial = media('cover.png')
+  const formatted = plan(initial, JSON.stringify(JSON.parse(initial), null, 2))
+  assert.ok(formatted.manifest && !formatted.deploy)
+  assert.ok(plan(initial, media('other.png')).deploy)
+  assert.ok(plan(initial, media('cover.png', ['cover'])).deploy)
   assert.ok(plan(initial, 'broken').deploy)
 })
 test('dictionary changes validate sources and run page checks', () => {
