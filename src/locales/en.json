@@ -1,1 +1,113 @@
-{}
+{
+  "editorNavigation": {
+    "pages": {
+      "/o-kompanii": "About",
+      "/katalog": "Catalog",
+      "/kontakty": "Contacts",
+      "/proizvodstvo": "Production",
+      "/horeca": "HoReCa",
+      "/katalog/medovuha": "Mead",
+      "/katalog/sidr": "Cider",
+      "/katalog/puare": "Perry",
+      "/politika-konfidencialnosti": "Privacy",
+      "/disclaimer": "Disclaimer",
+      "/404.html": "Page not found"
+    },
+    "groups": {
+      "analytics": "Analytics notice",
+      "hero": "Hero",
+      "supply": "Supply",
+      "marion": "Marion Ciders",
+      "document": "Document",
+      "message": "Page not found",
+      "links": "Links",
+      "models": "Product models",
+      "header": "Header",
+      "footer": "Footer",
+      "seo": "SEO"
+    }
+  },
+  "about": {
+    "tradition": {
+      "title": "From princely courts to St Petersburg factories"
+    },
+    "durdin": {
+      "title": "Ivan Durdin’s legacy"
+    },
+    "today": {
+      "title": "Today, MEDVED brews here"
+    },
+    "categories": {
+      "title": "Three categories"
+    },
+    "awards": {
+      "title": "Our work speaks for itself"
+    },
+    "partners": {
+      "title": "We work with people who know their craft"
+    }
+  },
+  "catalog": {
+    "categories": {
+      "title": "Three stories of flavor"
+    }
+  },
+  "shared": {
+    "assortment": {
+      "title": "Product range"
+    }
+  },
+  "contacts": {
+    "departments": {
+      "title": "Get in touch"
+    },
+    "address": {
+      "title": "Our address"
+    },
+    "catalog": {
+      "title": "Our drinks"
+    }
+  },
+  "home": {
+    "products": {
+      "title": "Products"
+    },
+    "about": {
+      "title": "About"
+    }
+  },
+  "horeca": {
+    "hero": {
+      "tasting-link": "Order a tasting set"
+    },
+    "assortment": {
+      "title": "Three personalities for your drinks menu"
+    },
+    "cocktails": {
+      "title": "Our flavor, your cocktail"
+    },
+    "formats": {
+      "title": "Formats that fit"
+    },
+    "delivery": {
+      "title": "From St Petersburg to your guests"
+    },
+    "contact": {
+      "title": "Let’s get acquainted"
+    }
+  },
+  "production": {
+    "history": {
+      "title": "A factory with a history"
+    },
+    "ingredients": {
+      "title": "Honest ingredients"
+    },
+    "process": {
+      "title": "Four steps"
+    },
+    "quality": {
+      "title": "We stand behind the taste"
+    }
+  }
+}

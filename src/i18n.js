@@ -1,12 +1,7 @@
 import { createI18n } from 'vue-i18n'
 import en from './locales/en.json' with { type: 'json' }
 
-function hasTranslation(value) {
-  if (typeof value === 'string') return value.trim().length > 0
-  return value !== null && typeof value === 'object' && Object.values(value).some(hasTranslation)
-}
-
-export const englishAvailable = hasTranslation(en)
+export const englishAvailable = import.meta.env?.CONTENT_HAS_ENGLISH === true
 
 export function resolveLocale(saved, languages, hasEnglish = englishAvailable) {
   const supported = (locale) => locale === 'ru' || (hasEnglish && locale === 'en')
@@ -22,7 +17,10 @@ function initialLocale() {
   } catch {
     // Если браузер запрещает хранение, используем язык страницы или браузера.
   }
-  return resolveLocale(saved, navigator.languages?.length ? navigator.languages : [navigator.language])
+  return resolveLocale(
+    saved,
+    navigator.languages?.length ? navigator.languages : [navigator.language],
+  )
 }
 
 export const i18n = createI18n({

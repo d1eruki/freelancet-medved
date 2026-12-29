@@ -519,5 +519,33 @@
       "title": "Ограничение ответственности",
       "description": ""
     }
+  },
+  "editorNavigation": {
+    "pages": {
+      "/o-kompanii": "О компании",
+      "/katalog": "Каталог",
+      "/kontakty": "Контакты",
+      "/proizvodstvo": "Производство",
+      "/horeca": "Для ресторанов и отелей",
+      "/katalog/medovuha": "Медовуха",
+      "/katalog/sidr": "Сидр",
+      "/katalog/puare": "Пуаре",
+      "/politika-konfidencialnosti": "Конфиденциальность",
+      "/disclaimer": "Отказ от ответственности",
+      "/404.html": "Страница не найдена"
+    },
+    "groups": {
+      "analytics": "Уведомление об аналитике",
+      "hero": "Первый экран",
+      "supply": "Поставки",
+      "marion": "Marion Ciders",
+      "document": "Документ",
+      "message": "Страница не найдена",
+      "links": "Ссылки",
+      "models": "Модели продукции",
+      "header": "Шапка",
+      "footer": "Подвал",
+      "seo": "SEO"
+    }
   }
 }
